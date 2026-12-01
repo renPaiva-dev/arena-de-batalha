@@ -1,0 +1,29 @@
+import { Jogador } from "../modelos/Jogador.js";
+import { Guerreiro } from "../modelos/Guerreiro.js";
+import { Mago } from "../modelos/Mago.js";
+import { Jogo } from "../Jogo.js";
+
+let jogo: Jogo = new Jogo();
+
+// id, nome, vida, forca
+let jogadorArthur: Jogador = new Jogador(1, "Arthur", 100, 15)
+let jogadorThor: Guerreiro = new Guerreiro(2, "Thor", 100, 20, 10)
+let jogadorMerlin: Mago = new Mago(3, "Merlin", 100, 15, 20)
+
+jogo.incluir(jogadorArthur)
+jogo.incluir(jogadorThor)
+jogo.incluir(jogadorMerlin)
+
+jogadorArthur.atacar(jogadorThor);
+jogadorThor.atacar(jogadorMerlin);
+jogadorMerlin.atacar(jogadorArthur);
+jogadorMerlin.atacar(jogadorArthur);
+jogadorMerlin.atacar(jogadorArthur);
+jogadorThor.atacar(jogadorArthur);
+jogadorArthur.atacar(jogadorThor);
+console.log(jogo.contarJogadoresVivos())
+console.log(jogo.listarJogadoresVivos())
+jogadorMerlin.recuperarMana(30);
+console.log(jogo.consultarMaisForte());
+let jogadorInvalido: Jogador = new Jogador(2, "Invalido", 100, 15)
+console.log(jogo.incluir(jogadorInvalido))
