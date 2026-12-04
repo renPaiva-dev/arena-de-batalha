@@ -7,8 +7,54 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Arena de Batalha</h1>
-    <div id="app"></div>
+    <header>
+        <h1>Arena de Batalha</h1>
+    </header>
+    <main>
+        <section id="cadastro">
+            <h2>Cadastrar Personagem</h2>
+            <form id="form-cadastro">
+                <div>
+                    <label for="classe-personagem">Classe:</label>
+                        <select id="classe-personagem">
+                            <option value="jogador">Jogador</option>
+                            <option value="guerreiro">Guerreiro</option>
+                            <option value="mago">Mago</option>
+                            <option value="necromante">Necromante</option>
+                        </select>
+                </div>
+
+                <div>
+                    <label for="nome-personagem">Nome:</label>
+                    <input type="text" id="nome-personagem" placeholder="Ex: Arthur" required>
+                </div>
+
+                <div>
+                    <label for="vida-personagem">Vida:</label>
+                    <input type="number" id="vida-personagem" min="1" max="100" required>
+                </div>
+
+                <div>
+                    <label for="ataque-personagem">Ataque:</label>
+                    <input type="number" id="ataque-personagem" min="1" max="70" required>
+                </div>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </section>
+
+        <section id="personagens">
+            <h2>Combatentes na Arena</h2>
+        </section>
+
+        <section id="arena">
+            <h2>Arena de Combate</h2>
+        </section>
+
+        <section id="mensagens">
+            <h2>Log de Batalha</h2>
+        </section>
+    </main>
 
     <script type="module" src="dist/main.js"></script>
 </body>
