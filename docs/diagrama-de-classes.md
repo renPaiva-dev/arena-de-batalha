@@ -1,10 +1,8 @@
 # Diagrama de classes
 
-Proposta de arquitetura da Arena de Batalha 2.0, dividida em três partes para ficar legível. O GitHub desenha os diagramas automaticamente.
+Arquitetura da Arena de Batalha 2.0. O GitHub desenha o diagrama automaticamente; no VS Code, use a extensão *Markdown Preview Mermaid Support*.
 
-Legenda: `-` privado · `#` protegido · `+` público · *itálico* = método abstrato (cada subclasse implementa o seu). Os `get`/`set` foram omitidos.
-
-## 1. Personagens
+Legenda: `-` privado · `#` protegido · `+` público · *itálico* = abstrato (cada subclasse implementa o seu). Os `get`/`set` comuns foram omitidos.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
@@ -17,71 +15,50 @@ classDiagram
         - _vidaMaxima: number
         - _forcaAtaque: number
         - _energia: number
-        - _energiaMaxima: number
         + atacar()
-        + usarHabilidade()*
+        + usarHabilidade()
+        + podeUsarHabilidade()
         + receberDano()
         + recuperarVida()
         + recuperarEnergia()
         + estaVivo()
-        + getInvocacoes()
+        + custoHabilidade()*
         + descreverHabilidade()*
+        # executarHabilidade()*
         # calcularDano()
         # ajustarDanoRecebido()
         # gastarEnergia()
         # verificarSePodeAgir()
+        # criarResultado()
     }
     class Guerreiro {
         - _bonusAtaque: number
         # calcularDano()
-        + usarHabilidade()
+        # executarHabilidade()
     }
     class Mago {
         + atacar()
-        + usarHabilidade()
+        # executarHabilidade()
     }
     class Arqueiro {
         - _chanceCritico: number
+        - _sortear: Function
+        - _ultimoFoiCritico: boolean
+        + atacar()
         # calcularDano()
-        + usarHabilidade()
+        # executarHabilidade()
     }
     class Paladino {
         - _reducaoDano: number
         # ajustarDanoRecebido()
-        + usarHabilidade()
-    }
-    class Necromante {
-        - _servos: Servo[]
-        - _limiteServos: number
-        + usarHabilidade()
-        + getInvocacoes()
-        + receberDano()
-    }
-    class Servo {
-        - _invocador: Necromante
-        + usarHabilidade()
+        # executarHabilidade()
     }
     class Jogo {
         - _jogadores: Jogador[]
         + incluir(), consultar(), excluir()
-        + listarJogadores(), criarBatalha()
+        + listarJogadores(), listarJogadoresVivos()
+        + recuperarEnergia()
     }
-
-    Jogador <|-- Guerreiro
-    Jogador <|-- Mago
-    Jogador <|-- Arqueiro
-    Jogador <|-- Paladino
-    Jogador <|-- Necromante
-    Jogador <|-- Servo
-    Necromante "1" *-- "0..3" Servo : invoca
-    Jogo "1" o-- "0..*" Jogador
-```
-
-## 2. Modos de batalha
-
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
-classDiagram
     class ModoBatalha {
         <<abstract>>
         - _nome: string
@@ -94,8 +71,9 @@ classDiagram
         # validar()*
         # jogarTurno()*
         # definirVencedores()*
+        # agir()
         # escolherAlvo()
-        # combatentesAtivos()
+        # vivos()
     }
     class Duelo {
         - _jogador1: Jogador
@@ -105,10 +83,7 @@ classDiagram
         - _heroi: Jogador
         - _ondas: Jogador[]
         - _ondaAtual: number
-    }
-    class Equipes {
-        - _equipeA: Jogador[]
-        - _equipeB: Jogador[]
+        - descansar()
     }
     class ResultadoAcao {
         <<interface>>
@@ -120,71 +95,61 @@ classDiagram
         + vencedores, turnos
         + registro
     }
-
-    ModoBatalha <|-- Duelo
-    ModoBatalha <|-- Sobrevivencia
-    ModoBatalha <|-- Equipes
-    ModoBatalha ..> ResultadoAcao : gera
-    ModoBatalha ..> ResultadoBatalha : retorna
-```
-
-## 3. Exceções
-
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
-classDiagram
-    class Error
     class JogoError {
         <<abstract>>
     }
-    class JogadorDuplicadoError
-    class JogadorNaoEncontradoError
-    class JogadorDerrotadoError
-    class EnergiaInsuficienteError
-    class BatalhaInvalidaError
+    class Exceções {
+        JogadorDuplicadoError
+        JogadorNaoEncontradoError
+        JogadorDerrotadoError
+        EnergiaInsuficienteError
+        BatalhaInvalidaError
+    }
 
-    Error <|-- JogoError
-    JogoError <|-- JogadorDuplicadoError
-    JogoError <|-- JogadorNaoEncontradoError
-    JogoError <|-- JogadorDerrotadoError
-    JogoError <|-- EnergiaInsuficienteError
-    JogoError <|-- BatalhaInvalidaError
+    Jogador <|-- Guerreiro
+    Jogador <|-- Mago
+    Jogador <|-- Arqueiro
+    Jogador <|-- Paladino
+    Jogo "1" o-- "0..*" Jogador
+    ModoBatalha <|-- Duelo
+    ModoBatalha <|-- Sobrevivencia
+    ModoBatalha "1" o-- "2..*" Jogador : participantes
+    ModoBatalha ..> ResultadoBatalha : retorna
+    Jogador ..> ResultadoAcao : gera
+    JogoError <|-- Exceções
 ```
+
+> A caixa **Exceções** agrupa as cinco subclasses de `JogoError` para o diagrama não ficar largo demais; no código cada uma é uma classe própria.
 
 ## Decisões principais
 
 ### Personagens
-- **`Jogador` vira abstrata.** Todo personagem tem um ataque básico (`atacar`, gratuito) e uma habilidade especial (`usarHabilidade`, que gasta energia). Cada subclasse implementa a própria habilidade: polimorfismo de verdade, sem `instanceof`.
-- **A mana do Mago vira a `energia` da classe base.** Todos os personagens passam a ter energia, e `gastarEnergia` lança `EnergiaInsuficienteError` quando falta.
-- **Dois "ganchos" protegidos para as subclasses sobrescreverem:**
+- **`Jogador` é abstrata.** Todo personagem tem um ataque básico (`atacar`, gratuito) e uma habilidade especial (`usarHabilidade`, que gasta energia).
+- **`usarHabilidade` segue o padrão Template Method.** A base verifica se o personagem pode agir e se há alvos, desconta a energia (`custoHabilidade`) e só então chama `executarHabilidade`, que cada subclasse implementa. Nenhuma subclasse repete essas verificações.
+- **A mana do Mago virou a `energia` da classe base.** Todos os personagens têm energia, e o `Jogo` deixou de precisar de `instanceof Mago`.
+- **Dois ganchos protegidos para as subclasses sobrescreverem:**
   - `calcularDano`: quanto o personagem causa (Guerreiro soma o bônus, Arqueiro pode dar crítico).
   - `ajustarDanoRecebido`: quanto o personagem sofre (Paladino reduz).
 
-  `atacar` e `receberDano` continuam na base e chamam esses ganchos. As subclasses mudam só o que é delas, sem repetir a lógica de vida.
-- **A validação dos atributos fica só no construtor de `Jogador`.** As subclasses chamam `super(...)` e validam apenas o atributo novo.
-- **`verificarSePodeAgir`** lança `JogadorDerrotadoError` se um personagem derrotado tentar agir. Ela substitui as várias checagens de "está vivo" espalhadas hoje.
-- **O Arqueiro recebe a função de sorteio no construtor** (por padrão `Math.random`). Assim os testes conseguem forçar um crítico sem depender da sorte.
-
-### Necromante e servos
-- **A habilidade do Necromante invoca um `Servo`**, com até 3 ao mesmo tempo (`_limiteServos`). Se o limite já foi atingido, a habilidade lança `BatalhaInvalidaError`.
-- **`Servo` é um `Jogador`.** Ele ataca, recebe dano e morre como qualquer personagem, então os modos de batalha o tratam igual aos outros, sem código especial. A habilidade do servo é o **Sacrifício**: ele morre e transfere a vida restante para o invocador.
-- **Os modos descobrem os servos por polimorfismo.** `getInvocacoes()` retorna `[]` na base e os servos vivos no Necromante. Cada modo usa `combatentesAtivos(lado)`, que junta os personagens do lado com as invocações deles. Assim nenhum modo precisa saber que o Necromante existe.
-- **Quando o Necromante é derrotado, os servos se desfazem.** `receberDano` é sobrescrito com `super.receberDano(...)` seguido da dissipação dos servos.
-- **Os servos não são cadastrados no `Jogo`.** Eles existem só durante a batalha, dentro do Necromante (composição).
+  `atacar` e `receberDano` ficam na base e chamam esses ganchos. As subclasses mudam só o que é delas, sem repetir a lógica de vida.
+- **A validação dos atributos comuns fica só no construtor de `Jogador`.** As subclasses chamam `super(...)` e validam apenas o atributo novo.
+- **O Arqueiro recebe a função de sorteio no construtor** (por padrão `Math.random`). Assim os testes conseguem forçar um crítico.
 
 ### Jogo
-- **`incluir`, `consultar` e `excluir` lançam exceções** (`JogadorDuplicadoError`, `JogadorNaoEncontradoError`) em vez de retornar `false` ou `null`. A interface captura com `try/catch` e mostra a mensagem.
-- **A lógica de batalha sai do `Jogo` e vai para os modos.** O `Jogo` só cadastra os personagens e cria a batalha.
+- **O `Jogo` só cadastra e consulta os personagens.** A lógica de batalha saiu dele e foi para os modos.
 
 ### Modos de batalha
-- **`ModoBatalha` segue o padrão Template Method.** `executarTurno()` e `executar()` ficam na base e fazem o que é comum a todos os modos: validar, contar turnos, respeitar o limite de turnos e guardar o registro. Cada modo implementa só as próprias regras (`validar`, `jogarTurno`, `definirVencedores`).
-- **`executarTurno()` roda um turno por vez.** A interface chama esse método a cada clique para mostrar a batalha acontecendo; `executar()` roda até o fim.
-- **O limite de turnos evita o loop infinito** que existe hoje no `duelar`, já que o Necromante, o Paladino e as curas podem fazer uma batalha não terminar.
-- **Divisão dos modos:** Duelo e Sobrevivência ficam com Renato. Equipes fica com Samuel, mas é só uma sugestão: ele pode trocar por outro modo, como Contra o chefe.
+- **`ModoBatalha` também segue o Template Method.** `executarTurno()` e `executar()` ficam na base e fazem o que é comum: validar, contar turnos, respeitar o limite de turnos e guardar o registro. Cada modo implementa só as próprias regras (`validar`, `jogarTurno`, `definirVencedores`).
+- **As ações são automáticas:** `agir` usa a habilidade quando há energia e, se não houver, ataca o adversário vivo com menos vida (`escolherAlvo`).
+- **`executarTurno()` roda um turno por vez.** A interface pode chamar esse método a cada clique para mostrar a batalha acontecendo; `executar()` roda até o fim.
+- **O limite de turnos evita batalhas infinitas** (o antigo `duelar` podia entrar em loop).
 
 ### Separação entre regras e interface
-- **As classes de jogo não acessam o DOM.** Toda ação devolve um `ResultadoAcao`, com uma mensagem pronta e os valores. A interface só lê esses resultados para desenhar a arena e o registro da batalha.
+- **As classes de jogo não acessam o DOM.** Toda ação devolve um `ResultadoAcao`, com uma mensagem pronta e os valores. A interface só lê esses resultados.
 
-## Pontos em aberto
-- O nome e o tema do jogo podem mudar os nomes dos personagens, mas não a estrutura.
-- Os valores de dano, energia e custo das habilidades serão definidos na implementação.
+### Exceções
+- **As exceções personalizadas são parte do Samuel.** Enquanto não existem, o código lança `Error` com mensagem clara, marcado com `TODO(Samuel)` nos pontos onde cada exceção deve entrar.
+
+## Próximos passos
+- **Necromante:** invoca servos que lutam por ele. Será o terceiro personagem novo.
+- **Modo do Samuel** (por exemplo, Equipes), herdando de `ModoBatalha`.
