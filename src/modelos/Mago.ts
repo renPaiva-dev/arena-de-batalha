@@ -4,12 +4,11 @@ export class Mago extends Jogador {
     private _mana: number;
 
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, mana: number) {
-        if(vida < 0 || vida > 100 || forcaAtaque <= 0 || mana < 0 || mana > 100) {
-            throw new Error("Todos os atributos devem possuir valores válidos")
+        super(id, nome, vida, forcaAtaque);
+        if (mana < 0 || mana > 100) {
+            throw new Error("A mana deve estar entre 0 e 100.");
         }
-        super(id, nome, vida, forcaAtaque)
         this._mana = mana;
-
     }
 
     get mana() {
@@ -17,22 +16,18 @@ export class Mago extends Jogador {
     }
 
     public atacar(adversario: Jogador): void {
-        if(adversario.estaVivo() == true && this.estaVivo() == true) {
+        if (adversario.estaVivo() && this.estaVivo()) {
             super.atacar(adversario);
-            if(this._mana >= 10) {
+            if (this._mana >= 10) {
                 super.atacar(adversario);
                 this._mana -= 10;
             }
         }
-
     }
-    public recuperarMana(valor: number): void {
-        let manaTemp: number = this._mana + valor;
 
-        if( manaTemp <= 100 && valor > 0) {
-            this._mana = manaTemp;
-        } else if(valor > 0) {
-            this._mana = 100;
+    public recuperarMana(valor: number): void {
+        if (valor > 0) {
+            this._mana = Math.min(this._mana + valor, 100);
         }
     }
 }
