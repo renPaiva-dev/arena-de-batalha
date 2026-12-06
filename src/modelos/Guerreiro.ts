@@ -27,7 +27,7 @@ export class Guerreiro extends Jogador {
     }
 
     descreverHabilidade(): string {
-        return "Golpe Furioso: aumenta o bônus de ataque em 5 e ataca em seguida.";
+        return "Golpe Furioso: aumenta o bônus de ataque em 3 e ataca em seguida.";
     }
 
     protected calcularDano(alvo: Jogador): number {
@@ -35,7 +35,7 @@ export class Guerreiro extends Jogador {
     }
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
-        this._bonusAtaque += 5;
+        this._bonusAtaque += 3;
         let ataque = this.atacar(alvos[0]);
         return this.criarResultado(ataque.alvo, "habilidade", ataque.valor,
             `${this.nome} usou Golpe Furioso (bônus agora ${this._bonusAtaque}) e causou ${ataque.valor} de dano em ${ataque.alvo}.`);

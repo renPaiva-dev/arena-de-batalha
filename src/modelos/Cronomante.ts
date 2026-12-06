@@ -18,7 +18,7 @@ export class Cronomante extends Jogador {
 
     descreverHabilidade(): string {
         return "Rebobinar: volta a vida para como estava 2 golpes atrás. "
-            + "A vida recuperada também atinge o alvo como dano.";
+            + "75% da vida recuperada também atinge o alvo como dano.";
     }
 
     podeUsarHabilidade(): boolean {
@@ -48,7 +48,7 @@ export class Cronomante extends Jogador {
             }
             this._historicoVida = [];
         }
-        let dano = alvo.receberDano(recuperado);
+        let dano = alvo.receberDano(Math.round(recuperado * 0.75));
         return this.criarResultado(alvo.nome, "habilidade", dano,
             `${this.nome} usou Rebobinar, recuperou ${recuperado} de vida e o tempo roubado causou ${dano} de dano em ${alvo.nome}.`);
     }

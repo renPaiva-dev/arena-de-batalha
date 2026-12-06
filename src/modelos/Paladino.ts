@@ -22,7 +22,7 @@ export class Paladino extends Jogador {
     }
 
     get reducaoAtual(): number {
-        let reducao = this._reducaoDano + (this._fe / 100) * 0.15;
+        let reducao = this._reducaoDano + (this._fe / 100) * 0.1;
         if (reducao > 0.6) {
             reducao = 0.6;
         }
@@ -30,25 +30,25 @@ export class Paladino extends Jogador {
     }
 
     custoHabilidade(): number {
-        return 30;
+        return 40;
     }
 
     descreverHabilidade(): string {
         return "Luz Sagrada: consome toda a fé, recupera 15% da vida máxima mais 25% da fé gasta e ataca. "
-            + "Metade do dano bloqueado vira fé, e a fé reforça o escudo (até +15% de redução).";
+            + "Um quarto do dano bloqueado vira fé, e a fé reforça o escudo (até +10% de redução).";
     }
 
     protected ajustarDanoRecebido(valor: number): number {
         let danoBase = super.ajustarDanoRecebido(valor);
         let danoFinal = danoBase * (1 - this.reducaoAtual);
-        this.ganharFe((danoBase - danoFinal) / 2);
+        this.ganharFe((danoBase - danoFinal) / 4);
         return danoFinal;
     }
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
         let feGasta = this._fe;
         this._fe = 0;
-        let curado = this.recuperarVida(Math.round(this.vidaMaxima * 0.15 + feGasta * 0.25));
+        let curado = this.recuperarVida(Math.round(this.vidaMaxima * 0.1 + feGasta * 0.2));
         let ataque = this.atacar(alvos[0]);
         return this.criarResultado(ataque.alvo, "habilidade", ataque.valor,
             `${this.nome} usou Luz Sagrada com ${feGasta} de fé, recuperou ${curado} de vida `

@@ -21,7 +21,7 @@ export class Arqueiro extends Jogador {
     }
 
     custoHabilidade(): number {
-        return 30;
+        return 25;
     }
 
     descreverHabilidade(): string {
