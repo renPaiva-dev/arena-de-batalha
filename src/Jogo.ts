@@ -24,17 +24,6 @@ export class Jogo {
         return true;
     }
 
-    batalhar(idAtacante: number, idAdversario: number): void {
-        const atacante = this.consultar(idAtacante);
-        const adversario = this.consultar(idAdversario);
-
-        if (atacante != null && adversario != null &&
-            atacante.estaVivo() && adversario.estaVivo() &&
-            atacante.id != adversario.id) {
-            atacante.atacar(adversario);
-        }
-    }
-
     contarJogadoresVivos(): number {
         return this.listarJogadoresVivos().length;
     }
@@ -60,36 +49,5 @@ export class Jogo {
 
     listarJogadoresVivos(): Jogador[] {
         return this._jogadores.filter(jogador => jogador.estaVivo());
-    }
-
-    duelar(id1: number, id2: number): Jogador | null {
-        const jogador1 = this.consultar(id1);
-        const jogador2 = this.consultar(id2);
-
-        if (jogador1 == null || jogador2 == null || id1 == id2) {
-            return null;
-        }
-        if (!jogador1.estaVivo() || !jogador2.estaVivo()) {
-            return null;
-        }
-
-        while (true) {
-            const vidaAntes1 = jogador1.vida;
-            const vidaAntes2 = jogador2.vida;
-
-            this.batalhar(id1, id2);
-            if (!jogador2.estaVivo()) {
-                return jogador1;
-            }
-
-            this.batalhar(id2, id1);
-            if (!jogador1.estaVivo()) {
-                return jogador2;
-            }
-
-            if (jogador1.vida == vidaAntes1 && jogador2.vida == vidaAntes2) {
-                return null;
-            }
-        }
     }
 }
