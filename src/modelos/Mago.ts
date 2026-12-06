@@ -2,24 +2,22 @@ import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
 
 export class Mago extends Jogador {
-    static readonly ENERGIA_POR_ATAQUE = 10;
-
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, energia: number) {
         super(id, nome, vida, forcaAtaque, energia);
     }
 
-    get custoHabilidade(): number {
+    custoHabilidade(): number {
         return 40;
     }
 
     descreverHabilidade(): string {
         return "Explosão Arcana: causa o dano de ataque a todos os inimigos vivos. "
-            + `Cada ataque básico recupera ${Mago.ENERGIA_POR_ATAQUE} de energia.`;
+            + "Cada ataque básico recupera 10 de energia.";
     }
 
     public atacar(adversario: Jogador): ResultadoAcao {
-        const resultado = super.atacar(adversario);
-        const recuperada = this.recuperarEnergia(Mago.ENERGIA_POR_ATAQUE);
+        let resultado = super.atacar(adversario);
+        let recuperada = this.recuperarEnergia(10);
         if (recuperada > 0) {
             resultado.mensagem += ` ${this.nome} canalizou ${recuperada} de energia.`;
         }
@@ -28,10 +26,10 @@ export class Mago extends Jogador {
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
         let danoTotal = 0;
-        for (const alvo of alvos) {
-            danoTotal += alvo.receberDano(this.calcularDano(alvo));
+        for (let i = 0; i < alvos.length; i++) {
+            danoTotal += alvos[i].receberDano(this.calcularDano(alvos[i]));
         }
-        return this.criarResultado(alvos.map(alvo => alvo.nome).join(", "), "habilidade", danoTotal,
+        return this.criarResultado("todos os inimigos", "habilidade", danoTotal,
             `${this.nome} usou Explosão Arcana e causou ${danoTotal} de dano no total.`);
     }
 }

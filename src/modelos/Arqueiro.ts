@@ -2,8 +2,6 @@ import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
 
 export class Arqueiro extends Jogador {
-    static readonly MULTIPLICADOR_CRITICO = 2;
-
     private _chanceCritico: number;
     private _sortear: () => number;
     private _ultimoFoiCritico: boolean = false;
@@ -22,17 +20,17 @@ export class Arqueiro extends Jogador {
         return this._chanceCritico;
     }
 
-    get custoHabilidade(): number {
+    custoHabilidade(): number {
         return 30;
     }
 
     descreverHabilidade(): string {
-        return `Tiro Certeiro: acerto crítico garantido (dano x${Arqueiro.MULTIPLICADOR_CRITICO}). `
+        return "Tiro Certeiro: acerto crítico garantido (dano x2). "
             + `O ataque básico tem ${Math.round(this._chanceCritico * 100)}% de chance de crítico.`;
     }
 
     public atacar(adversario: Jogador): ResultadoAcao {
-        const resultado = super.atacar(adversario);
+        let resultado = super.atacar(adversario);
         if (this._ultimoFoiCritico) {
             resultado.mensagem += " Acerto crítico!";
         }
@@ -45,14 +43,17 @@ export class Arqueiro extends Jogador {
     }
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
-        const alvo = alvos[0];
-        const dano = alvo.receberDano(this.danoComCritico(alvo, true));
+        let alvo = alvos[0];
+        let dano = alvo.receberDano(this.danoComCritico(alvo, true));
         return this.criarResultado(alvo.nome, "habilidade", dano,
             `${this.nome} usou Tiro Certeiro e causou ${dano} de dano crítico em ${alvo.nome}.`);
     }
 
     private danoComCritico(alvo: Jogador, critico: boolean): number {
-        const dano = super.calcularDano(alvo);
-        return critico ? dano * Arqueiro.MULTIPLICADOR_CRITICO : dano;
+        let dano = super.calcularDano(alvo);
+        if (critico) {
+            dano = dano * 2;
+        }
+        return dano;
     }
 }

@@ -1,8 +1,6 @@
-import { ResultadoAcao, TipoAcao } from "./ResultadoAcao.js";
+import { ResultadoAcao } from "./ResultadoAcao.js";
 
 export abstract class Jogador {
-    static readonly ENERGIA_MAXIMA = 100;
-
     private _id: number;
     private _nome: string;
     private _vida: number;
@@ -10,13 +8,12 @@ export abstract class Jogador {
     private _forcaAtaque: number;
     private _energia: number;
 
-    constructor(id: number, nome: string, vida: number, forcaAtaque: number,
-                energia: number = Jogador.ENERGIA_MAXIMA) {
+    constructor(id: number, nome: string, vida: number, forcaAtaque: number, energia: number = 100) {
         if (vida <= 0 || forcaAtaque <= 0) {
             throw new Error("Vida e força de ataque devem ser maiores que zero.");
         }
-        if (energia < 0 || energia > Jogador.ENERGIA_MAXIMA) {
-            throw new Error(`A energia deve estar entre 0 e ${Jogador.ENERGIA_MAXIMA}.`);
+        if (energia < 0 || energia > 100) {
+            throw new Error("A energia deve estar entre 0 e 100.");
         }
         this._id = id;
         this._nome = nome;
@@ -54,7 +51,7 @@ export abstract class Jogador {
         this._nome = nome;
     }
 
-    abstract get custoHabilidade(): number;
+    abstract custoHabilidade(): number;
 
     abstract descreverHabilidade(): string;
 
@@ -65,26 +62,31 @@ export abstract class Jogador {
         if (!adversario.estaVivo()) {
             throw new Error(`${adversario.nome} já foi derrotado e não pode ser atacado.`);
         }
-        const dano = adversario.receberDano(this.calcularDano(adversario));
+        let dano = adversario.receberDano(this.calcularDano(adversario));
         return this.criarResultado(adversario.nome, "ataque", dano,
             `${this.nome} atacou ${adversario.nome} e causou ${dano} de dano.`);
     }
 
     usarHabilidade(alvos: Jogador[]): ResultadoAcao {
         this.verificarSePodeAgir();
-        const alvosValidos = alvos.filter(alvo => alvo.estaVivo() && alvo !== this);
+        let alvosValidos: Jogador[] = [];
+        for (let i = 0; i < alvos.length; i++) {
+            if (alvos[i].estaVivo() && alvos[i] != this) {
+                alvosValidos.push(alvos[i]);
+            }
+        }
         if (alvosValidos.length == 0) {
             throw new Error(`${this.nome} não tem alvos válidos para a habilidade.`);
         }
-        this.gastarEnergia(this.custoHabilidade);
+        this.gastarEnergia(this.custoHabilidade());
         return this.executarHabilidade(alvosValidos);
     }
 
     podeUsarHabilidade(): boolean {
-        return this.estaVivo() && this._energia >= this.custoHabilidade;
+        return this.estaVivo() && this._energia >= this.custoHabilidade();
     }
 
-    protected calcularDano(_alvo: Jogador): number {
+    protected calcularDano(alvo: Jogador): number {
         return this._forcaAtaque;
     }
 
@@ -92,7 +94,10 @@ export abstract class Jogador {
         if (valor <= 0 || !this.estaVivo()) {
             return 0;
         }
-        const danoFinal = Math.min(Math.round(this.ajustarDanoRecebido(valor)), this._vida);
+        let danoFinal = Math.round(this.ajustarDanoRecebido(valor));
+        if (danoFinal > this._vida) {
+            danoFinal = this._vida;
+        }
         this._vida -= danoFinal;
         return danoFinal;
     }
@@ -109,7 +114,10 @@ export abstract class Jogador {
         if (valor <= 0 || !this.estaVivo()) {
             return 0;
         }
-        const recuperado = Math.min(valor, this._vidaMaxima - this._vida);
+        let recuperado = valor;
+        if (this._vida + recuperado > this._vidaMaxima) {
+            recuperado = this._vidaMaxima - this._vida;
+        }
         this._vida += recuperado;
         return recuperado;
     }
@@ -118,7 +126,10 @@ export abstract class Jogador {
         if (valor <= 0 || !this.estaVivo()) {
             return 0;
         }
-        const recuperado = Math.min(valor, Jogador.ENERGIA_MAXIMA - this._energia);
+        let recuperado = valor;
+        if (this._energia + recuperado > 100) {
+            recuperado = 100 - this._energia;
+        }
         this._energia += recuperado;
         return recuperado;
     }
@@ -136,7 +147,7 @@ export abstract class Jogador {
         }
     }
 
-    protected criarResultado(alvo: string, tipo: TipoAcao, valor: number, mensagem: string): ResultadoAcao {
-        return { ator: this.nome, alvo, tipo, valor, mensagem };
+    protected criarResultado(alvo: string, tipo: string, valor: number, mensagem: string): ResultadoAcao {
+        return { ator: this.nome, alvo: alvo, tipo: tipo, valor: valor, mensagem: mensagem };
     }
 }
