@@ -1,4 +1,5 @@
 import { Jogador } from "./Jogador.js";
+import { ResultadoAcao } from "./ResultadoAcao.js";
 
 export class Mago extends Jogador {
     private _mana: number;
@@ -15,14 +16,15 @@ export class Mago extends Jogador {
         return this._mana;
     }
 
-    public atacar(adversario: Jogador): void {
-        if (adversario.estaVivo() && this.estaVivo()) {
-            super.atacar(adversario);
-            if (this._mana >= 10) {
-                super.atacar(adversario);
-                this._mana -= 10;
-            }
+    public atacar(adversario: Jogador): ResultadoAcao {
+        const resultado = super.atacar(adversario);
+        if (this._mana >= 10 && adversario.estaVivo()) {
+            const segundo = super.atacar(adversario);
+            this._mana -= 10;
+            resultado.valor += segundo.valor;
+            resultado.mensagem = `${this.nome} atacou ${adversario.nome} duas vezes e causou ${resultado.valor} de dano.`;
         }
+        return resultado;
     }
 
     public recuperarMana(valor: number): void {

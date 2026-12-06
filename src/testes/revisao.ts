@@ -20,7 +20,11 @@ jogadorMerlin.atacar(jogadorArthur);
 jogadorMerlin.atacar(jogadorArthur);
 jogadorMerlin.atacar(jogadorArthur);
 jogadorThor.atacar(jogadorArthur);
-jogadorArthur.atacar(jogadorThor);
+try {
+    jogadorArthur.atacar(jogadorThor);
+} catch (erro) {
+    console.log((erro as Error).message);
+}
 console.log(jogo.contarJogadoresVivos())
 console.log(jogo.listarJogadoresVivos())
 jogadorMerlin.recuperarMana(30);

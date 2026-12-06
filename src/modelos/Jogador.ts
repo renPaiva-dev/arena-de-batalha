@@ -1,3 +1,5 @@
+import { ResultadoAcao, TipoAcao } from "./ResultadoAcao.js";
+
 export class Jogador {
     private _id: number;
     private _nome: string;
@@ -40,10 +42,27 @@ export class Jogador {
         this._nome = nome;
     }
 
-    atacar(adversario: Jogador): void {
-        if (adversario.estaVivo() && this.estaVivo()) {
-            adversario.receberDano(this.calcularDano(adversario));
+    atacar(adversario: Jogador): ResultadoAcao {
+        this.verificarSePodeAgir();
+        if (!adversario.estaVivo()) {
+            // TODO(Samuel): trocar por BatalhaInvalidaError
+            throw new Error(`${adversario.nome} já foi derrotado e não pode ser atacado.`);
         }
+        const dano = adversario.receberDano(this.calcularDano(adversario));
+        return this.criarResultado(adversario.nome, "ataque", dano,
+            `${this.nome} atacou ${adversario.nome} e causou ${dano} de dano.`);
+    }
+
+    /** Impede que um personagem derrotado faça qualquer ação. */
+    protected verificarSePodeAgir(): void {
+        if (!this.estaVivo()) {
+            // TODO(Samuel): trocar por JogadorDerrotadoError
+            throw new Error(`${this.nome} foi derrotado e não pode agir.`);
+        }
+    }
+
+    protected criarResultado(alvo: string, tipo: TipoAcao, valor: number, mensagem: string): ResultadoAcao {
+        return { ator: this.nome, alvo, tipo, valor, mensagem };
     }
 
     /** Dano que este personagem causa. Subclasses sobrescrevem para mudar o ataque. */
