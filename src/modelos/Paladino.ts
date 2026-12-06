@@ -1,28 +1,18 @@
 import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
 
-/**
- * Tanque que fortalece a própria fé ao proteger-se.
- * Todo dano bloqueado pelo escudo vira fé; a fé reforça o escudo e
- * é consumida pela Luz Sagrada para uma cura maior.
- */
 export class Paladino extends Jogador {
     static readonly REDUCAO_MAXIMA = 0.5;
     static readonly FE_MAXIMA = 100;
-    /** Redução extra quando a fé está cheia. */
     static readonly BONUS_FE_MAXIMO = 0.15;
-    /** Teto da redução somando escudo e fé, para o Paladino nunca ficar imune. */
     static readonly REDUCAO_TOTAL_MAXIMA = 0.6;
     static readonly CURA_LUZ_SAGRADA = 0.15;
-    /** Fração do dano bloqueado que vira fé. */
     static readonly FE_POR_DANO_BLOQUEADO = 0.5;
-    /** Quanto de vida extra cada ponto de fé gasto cura. */
     static readonly CURA_POR_FE = 0.25;
 
     private _reducaoDano: number;
     private _fe: number = 0;
 
-    /** @param reducaoDano fração do dano recebido que o escudo bloqueia (0 a 0,5). */
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, reducaoDano: number) {
         super(id, nome, vida, forcaAtaque);
         if (reducaoDano < 0 || reducaoDano > Paladino.REDUCAO_MAXIMA) {
@@ -39,7 +29,6 @@ export class Paladino extends Jogador {
         return this._fe;
     }
 
-    /** Redução efetiva agora: escudo + bônus proporcional à fé, limitada ao teto. */
     get reducaoAtual(): number {
         const bonusFe = (this._fe / Paladino.FE_MAXIMA) * Paladino.BONUS_FE_MAXIMO;
         return Math.min(this._reducaoDano + bonusFe, Paladino.REDUCAO_TOTAL_MAXIMA);

@@ -17,7 +17,6 @@ export class Mago extends Jogador {
             + `Cada ataque básico recupera ${Mago.ENERGIA_POR_ATAQUE} de energia.`;
     }
 
-    /** Canalização: o ataque básico do Mago recupera energia. */
     public atacar(adversario: Jogador): ResultadoAcao {
         const resultado = super.atacar(adversario);
         const recuperada = this.recuperarEnergia(Mago.ENERGIA_POR_ATAQUE);

@@ -2,11 +2,6 @@ import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { ModoBatalha } from "./ModoBatalha.js";
 
-/**
- * Um herói enfrenta adversários um de cada vez (ondas).
- * Ao derrotar uma onda, ele descansa e recupera parte da vida e da energia
- * antes da próxima. Vence se derrotar todas as ondas.
- */
 export class Sobrevivencia extends ModoBatalha {
     static readonly CURA_DESCANSO = 0.2;
     static readonly ENERGIA_DESCANSO = 30;
@@ -29,13 +24,11 @@ export class Sobrevivencia extends ModoBatalha {
         return this._ondas.length;
     }
 
-    /** Quantas ondas o herói já derrotou. */
     get ondasVencidas() {
         return this._ondaAtual;
     }
 
     protected validar(): void {
-        // TODO(Samuel): trocar por BatalhaInvalidaError
         if (this._ondas.length == 0) {
             throw new Error("A sobrevivência precisa de pelo menos um adversário.");
         }
@@ -83,7 +76,6 @@ export class Sobrevivencia extends ModoBatalha {
         return [];
     }
 
-    /** Regra própria do modo: pausa entre as ondas. */
     private descansar(): ResultadoAcao {
         const vida = this._heroi.recuperarVida(Math.round(this._heroi.vidaMaxima * Sobrevivencia.CURA_DESCANSO));
         const energia = this._heroi.recuperarEnergia(Sobrevivencia.ENERGIA_DESCANSO);

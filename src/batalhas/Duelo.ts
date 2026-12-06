@@ -2,7 +2,6 @@ import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { ModoBatalha } from "./ModoBatalha.js";
 
-/** Dois personagens se enfrentam; em cada turno os dois agem, o primeiro começa. */
 export class Duelo extends ModoBatalha {
     private _jogador1: Jogador;
     private _jogador2: Jogador;
@@ -14,7 +13,6 @@ export class Duelo extends ModoBatalha {
     }
 
     protected validar(): void {
-        // TODO(Samuel): trocar por BatalhaInvalidaError
         if (this._jogador1 === this._jogador2 || this._jogador1.id == this._jogador2.id) {
             throw new Error("Um personagem não pode duelar contra ele mesmo.");
         }

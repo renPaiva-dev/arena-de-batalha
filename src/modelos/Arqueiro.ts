@@ -8,11 +8,6 @@ export class Arqueiro extends Jogador {
     private _sortear: () => number;
     private _ultimoFoiCritico: boolean = false;
 
-    /**
-     * @param chanceCritico probabilidade de crítico no ataque básico, de 0 a 1.
-     * @param sortear gera um número entre 0 e 1. Os testes podem passar uma
-     *                função fixa para controlar o crítico.
-     */
     constructor(id: number, nome: string, vida: number, forcaAtaque: number,
                 chanceCritico: number, sortear: () => number = Math.random) {
         super(id, nome, vida, forcaAtaque);

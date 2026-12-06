@@ -156,7 +156,7 @@ classDiagram
 - **As classes de jogo não acessam o DOM.** Toda ação devolve um `ResultadoAcao`, com uma mensagem pronta e os valores. A interface só lê esses resultados.
 
 ### Exceções
-- **As exceções personalizadas são parte do Samuel.** Enquanto não existem, o código lança `Error` com mensagem clara, marcado com `TODO(Samuel)` nos pontos onde cada exceção deve entrar.
+- **As exceções personalizadas são parte do Samuel.** Enquanto não existem, o código lança `Error` com mensagem clara nos pontos onde cada exceção deve entrar.
 
 ## Próximos passos
 - **Necromante:** invoca servos que lutam por ele. Será o terceiro personagem novo.

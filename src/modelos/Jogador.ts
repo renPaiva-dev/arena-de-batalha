@@ -54,19 +54,15 @@ export abstract class Jogador {
         this._nome = nome;
     }
 
-    /** Energia gasta pela habilidade especial de cada personagem. */
     abstract get custoHabilidade(): number;
 
-    /** Texto curto explicando a habilidade, para a interface exibir. */
     abstract descreverHabilidade(): string;
 
-    /** O que a habilidade faz. Só é chamado depois das verificações de usarHabilidade. */
     protected abstract executarHabilidade(alvos: Jogador[]): ResultadoAcao;
 
     atacar(adversario: Jogador): ResultadoAcao {
         this.verificarSePodeAgir();
         if (!adversario.estaVivo()) {
-            // TODO(Samuel): trocar por BatalhaInvalidaError
             throw new Error(`${adversario.nome} já foi derrotado e não pode ser atacado.`);
         }
         const dano = adversario.receberDano(this.calcularDano(adversario));
@@ -74,15 +70,10 @@ export abstract class Jogador {
             `${this.nome} atacou ${adversario.nome} e causou ${dano} de dano.`);
     }
 
-    /**
-     * Template Method: faz as verificações comuns a todos os personagens
-     * e depois executa a habilidade específica da subclasse.
-     */
     usarHabilidade(alvos: Jogador[]): ResultadoAcao {
         this.verificarSePodeAgir();
         const alvosValidos = alvos.filter(alvo => alvo.estaVivo() && alvo !== this);
         if (alvosValidos.length == 0) {
-            // TODO(Samuel): trocar por BatalhaInvalidaError
             throw new Error(`${this.nome} não tem alvos válidos para a habilidade.`);
         }
         this.gastarEnergia(this.custoHabilidade);
@@ -93,12 +84,10 @@ export abstract class Jogador {
         return this.estaVivo() && this._energia >= this.custoHabilidade;
     }
 
-    /** Dano que este personagem causa. Subclasses sobrescrevem para mudar o ataque. */
     protected calcularDano(_alvo: Jogador): number {
         return this._forcaAtaque;
     }
 
-    /** Recebe dano e devolve quanto de vida foi realmente perdido. */
     receberDano(valor: number): number {
         if (valor <= 0 || !this.estaVivo()) {
             return 0;
@@ -108,7 +97,6 @@ export abstract class Jogador {
         return danoFinal;
     }
 
-    /** Dano que realmente chega à vida. Subclasses sobrescrevem para reduzir ou anular. */
     protected ajustarDanoRecebido(valor: number): number {
         return valor;
     }
@@ -117,7 +105,6 @@ export abstract class Jogador {
         return this._vida > 0;
     }
 
-    /** Recupera vida sem passar da vida máxima e devolve quanto foi recuperado. */
     recuperarVida(valor: number): number {
         if (valor <= 0 || !this.estaVivo()) {
             return 0;
@@ -127,7 +114,6 @@ export abstract class Jogador {
         return recuperado;
     }
 
-    /** Recupera energia sem passar do máximo e devolve quanto foi recuperado. */
     recuperarEnergia(valor: number): number {
         if (valor <= 0 || !this.estaVivo()) {
             return 0;
@@ -139,16 +125,13 @@ export abstract class Jogador {
 
     protected gastarEnergia(custo: number): void {
         if (this._energia < custo) {
-            // TODO(Samuel): trocar por EnergiaInsuficienteError
             throw new Error(`${this.nome} precisa de ${custo} de energia, mas tem ${this._energia}.`);
         }
         this._energia -= custo;
     }
 
-    /** Impede que um personagem derrotado faça qualquer ação. */
     protected verificarSePodeAgir(): void {
         if (!this.estaVivo()) {
-            // TODO(Samuel): trocar por JogadorDerrotadoError
             throw new Error(`${this.nome} foi derrotado e não pode agir.`);
         }
     }
