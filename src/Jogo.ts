@@ -12,16 +12,22 @@ export class Jogo {
     }
 
     consultar(id: number): Jogador | null {
-        return this._jogadores.find(jogador => jogador.id == id) ?? null;
+        for (let i = 0; i < this._jogadores.length; i++) {
+            if (this._jogadores[i].id == id) {
+                return this._jogadores[i];
+            }
+        }
+        return null;
     }
 
     excluir(id: number): boolean {
-        const indice = this._jogadores.findIndex(jogador => jogador.id == id);
-        if (indice == -1) {
-            return false;
+        for (let i = 0; i < this._jogadores.length; i++) {
+            if (this._jogadores[i].id == id) {
+                this._jogadores.splice(i, 1);
+                return true;
+            }
         }
-        this._jogadores.splice(indice, 1);
-        return true;
+        return false;
     }
 
     contarJogadoresVivos(): number {
@@ -29,25 +35,35 @@ export class Jogo {
     }
 
     recuperarEnergia(id: number, valor: number): number {
-        const jogador = this.consultar(id);
-        return jogador == null ? 0 : jogador.recuperarEnergia(valor);
+        let jogador = this.consultar(id);
+        if (jogador == null) {
+            return 0;
+        }
+        return jogador.recuperarEnergia(valor);
     }
 
     consultarMaisForte(): Jogador | null {
         let maisForte: Jogador | null = null;
-        for (const jogador of this.listarJogadoresVivos()) {
-            if (maisForte == null || jogador.forcaAtaque > maisForte.forcaAtaque) {
-                maisForte = jogador;
+        let vivos = this.listarJogadoresVivos();
+        for (let i = 0; i < vivos.length; i++) {
+            if (maisForte == null || vivos[i].forcaAtaque > maisForte.forcaAtaque) {
+                maisForte = vivos[i];
             }
         }
         return maisForte;
     }
 
     listarJogadores(): Jogador[] {
-        return [...this._jogadores];
+        return this._jogadores;
     }
 
     listarJogadoresVivos(): Jogador[] {
-        return this._jogadores.filter(jogador => jogador.estaVivo());
+        let vivos: Jogador[] = [];
+        for (let i = 0; i < this._jogadores.length; i++) {
+            if (this._jogadores[i].estaVivo()) {
+                vivos.push(this._jogadores[i]);
+            }
+        }
+        return vivos;
     }
 }
