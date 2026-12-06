@@ -1,88 +1,70 @@
 # Diagrama de classes
 
-Proposta de arquitetura da Arena de Batalha 2.0. O GitHub desenha o diagrama abaixo automaticamente.
+Proposta de arquitetura da Arena de Batalha 2.0, dividida em três partes para ficar legível. O GitHub desenha os diagramas automaticamente.
 
-Legenda: `-` privado · `#` protegido · `+` público · `*` método abstrato (cada subclasse implementa o seu).
+Legenda: `-` privado · `#` protegido · `+` público · *itálico* = método abstrato (cada subclasse implementa o seu). Os `get`/`set` foram omitidos.
+
+## 1. Personagens
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
 classDiagram
-    direction TB
-
-    %% ===================== Personagens =====================
     class Jogador {
         <<abstract>>
-        -_id: number
-        -_nome: string
-        -_vida: number
-        -_vidaMaxima: number
-        -_forcaAtaque: number
-        -_energia: number
-        -_energiaMaxima: number
-        +get id() number
-        +get nome() string
-        +get vida() number
-        +get vidaMaxima() number
-        +get forcaAtaque() number
-        +get energia() number
-        +set nome(nome: string)
-        +atacar(alvo: Jogador) ResultadoAcao
-        +usarHabilidade(alvos: Jogador[]) ResultadoAcao*
-        +receberDano(valor: number) number
-        +recuperarVida(valor: number) void
-        +recuperarEnergia(valor: number) void
-        +estaVivo() boolean
-        +getInvocacoes() Jogador[]
-        +descreverHabilidade() string*
-        #calcularDano(alvo: Jogador) number
-        #ajustarDanoRecebido(valor: number) number
-        #gastarEnergia(custo: number) void
-        #verificarSePodeAgir() void
+        - _id: number
+        - _nome: string
+        - _vida: number
+        - _vidaMaxima: number
+        - _forcaAtaque: number
+        - _energia: number
+        - _energiaMaxima: number
+        + atacar()
+        + usarHabilidade()*
+        + receberDano()
+        + recuperarVida()
+        + recuperarEnergia()
+        + estaVivo()
+        + getInvocacoes()
+        + descreverHabilidade()*
+        # calcularDano()
+        # ajustarDanoRecebido()
+        # gastarEnergia()
+        # verificarSePodeAgir()
     }
-
     class Guerreiro {
-        -_bonusAtaque: number
-        #calcularDano(alvo: Jogador) number
-        +usarHabilidade(alvos: Jogador[]) ResultadoAcao
-        +descreverHabilidade() string
+        - _bonusAtaque: number
+        # calcularDano()
+        + usarHabilidade()
     }
-
     class Mago {
-        +atacar(alvo: Jogador) ResultadoAcao
-        +usarHabilidade(alvos: Jogador[]) ResultadoAcao
-        +descreverHabilidade() string
+        + atacar()
+        + usarHabilidade()
     }
-
     class Arqueiro {
-        -_chanceCritico: number
-        -_sortear: Function
-        #calcularDano(alvo: Jogador) number
-        +usarHabilidade(alvos: Jogador[]) ResultadoAcao
-        +descreverHabilidade() string
+        - _chanceCritico: number
+        # calcularDano()
+        + usarHabilidade()
     }
-
     class Paladino {
-        -_reducaoDano: number
-        #ajustarDanoRecebido(valor: number) number
-        +usarHabilidade(alvos: Jogador[]) ResultadoAcao
-        +descreverHabilidade() string
+        - _reducaoDano: number
+        # ajustarDanoRecebido()
+        + usarHabilidade()
     }
-
     class Necromante {
-        -_servos: Servo[]
-        -_limiteServos: number
-        +usarHabilidade(alvos: Jogador[]) ResultadoAcao
-        +getInvocacoes() Jogador[]
-        +receberDano(valor: number) number
-        +descreverHabilidade() string
-        -invocarServo() Servo
-        -dissiparServos() void
+        - _servos: Servo[]
+        - _limiteServos: number
+        + usarHabilidade()
+        + getInvocacoes()
+        + receberDano()
     }
-
     class Servo {
-        -_invocador: Necromante
-        +get invocador() Necromante
-        +usarHabilidade(alvos: Jogador[]) ResultadoAcao
-        +descreverHabilidade() string
+        - _invocador: Necromante
+        + usarHabilidade()
+    }
+    class Jogo {
+        - _jogadores: Jogador[]
+        + incluir(), consultar(), excluir()
+        + listarJogadores(), criarBatalha()
     }
 
     Jogador <|-- Guerreiro
@@ -92,80 +74,66 @@ classDiagram
     Jogador <|-- Necromante
     Jogador <|-- Servo
     Necromante "1" *-- "0..3" Servo : invoca
+    Jogo "1" o-- "0..*" Jogador
+```
 
-    %% ===================== Jogo =====================
-    class Jogo {
-        -_jogadores: Jogador[]
-        +incluir(jogador: Jogador) void
-        +consultar(id: number) Jogador
-        +excluir(id: number) void
-        +listarJogadores() Jogador[]
-        +listarJogadoresVivos() Jogador[]
-        +criarBatalha(modo: ModoBatalha) ModoBatalha
-    }
+## 2. Modos de batalha
 
-    Jogo "1" o-- "*" Jogador : cadastra
-
-    %% ===================== Modos de batalha =====================
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
+classDiagram
     class ModoBatalha {
         <<abstract>>
-        -_nome: string
-        -_turno: number
-        -_limiteTurnos: number
-        -_registro: ResultadoAcao[]
-        +get nome() string
-        +get registro() ResultadoAcao[]
-        +executarTurno() ResultadoAcao[]
-        +executar() ResultadoBatalha
-        +terminou() boolean
-        #validar() void*
-        #jogarTurno() ResultadoAcao[]*
-        #definirVencedores() Jogador[]*
-        #escolherAlvo(atacante: Jogador, adversarios: Jogador[]) Jogador
-        #combatentesAtivos(lado: Jogador[]) Jogador[]
+        - _nome: string
+        - _turno: number
+        - _limiteTurnos: number
+        - _registro: ResultadoAcao[]
+        + executarTurno()
+        + executar()
+        + terminou()
+        # validar()*
+        # jogarTurno()*
+        # definirVencedores()*
+        # escolherAlvo()
+        # combatentesAtivos()
     }
-
     class Duelo {
-        -_jogador1: Jogador
-        -_jogador2: Jogador
+        - _jogador1: Jogador
+        - _jogador2: Jogador
     }
-
     class Sobrevivencia {
-        -_heroi: Jogador
-        -_ondas: Jogador[]
-        -_ondaAtual: number
+        - _heroi: Jogador
+        - _ondas: Jogador[]
+        - _ondaAtual: number
     }
-
     class Equipes {
-        -_equipeA: Jogador[]
-        -_equipeB: Jogador[]
+        - _equipeA: Jogador[]
+        - _equipeB: Jogador[]
+    }
+    class ResultadoAcao {
+        <<interface>>
+        + ator, alvo, tipo
+        + valor, mensagem
+    }
+    class ResultadoBatalha {
+        <<interface>>
+        + vencedores, turnos
+        + registro
     }
 
     ModoBatalha <|-- Duelo
     ModoBatalha <|-- Sobrevivencia
     ModoBatalha <|-- Equipes
-    ModoBatalha ..> Jogador : usa
+    ModoBatalha ..> ResultadoAcao : gera
+    ModoBatalha ..> ResultadoBatalha : retorna
+```
 
-    class ResultadoAcao {
-        <<interface>>
-        +ator: string
-        +alvo: string
-        +tipo: string
-        +valor: number
-        +mensagem: string
-    }
+## 3. Exceções
 
-    class ResultadoBatalha {
-        <<interface>>
-        +vencedores: Jogador[]
-        +turnos: number
-        +registro: ResultadoAcao[]
-    }
-
-    ModoBatalha ..> ResultadoAcao
-    ModoBatalha ..> ResultadoBatalha
-
-    %% ===================== Exceções =====================
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
+classDiagram
+    class Error
     class JogoError {
         <<abstract>>
     }
@@ -195,13 +163,13 @@ classDiagram
   `atacar` e `receberDano` continuam na base e chamam esses ganchos. As subclasses mudam só o que é delas, sem repetir a lógica de vida.
 - **A validação dos atributos fica só no construtor de `Jogador`.** As subclasses chamam `super(...)` e validam apenas o atributo novo.
 - **`verificarSePodeAgir`** lança `JogadorDerrotadoError` se um personagem derrotado tentar agir. Ela substitui as várias checagens de "está vivo" espalhadas hoje.
-- **O Arqueiro recebe a função de sorteio no construtor** (`_sortear`, por padrão `Math.random`). Assim os testes conseguem forçar um crítico sem depender da sorte.
+- **O Arqueiro recebe a função de sorteio no construtor** (por padrão `Math.random`). Assim os testes conseguem forçar um crítico sem depender da sorte.
 
 ### Necromante e servos
 - **A habilidade do Necromante invoca um `Servo`**, com até 3 ao mesmo tempo (`_limiteServos`). Se o limite já foi atingido, a habilidade lança `BatalhaInvalidaError`.
 - **`Servo` é um `Jogador`.** Ele ataca, recebe dano e morre como qualquer personagem, então os modos de batalha o tratam igual aos outros, sem código especial. A habilidade do servo é o **Sacrifício**: ele morre e transfere a vida restante para o invocador.
 - **Os modos descobrem os servos por polimorfismo.** `getInvocacoes()` retorna `[]` na base e os servos vivos no Necromante. Cada modo usa `combatentesAtivos(lado)`, que junta os personagens do lado com as invocações deles. Assim nenhum modo precisa saber que o Necromante existe.
-- **Quando o Necromante é derrotado, os servos se desfazem.** `receberDano` é sobrescrito com `super.receberDano(...)` seguido de `dissiparServos()`.
+- **Quando o Necromante é derrotado, os servos se desfazem.** `receberDano` é sobrescrito com `super.receberDano(...)` seguido da dissipação dos servos.
 - **Os servos não são cadastrados no `Jogo`.** Eles existem só durante a batalha, dentro do Necromante (composição).
 
 ### Jogo
