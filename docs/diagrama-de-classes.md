@@ -57,6 +57,12 @@ classDiagram
         # executarHabilidade()
         - ganharFe()
     }
+    class Cronomante {
+        - _historicoVida: number[]
+        + podeUsarHabilidade()
+        + receberDano()
+        # executarHabilidade()
+    }
     class Jogo {
         - _jogadores: Jogador[]
         + incluir(), consultar(), excluir()
@@ -91,6 +97,13 @@ classDiagram
         - _ondaAtual: number
         - descansar()
     }
+    class Coroa {
+        - _participantes: Jogador[]
+        - _portador: Jogador
+        # escolherAlvo()
+        - adversariosDe()
+        - passarCoroa()
+    }
     class ResultadoAcao {
         <<interface>>
         + ator, alvo, tipo
@@ -116,9 +129,11 @@ classDiagram
     Jogador <|-- Mago
     Jogador <|-- Arqueiro
     Jogador <|-- Paladino
+    Jogador <|-- Cronomante
     Jogo "1" o-- "0..*" Jogador
     ModoBatalha <|-- Duelo
     ModoBatalha <|-- Sobrevivencia
+    ModoBatalha <|-- Coroa
     ModoBatalha "1" o-- "2..*" Jogador : participantes
     ModoBatalha ..> ResultadoBatalha : retorna
     Jogador ..> ResultadoAcao : gera
@@ -140,6 +155,7 @@ classDiagram
   `atacar` e `receberDano` ficam na base e chamam esses ganchos. As subclasses mudam só o que é delas, sem repetir a lógica de vida.
 - **A validação dos atributos comuns fica só no construtor de `Jogador`.** As subclasses chamam `super(...)` e validam apenas o atributo novo.
 - **O Paladino tem um recurso próprio, a Fé.** Metade do dano bloqueado pelo escudo vira fé (até 100); a fé soma até +15% à redução de dano (teto de 60%) e é consumida pela Luz Sagrada, que cura 15% da vida máxima mais 25% da fé gasta.
+- **O Cronomante guarda a vida que tinha antes dos dois últimos golpes**, sobrescrevendo `receberDano` com `super`. A habilidade Rebobinar volta a vida para como estava dois golpes atrás e causa no alvo dano igual à vida recuperada; `podeUsarHabilidade` é sobrescrito para ele só rebobinar quando já perdeu vida.
 - **O Arqueiro recebe a função de sorteio no construtor** (por padrão `Math.random`). Assim os testes conseguem forçar um crítico.
 
 ### Jogo
@@ -149,6 +165,7 @@ classDiagram
 - **`ModoBatalha` também segue o Template Method.** `executarTurno()` e `executar()` ficam na base e fazem o que é comum: validar, contar turnos, respeitar o limite de turnos e guardar o registro. Cada modo implementa só as próprias regras (`validar`, `jogarTurno`, `definirVencedores`).
 - **As ações são automáticas:** `agir` usa a habilidade quando há energia e, se não houver, ataca o adversário vivo com menos vida (`escolherAlvo`).
 - **`executarTurno()` roda um turno por vez.** A interface pode chamar esse método a cada clique para mostrar a batalha acontecendo; `executar()` roda até o fim.
+- **A Coroa** é um todos contra todos (3 ou mais). Quem derrota alguém primeiro conquista a coroa, e quem derrota o portador a toma. O portador causa 30% de dano extra, mas `escolherAlvo` é sobrescrito para que todos ataquem ele. Vence o último vivo ou quem estiver com a coroa quando os turnos acabarem.
 - **O limite de turnos evita batalhas infinitas** (o antigo `duelar` podia entrar em loop).
 
 ### Separação entre regras e interface
@@ -158,5 +175,5 @@ classDiagram
 - **As exceções personalizadas são parte do Samuel.** Enquanto não existem, o código lança `Error` com mensagem clara nos pontos onde cada exceção deve entrar.
 
 ## Próximos passos
-- **Necromante:** invoca servos que lutam por ele. Será o terceiro personagem novo.
+- **Necromante:** invoca servos que lutam por ele. Será o quarto personagem novo.
 - **Modo do Samuel** (por exemplo, Equipes), herdando de `ModoBatalha`.
