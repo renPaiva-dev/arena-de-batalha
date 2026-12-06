@@ -47,6 +47,7 @@ classDiagram
         + atacar()
         # calcularDano()
         # executarHabilidade()
+        - danoComCritico()
     }
     class Paladino {
         - _reducaoDano: number
@@ -57,6 +58,7 @@ classDiagram
         - _jogadores: Jogador[]
         + incluir(), consultar(), excluir()
         + listarJogadores(), listarJogadoresVivos()
+        + contarJogadoresVivos(), consultarMaisForte()
         + recuperarEnergia()
     }
     class ModoBatalha {
@@ -65,9 +67,11 @@ classDiagram
         - _turno: number
         - _limiteTurnos: number
         - _registro: ResultadoAcao[]
+        - _validado: boolean
         + executarTurno()
         + executar()
         + terminou()
+        + resultado()
         # validar()*
         # jogarTurno()*
         # definirVencedores()*
@@ -92,13 +96,13 @@ classDiagram
     }
     class ResultadoBatalha {
         <<interface>>
-        + vencedores, turnos
-        + registro
+        + modo, vencedores
+        + turnos, registro
     }
     class JogoError {
         <<abstract>>
     }
-    class Exceções {
+    class ExcecoesDoJogo {
         JogadorDuplicadoError
         JogadorNaoEncontradoError
         JogadorDerrotadoError
@@ -116,10 +120,10 @@ classDiagram
     ModoBatalha "1" o-- "2..*" Jogador : participantes
     ModoBatalha ..> ResultadoBatalha : retorna
     Jogador ..> ResultadoAcao : gera
-    JogoError <|-- Exceções
+    JogoError <|-- ExcecoesDoJogo
 ```
 
-> A caixa **Exceções** agrupa as cinco subclasses de `JogoError` para o diagrama não ficar largo demais; no código cada uma é uma classe própria.
+> A caixa **ExcecoesDoJogo** agrupa as cinco subclasses de `JogoError` para o diagrama não ficar largo demais; no código cada uma é uma classe própria.
 
 ## Decisões principais
 
