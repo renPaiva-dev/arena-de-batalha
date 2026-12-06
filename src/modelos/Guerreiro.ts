@@ -21,10 +21,7 @@ export class Guerreiro extends Jogador {
         }
     }
 
-    public atacar(adversario: Jogador): void {
-        if (adversario.estaVivo() && this.estaVivo()) {
-            super.atacar(adversario);
-            adversario.receberDano(this.bonusAtaque);
-        }
+    protected calcularDano(alvo: Jogador): number {
+        return super.calcularDano(alvo) + this._bonusAtaque;
     }
 }
