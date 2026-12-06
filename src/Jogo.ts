@@ -5,116 +5,94 @@ export class Jogo {
     private _jogadores: Jogador[] = [];
 
     incluir(jogador: Jogador): boolean {
-      if(this.consultar(jogador.id) == null) {
-        this._jogadores.push(jogador)
+        if (this.consultar(jogador.id) != null) {
+            return false;
+        }
+        this._jogadores.push(jogador);
         return true;
-      }
-      return false;
     }
 
     consultar(id: number): Jogador | null {
-        for(let i = 0; i< this._jogadores.length; i++) {
-            if(this._jogadores[i].id == id) {
-                return this._jogadores[i];
-            }
-        }
-        return null;
+        return this._jogadores.find(jogador => jogador.id == id) ?? null;
     }
 
     excluir(id: number): boolean {
-        if(this.consultar(id) != null) {
-          for(let i=0; i < this._jogadores.length; i++) {
-            if(this._jogadores[i].id == id) {
-                this._jogadores.splice(i, 1)
-                return true;
-            }
-          }
+        const indice = this._jogadores.findIndex(jogador => jogador.id == id);
+        if (indice == -1) {
+            return false;
         }
-        return false;
+        this._jogadores.splice(indice, 1);
+        return true;
     }
+
     batalhar(idAtacante: number, idAdversario: number): void {
-      let atacante = this.consultar(idAtacante);
-      let adversario = this.consultar(idAdversario);
+        const atacante = this.consultar(idAtacante);
+        const adversario = this.consultar(idAdversario);
 
-      if(atacante != null && adversario != null &&
-         atacante.estaVivo() && adversario.estaVivo() &&
-         atacante.id != adversario.id) {
-
-        atacante.atacar(adversario);
+        if (atacante != null && adversario != null &&
+            atacante.estaVivo() && adversario.estaVivo() &&
+            atacante.id != adversario.id) {
+            atacante.atacar(adversario);
         }
     }
+
     contarJogadoresVivos(): number {
-        let contador = 0;
-        for(let i = 0; i<this._jogadores.length;i++) {
-            if(this._jogadores[i].estaVivo()) {
-              contador += 1
-            }
-        }
-
-        return contador;
+        return this.listarJogadoresVivos().length;
     }
+
     recuperarMana(id: number, valor: number): void {
-      let jogador = this.consultar(id);
+        const jogador = this.consultar(id);
+        if (jogador instanceof Mago) {
+            jogador.recuperarMana(valor);
+        }
+    }
 
-      if(jogador instanceof Mago) {
-        jogador.recuperarMana(valor);
-      }
-}
-consultarMaisForte(): Jogador | null {
-    let maisForte: Jogador | null = null;
-
-    for(let i = 0; i < this._jogadores.length; i++) {
-
-        let jogador = this._jogadores[i];
-
-        if(jogador.estaVivo()) {
-            if(maisForte == null || jogador.forcaAtaque > maisForte.forcaAtaque) {
+    consultarMaisForte(): Jogador | null {
+        let maisForte: Jogador | null = null;
+        for (const jogador of this.listarJogadoresVivos()) {
+            if (maisForte == null || jogador.forcaAtaque > maisForte.forcaAtaque) {
                 maisForte = jogador;
             }
         }
+        return maisForte;
     }
 
-    return maisForte;
-}
-listarJogadoresVivos(): Jogador[] {
-    let jogadoresVivos: Jogador[] = [];
-
-    for(let i = 0; i < this._jogadores.length; i++) {
-        if(this._jogadores[i].estaVivo()) {
-            jogadoresVivos.push(this._jogadores[i]);
-        }
+    listarJogadores(): Jogador[] {
+        return [...this._jogadores];
     }
 
-    return jogadoresVivos;
-}
-duelar(id1: number, id2: number): Jogador | null {
-    let jogador1 = this.consultar(id1);
-    let jogador2 = this.consultar(id2);
-
-    if(jogador1 == null || jogador2 == null || id1 == id2) {
-        return null;
-    }
-    if(!jogador1.estaVivo() || !jogador2.estaVivo()) {
-        return null;
+    listarJogadoresVivos(): Jogador[] {
+        return this._jogadores.filter(jogador => jogador.estaVivo());
     }
 
-    while(true) {
-        let vidaAntes1 = jogador1.vida;
-        let vidaAntes2 = jogador2.vida;
+    duelar(id1: number, id2: number): Jogador | null {
+        const jogador1 = this.consultar(id1);
+        const jogador2 = this.consultar(id2);
 
-        this.batalhar(id1, id2);
-        if(!jogador2.estaVivo()) {
-            return jogador1;
-        }
-
-        this.batalhar(id2, id1);
-        if(!jogador1.estaVivo()) {
-            return jogador2;
-        }
-
-        if(jogador1.vida == vidaAntes1 && jogador2.vida == vidaAntes2) {
+        if (jogador1 == null || jogador2 == null || id1 == id2) {
             return null;
         }
+        if (!jogador1.estaVivo() || !jogador2.estaVivo()) {
+            return null;
+        }
+
+        while (true) {
+            const vidaAntes1 = jogador1.vida;
+            const vidaAntes2 = jogador2.vida;
+
+            this.batalhar(id1, id2);
+            if (!jogador2.estaVivo()) {
+                return jogador1;
+            }
+
+            this.batalhar(id2, id1);
+            if (!jogador1.estaVivo()) {
+                return jogador2;
+            }
+
+            if (jogador1.vida == vidaAntes1 && jogador2.vida == vidaAntes2) {
+                return null;
+            }
+        }
     }
-}
 }
