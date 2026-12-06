@@ -1,5 +1,4 @@
 import { Jogador } from "./modelos/Jogador.js";
-import { Mago } from "./modelos/Mago.js";
 
 export class Jogo {
     private _jogadores: Jogador[] = [];
@@ -40,11 +39,9 @@ export class Jogo {
         return this.listarJogadoresVivos().length;
     }
 
-    recuperarMana(id: number, valor: number): void {
+    recuperarEnergia(id: number, valor: number): number {
         const jogador = this.consultar(id);
-        if (jogador instanceof Mago) {
-            jogador.recuperarMana(valor);
-        }
+        return jogador == null ? 0 : jogador.recuperarEnergia(valor);
     }
 
     consultarMaisForte(): Jogador | null {

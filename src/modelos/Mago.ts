@@ -2,34 +2,37 @@ import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
 
 export class Mago extends Jogador {
-    private _mana: number;
+    static readonly ENERGIA_POR_ATAQUE = 10;
 
-    constructor(id: number, nome: string, vida: number, forcaAtaque: number, mana: number) {
-        super(id, nome, vida, forcaAtaque);
-        if (mana < 0 || mana > 100) {
-            throw new Error("A mana deve estar entre 0 e 100.");
-        }
-        this._mana = mana;
+    constructor(id: number, nome: string, vida: number, forcaAtaque: number, energia: number) {
+        super(id, nome, vida, forcaAtaque, energia);
     }
 
-    get mana() {
-        return this._mana;
+    get custoHabilidade(): number {
+        return 40;
     }
 
+    descreverHabilidade(): string {
+        return "Explosão Arcana: causa o dano de ataque a todos os inimigos vivos. "
+            + `Cada ataque básico recupera ${Mago.ENERGIA_POR_ATAQUE} de energia.`;
+    }
+
+    /** Canalização: o ataque básico do Mago recupera energia. */
     public atacar(adversario: Jogador): ResultadoAcao {
         const resultado = super.atacar(adversario);
-        if (this._mana >= 10 && adversario.estaVivo()) {
-            const segundo = super.atacar(adversario);
-            this._mana -= 10;
-            resultado.valor += segundo.valor;
-            resultado.mensagem = `${this.nome} atacou ${adversario.nome} duas vezes e causou ${resultado.valor} de dano.`;
+        const recuperada = this.recuperarEnergia(Mago.ENERGIA_POR_ATAQUE);
+        if (recuperada > 0) {
+            resultado.mensagem += ` ${this.nome} canalizou ${recuperada} de energia.`;
         }
         return resultado;
     }
 
-    public recuperarMana(valor: number): void {
-        if (valor > 0) {
-            this._mana = Math.min(this._mana + valor, 100);
+    protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
+        let danoTotal = 0;
+        for (const alvo of alvos) {
+            danoTotal += alvo.receberDano(this.calcularDano(alvo));
         }
+        return this.criarResultado(alvos.map(alvo => alvo.nome).join(", "), "habilidade", danoTotal,
+            `${this.nome} usou Explosão Arcana e causou ${danoTotal} de dano no total.`);
     }
 }
