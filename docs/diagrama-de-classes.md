@@ -140,7 +140,7 @@ classDiagram
 
   `atacar` e `receberDano` ficam na base e chamam esses ganchos. As subclasses mudam só o que é delas, sem repetir a lógica de vida.
 - **A validação dos atributos comuns fica só no construtor de `Jogador`.** As subclasses chamam `super(...)` e validam apenas o atributo novo.
-- **O Paladino tem um recurso próprio, a Fé.** Cada dano bloqueado pelo escudo vira fé (até 100); a fé soma até +25% à redução de dano (teto de 80%) e é consumida pela Luz Sagrada para curar um extra de metade da fé gasta.
+- **O Paladino tem um recurso próprio, a Fé.** Metade do dano bloqueado pelo escudo vira fé (até 100); a fé soma até +15% à redução de dano (teto de 60%) e é consumida pela Luz Sagrada, que cura 15% da vida máxima mais 25% da fé gasta.
 - **O Arqueiro recebe a função de sorteio no construtor** (por padrão `Math.random`). Assim os testes conseguem forçar um crítico.
 
 ### Jogo

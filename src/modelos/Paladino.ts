@@ -7,18 +7,22 @@ import { ResultadoAcao } from "./ResultadoAcao.js";
  * é consumida pela Luz Sagrada para uma cura maior.
  */
 export class Paladino extends Jogador {
-    static readonly REDUCAO_MAXIMA = 0.75;
+    static readonly REDUCAO_MAXIMA = 0.5;
     static readonly FE_MAXIMA = 100;
     /** Redução extra quando a fé está cheia. */
-    static readonly BONUS_FE_MAXIMO = 0.25;
+    static readonly BONUS_FE_MAXIMO = 0.15;
     /** Teto da redução somando escudo e fé, para o Paladino nunca ficar imune. */
-    static readonly REDUCAO_TOTAL_MAXIMA = 0.8;
-    static readonly CURA_LUZ_SAGRADA = 0.25;
+    static readonly REDUCAO_TOTAL_MAXIMA = 0.6;
+    static readonly CURA_LUZ_SAGRADA = 0.15;
+    /** Fração do dano bloqueado que vira fé. */
+    static readonly FE_POR_DANO_BLOQUEADO = 0.5;
+    /** Quanto de vida extra cada ponto de fé gasto cura. */
+    static readonly CURA_POR_FE = 0.25;
 
     private _reducaoDano: number;
     private _fe: number = 0;
 
-    /** @param reducaoDano fração do dano recebido que o escudo bloqueia (0 a 0,75). */
+    /** @param reducaoDano fração do dano recebido que o escudo bloqueia (0 a 0,5). */
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, reducaoDano: number) {
         super(id, nome, vida, forcaAtaque);
         if (reducaoDano < 0 || reducaoDano > Paladino.REDUCAO_MAXIMA) {
@@ -47,21 +51,21 @@ export class Paladino extends Jogador {
 
     descreverHabilidade(): string {
         return `Luz Sagrada: consome toda a fé, recupera ${Paladino.CURA_LUZ_SAGRADA * 100}% da vida máxima `
-            + "mais metade da fé gasta e ataca. Fé: cada dano bloqueado vira fé, e a fé reforça o escudo "
+            + `mais ${Paladino.CURA_POR_FE * 100}% da fé gasta e ataca. Metade do dano bloqueado vira fé, e a fé reforça o escudo `
             + `(até +${Paladino.BONUS_FE_MAXIMO * 100}% de redução).`;
     }
 
     protected ajustarDanoRecebido(valor: number): number {
         const danoBase = super.ajustarDanoRecebido(valor);
         const danoFinal = danoBase * (1 - this.reducaoAtual);
-        this.ganharFe(danoBase - danoFinal);
+        this.ganharFe((danoBase - danoFinal) * Paladino.FE_POR_DANO_BLOQUEADO);
         return danoFinal;
     }
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
         const feGasta = this._fe;
         this._fe = 0;
-        const cura = Math.round(this.vidaMaxima * Paladino.CURA_LUZ_SAGRADA + feGasta / 2);
+        const cura = Math.round(this.vidaMaxima * Paladino.CURA_LUZ_SAGRADA + feGasta * Paladino.CURA_POR_FE);
         const curado = this.recuperarVida(cura);
         const ataque = this.atacar(alvos[0]);
         return this.criarResultado(ataque.alvo, "habilidade", ataque.valor,
