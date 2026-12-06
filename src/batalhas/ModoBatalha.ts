@@ -13,7 +13,6 @@ export abstract class ModoBatalha {
     private _turno: number = 0;
     private _limiteTurnos: number;
     private _registro: ResultadoAcao[] = [];
-    private _validado: boolean = false;
 
     constructor(nome: string, limiteTurnos: number = 100) {
         if (limiteTurnos <= 0) {
@@ -35,8 +34,8 @@ export abstract class ModoBatalha {
         return this._limiteTurnos;
     }
 
-    get registro(): ResultadoAcao[] {
-        return [...this._registro];
+    get registro() {
+        return this._registro;
     }
 
     protected abstract validar(): void;
@@ -46,18 +45,22 @@ export abstract class ModoBatalha {
     protected abstract definirVencedores(): Jogador[];
 
     executarTurno(): ResultadoAcao[] {
-        this.garantirValidacao();
+        if (this._turno == 0) {
+            this.validar();
+        }
         if (this.terminou()) {
             throw new Error(`A batalha ${this._nome} já terminou.`);
         }
         this._turno++;
-        const acoes = this.jogarTurno();
-        this._registro.push(...acoes);
+        let acoes = this.jogarTurno();
+        for (let i = 0; i < acoes.length; i++) {
+            this._registro.push(acoes[i]);
+        }
         return acoes;
     }
 
     executar(): ResultadoBatalha {
-        this.garantirValidacao();
+        this.validar();
         while (!this.terminou()) {
             this.executarTurno();
         }
@@ -73,34 +76,45 @@ export abstract class ModoBatalha {
             modo: this._nome,
             vencedores: this.definirVencedores(),
             turnos: this._turno,
-            registro: this.registro,
+            registro: this._registro
         };
     }
 
     protected agir(ator: Jogador, adversarios: Jogador[]): ResultadoAcao | null {
-        const alvos = this.vivos(adversarios);
+        let alvos = this.vivos(adversarios);
         if (!ator.estaVivo() || alvos.length == 0) {
             return null;
         }
-        const alvo = this.escolherAlvo(alvos);
+        let alvo = this.escolherAlvo(alvos);
         if (ator.podeUsarHabilidade()) {
-            return ator.usarHabilidade([alvo, ...alvos.filter(outro => outro !== alvo)]);
+            let alvosHabilidade: Jogador[] = [alvo];
+            for (let i = 0; i < alvos.length; i++) {
+                if (alvos[i] != alvo) {
+                    alvosHabilidade.push(alvos[i]);
+                }
+            }
+            return ator.usarHabilidade(alvosHabilidade);
         }
         return ator.atacar(alvo);
     }
 
     protected escolherAlvo(adversarios: Jogador[]): Jogador {
-        return adversarios.reduce((menor, atual) => atual.vida < menor.vida ? atual : menor);
+        let alvo = adversarios[0];
+        for (let i = 1; i < adversarios.length; i++) {
+            if (adversarios[i].vida < alvo.vida) {
+                alvo = adversarios[i];
+            }
+        }
+        return alvo;
     }
 
     protected vivos(jogadores: Jogador[]): Jogador[] {
-        return jogadores.filter(jogador => jogador.estaVivo());
-    }
-
-    private garantirValidacao(): void {
-        if (!this._validado) {
-            this.validar();
-            this._validado = true;
+        let vivos: Jogador[] = [];
+        for (let i = 0; i < jogadores.length; i++) {
+            if (jogadores[i].estaVivo()) {
+                vivos.push(jogadores[i]);
+            }
         }
+        return vivos;
     }
 }

@@ -22,12 +22,14 @@ export class Duelo extends ModoBatalha {
     }
 
     protected jogarTurno(): ResultadoAcao[] {
-        const acoes: ResultadoAcao[] = [];
-        for (const [ator, adversario] of [[this._jogador1, this._jogador2], [this._jogador2, this._jogador1]]) {
-            const acao = this.agir(ator, [adversario]);
-            if (acao != null) {
-                acoes.push(acao);
-            }
+        let acoes: ResultadoAcao[] = [];
+        let acao1 = this.agir(this._jogador1, [this._jogador2]);
+        if (acao1 != null) {
+            acoes.push(acao1);
+        }
+        let acao2 = this.agir(this._jogador2, [this._jogador1]);
+        if (acao2 != null) {
+            acoes.push(acao2);
         }
         return acoes;
     }

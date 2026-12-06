@@ -70,7 +70,6 @@ classDiagram
         - _turno: number
         - _limiteTurnos: number
         - _registro: ResultadoAcao[]
-        - _validado: boolean
         + executarTurno()
         + executar()
         + terminou()

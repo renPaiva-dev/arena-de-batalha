@@ -3,9 +3,6 @@ import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { ModoBatalha } from "./ModoBatalha.js";
 
 export class Sobrevivencia extends ModoBatalha {
-    static readonly CURA_DESCANSO = 0.2;
-    static readonly ENERGIA_DESCANSO = 30;
-
     private _heroi: Jogador;
     private _ondas: Jogador[];
     private _ondaAtual: number = 0;
@@ -13,7 +10,7 @@ export class Sobrevivencia extends ModoBatalha {
     constructor(heroi: Jogador, ondas: Jogador[], limiteTurnos?: number) {
         super("Sobrevivência", limiteTurnos);
         this._heroi = heroi;
-        this._ondas = [...ondas];
+        this._ondas = ondas;
     }
 
     get heroi() {
@@ -32,22 +29,27 @@ export class Sobrevivencia extends ModoBatalha {
         if (this._ondas.length == 0) {
             throw new Error("A sobrevivência precisa de pelo menos um adversário.");
         }
-        if (this._ondas.includes(this._heroi)) {
-            throw new Error(`${this._heroi.nome} não pode ser herói e adversário ao mesmo tempo.`);
+        if (!this._heroi.estaVivo()) {
+            throw new Error("O herói precisa estar vivo.");
         }
-        if (new Set(this._ondas).size != this._ondas.length) {
-            throw new Error("Um adversário não pode aparecer em mais de uma onda.");
-        }
-        if (!this._heroi.estaVivo() || this._ondas.some(adversario => !adversario.estaVivo())) {
-            throw new Error("Todos os participantes precisam estar vivos.");
+        for (let i = 0; i < this._ondas.length; i++) {
+            if (this._ondas[i] == this._heroi) {
+                throw new Error(`${this._heroi.nome} não pode ser herói e adversário ao mesmo tempo.`);
+            }
+            if (!this._ondas[i].estaVivo()) {
+                throw new Error("Todos os adversários precisam estar vivos.");
+            }
+            if (this._ondas.indexOf(this._ondas[i]) != i) {
+                throw new Error("Um adversário não pode aparecer em mais de uma onda.");
+            }
         }
     }
 
     protected jogarTurno(): ResultadoAcao[] {
-        const adversario = this._ondas[this._ondaAtual];
-        const acoes: ResultadoAcao[] = [];
+        let adversario = this._ondas[this._ondaAtual];
+        let acoes: ResultadoAcao[] = [];
 
-        const acaoHeroi = this.agir(this._heroi, [adversario]);
+        let acaoHeroi = this.agir(this._heroi, [adversario]);
         if (acaoHeroi != null) {
             acoes.push(acaoHeroi);
         }
@@ -58,7 +60,7 @@ export class Sobrevivencia extends ModoBatalha {
                 acoes.push(this.descansar());
             }
         } else {
-            const acaoAdversario = this.agir(adversario, [this._heroi]);
+            let acaoAdversario = this.agir(adversario, [this._heroi]);
             if (acaoAdversario != null) {
                 acoes.push(acaoAdversario);
             }
@@ -77,15 +79,15 @@ export class Sobrevivencia extends ModoBatalha {
     }
 
     private descansar(): ResultadoAcao {
-        const vida = this._heroi.recuperarVida(Math.round(this._heroi.vidaMaxima * Sobrevivencia.CURA_DESCANSO));
-        const energia = this._heroi.recuperarEnergia(Sobrevivencia.ENERGIA_DESCANSO);
+        let vida = this._heroi.recuperarVida(Math.round(this._heroi.vidaMaxima * 0.2));
+        let energia = this._heroi.recuperarEnergia(30);
         return {
             ator: this._heroi.nome,
             alvo: this._heroi.nome,
             tipo: "descanso",
             valor: vida,
             mensagem: `${this._heroi.nome} venceu a onda ${this._ondaAtual} e descansou: `
-                + `recuperou ${vida} de vida e ${energia} de energia.`,
+                + `recuperou ${vida} de vida e ${energia} de energia.`
         };
     }
 }
