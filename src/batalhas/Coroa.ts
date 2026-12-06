@@ -50,7 +50,7 @@ export class Coroa extends ModoBatalha {
             acoes.push(acao);
 
             if (ator == this._portador && alvo.estaVivo() && acao.valor > 0) {
-                let bonus = alvo.receberDano(Math.round(acao.valor * 0.3));
+                let bonus = alvo.receberDano(Math.round(acao.valor * 0.5));
                 acoes.push({
                     ator: ator.nome,
                     alvo: alvo.nome,
@@ -108,7 +108,9 @@ export class Coroa extends ModoBatalha {
                     mensagem = `${ator.nome} derrotou o portador ${derrotado.nome} e tomou a coroa!`;
                 }
                 this._portador = ator;
-                return { ator: ator.nome, alvo: derrotado.nome, tipo: "coroa", valor: 0, mensagem: mensagem };
+                let cura = ator.recuperarVida(Math.round(ator.vidaMaxima * 0.4));
+                mensagem += ` A coroa revigorou ${ator.nome} em ${cura} de vida.`;
+                return { ator: ator.nome, alvo: derrotado.nome, tipo: "coroa", valor: cura, mensagem: mensagem };
             }
         }
         return null;
