@@ -1,8 +1,9 @@
 import { Jogo } from "./Jogo.js";
+import { PainelErro } from "./ui/PainelErro.js";
 
-let jogo: Jogo = new Jogo();
+const jogo: Jogo = new Jogo();
+const painelErro: PainelErro = new PainelErro("alerta-erro");
 
-let app = document.getElementById("app");
-if(app != null) {
-    app.textContent = "Jogadores vivos: " + jogo.contarJogadoresVivos();
-}
+painelErro.executarSeguro(() => {
+    throw new Error("Teste do banner: se você está lendo isto, o tratamento de erros está ligado.");
+});

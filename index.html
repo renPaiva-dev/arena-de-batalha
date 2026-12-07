@@ -3,74 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arena de Batalha</title>
+    <title>Arena de Batalha · Crônicas de Anterra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
+    <header class="cabecalho">
         <h1>Arena de Batalha</h1>
+        <p class="subtitulo">Crônicas de Anterra: reúna seus combatentes e deixe o grimório registrar cada golpe.</p>
     </header>
+
+    <!-- Banner de erros: preenchido apenas por ui/PainelErro.ts -->
+    <div id="alerta-erro" class="alerta" role="alert" hidden>
+        <div class="alerta-corpo">
+            <p class="alerta-titulo">Não foi possível concluir a ação</p>
+            <p class="alerta-mensagem" data-alerta="mensagem"></p>
+            <p class="alerta-tipo" data-alerta="tipo" hidden></p>
+        </div>
+        <button type="button" class="botao-secundario" data-alerta="fechar">Dispensar</button>
+    </div>
+
     <main>
-        <section id="cadastro">
-            <h2>Cadastrar Personagem</h2>
+        <!-- Etapa 2: cadastro e cards -->
+        <section id="cadastro" class="painel">
+            <h2>Cadastrar combatente</h2>
             <form id="form-cadastro">
-                <div>
-                    <label for="classe-personagem">Classe:</label>
+                <fieldset disabled>
+                    <div class="campo">
+                        <label for="classe-personagem">Classe</label>
                         <select id="classe-personagem">
-                            <option value="jogador">Jogador</option>
                             <option value="guerreiro">Guerreiro</option>
                             <option value="mago">Mago</option>
+                            <option value="arqueiro">Arqueiro</option>
+                            <option value="paladino">Paladino</option>
+                            <option value="cronomante">Cronomante</option>
                             <option value="necromante">Necromante</option>
                         </select>
-                </div>
-
-                <div>
-                    <label for="nome-personagem">Nome:</label>
-                    <input type="text" id="nome-personagem" placeholder="Ex: Arthur" required>
-                </div>
-
-                <div>
-                    <label for="vida-personagem">Vida:</label>
-                    <input type="number" id="vida-personagem" min="1" max="100" required>
-                </div>
-
-                <div>
-                    <label for="ataque-personagem">Ataque:</label>
-                    <input type="number" id="ataque-personagem" min="1" max="70" required>
-                </div>
-
-                <button type="submit">Cadastrar</button>
+                    </div>
+                    <div class="campo">
+                        <label for="nome-personagem">Nome</label>
+                        <input type="text" id="nome-personagem" placeholder="Ex.: Arthur" required>
+                    </div>
+                    <div class="campo">
+                        <label for="vida-personagem">Vida</label>
+                        <input type="number" id="vida-personagem" required>
+                    </div>
+                    <div class="campo">
+                        <label for="ataque-personagem">Força de ataque</label>
+                        <input type="number" id="ataque-personagem" required>
+                    </div>
+                    <!-- Campos específicos de cada classe entram aqui (Etapa 2) -->
+                    <div id="campos-especificos" class="campos-especificos"></div>
+                    <button type="submit">Cadastrar</button>
+                </fieldset>
             </form>
         </section>
 
-        <section id="personagens">
-            <h2>Combatentes na Arena</h2>
-            <div id="lista-personagens"></div>
+        <section id="personagens" class="painel">
+            <h2>Combatentes na arena</h2>
+            <div id="lista-personagens" class="lista-cartas">
+                <p class="vazio">Nenhum combatente cadastrado ainda. Use o formulário acima para convocar o primeiro.</p>
+            </div>
         </section>
 
-        <section id="arena">
-            <h2>Arena de Combate</h2>
-            <div>
-                <label for="select-atacante">Atacante:</label>
-                <select id="select-atacante"></select>
-            </div>
-            
-            <div>
-                <label for="select-defensor">Defensor:</label>
-                <select id="select-defensor"></select>
-            </div>
-            
-            <div>
-                <button type="button" id="btn-atacar">Atacar</button>
-                <button type="button" id="btn-especial">Habilidade Especial</button>
-            </div>
-
+        <!-- Etapa 3: modo e participantes -->
+        <section id="modo" class="painel">
+            <h2>Modo de batalha</h2>
+            <fieldset disabled>
+                <div class="campo">
+                    <label for="select-modo">Modo</label>
+                    <select id="select-modo">
+                        <option value="duelo">Duelo</option>
+                        <option value="sobrevivencia">Sobrevivência</option>
+                        <option value="coroa">A Coroa</option>
+                    </select>
+                </div>
+                <div id="participantes" class="participantes"></div>
+                <button type="button" id="btn-iniciar-batalha">Iniciar batalha</button>
+            </fieldset>
         </section>
 
-        <section id="mensagens">
-            <h2>Log de Batalha</h2>
-            <div id="alerta-erro"></div>
-            <div id="log-batalha"></div>
+        <!-- Etapa 4: arena e turnos -->
+        <section id="arena" class="painel">
+            <h2>Arena de combate</h2>
+            <div class="acoes">
+                <button type="button" id="btn-proximo-turno" disabled>Próximo turno</button>
+                <button type="button" id="btn-executar-ate-fim" disabled>Executar até o fim</button>
+                <button type="button" id="btn-reiniciar" class="botao-secundario" disabled>Reiniciar</button>
+            </div>
+        </section>
+
+        <!-- Etapa 5: resultado final -->
+        <section id="resultado" class="painel" hidden>
+            <h2>Desfecho da batalha</h2>
+            <div id="resultado-conteudo"></div>
+        </section>
+
+        <!-- Etapa 4/6: log em forma de grimório -->
+        <section id="mensagens" class="painel">
+            <h2>Grimório de batalha</h2>
+            <div id="log-batalha" class="grimorio">
+                <p class="vazio">Nenhuma página escrita. O registro começa quando a batalha for iniciada.</p>
+            </div>
         </section>
     </main>
 
