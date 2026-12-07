@@ -1,6 +1,269 @@
+/* Arena de Batalha 2.0: tema inspirado em World of Anterra
+   Paleta: madeira escura, pergaminho, ouro envelhecido, verde-espectral (necromancia) e sangue (alertas). */
+
+:root {
+    --madeira-funda: #1d150f;
+    --madeira: #2b2118;
+    --couro: #3d2f24;
+    --bronze: #a68c69;
+    --ouro: #c9a24b;
+    --pergaminho: #f0e5c9;
+    --pergaminho-fosco: #cbbf9f;
+    --espectral: #7fd4a8;
+    --sangue: #e0675f;
+    --sangue-fundo: #3a1b19;
+
+    --fonte-titulo: "Cinzel", "Trajan Pro", Georgia, serif;
+    --fonte-texto: "IM Fell English", Georgia, "Times New Roman", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: sans-serif;
-    margin: 0 auto;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--madeira);
+    background-image: radial-gradient(ellipse at top, var(--couro) 0%, var(--madeira) 55%, var(--madeira-funda) 100%);
+    color: var(--pergaminho);
+    font-family: var(--fonte-texto);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+/* Moldura da página: a "mesa" do jogo */
+body > header,
+body > main,
+body > .alerta {
     max-width: 960px;
-    padding: 16px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body > header {
+    padding: 2.5rem 1rem 1.5rem;
+    text-align: center;
+}
+
+h1, h2 {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    color: var(--ouro);
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    letter-spacing: 0.06em;
+    text-shadow: 0 2px 0 var(--madeira-funda), 0 0 24px rgba(201, 162, 75, 0.25);
+}
+
+h2 {
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--bronze);
+}
+
+.subtitulo {
+    max-width: 34rem;
+    margin: 0.75rem auto 0;
+    font-style: italic;
+    color: var(--pergaminho-fosco);
+}
+
+main {
+    padding: 0 1rem 3rem;
+}
+
+/* Painéis: pergaminho escuro com borda dupla, como página de livro */
+.painel {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    background-color: var(--couro);
+    border: 3px double var(--bronze);
+    border-radius: 2px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.painel[hidden] {
+    display: none;
+}
+
+/* Formulários */
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    align-items: end;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.campos-especificos {
+    display: contents;
+}
+
+label {
+    color: var(--pergaminho-fosco);
+    font-size: 1rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    font: inherit;
+    color: var(--pergaminho);
+    background-color: var(--madeira-funda);
+    border: 1px solid var(--bronze);
+    border-radius: 2px;
+}
+
+input::placeholder {
+    color: var(--bronze);
+}
+
+/* Botões */
+button {
+    padding: 0.55rem 1.1rem;
+    font-family: var(--fonte-titulo);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--madeira-funda);
+    background-color: var(--ouro);
+    border: 1px solid var(--bronze);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #dcb85f;
+}
+
+button:disabled,
+fieldset:disabled button {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.botao-secundario {
+    color: var(--pergaminho);
+    background-color: transparent;
+}
+
+.botao-secundario:hover:not(:disabled) {
+    background-color: rgba(240, 229, 201, 0.12);
+}
+
+fieldset:disabled input,
+fieldset:disabled select {
+    opacity: 0.6;
+}
+
+:focus-visible {
+    outline: 2px solid var(--espectral);
+    outline-offset: 2px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Estados vazios e áreas que as próximas etapas vão preencher */
+.vazio {
+    margin: 0;
+    font-style: italic;
+    color: var(--pergaminho-fosco);
+}
+
+.lista-cartas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.participantes {
+    grid-column: 1 / -1;
+}
+
+.grimorio {
+    padding: 1rem 1.25rem;
+    background-color: var(--madeira-funda);
+    border-left: 4px solid var(--ouro);
+    border-radius: 2px;
+    max-height: 28rem;
+    overflow-y: auto;
+}
+
+/* Banner de erro (ui/PainelErro.ts) */
+.alerta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1.25rem;
+    background-color: var(--sangue-fundo);
+    color: var(--pergaminho);
+    border: 1px solid var(--sangue);
+    border-left-width: 6px;
+    border-radius: 2px;
+    width: calc(100% - 2rem);
+}
+
+.alerta[hidden] {
+    display: none;
+}
+
+.alerta-corpo p {
+    margin: 0;
+}
+
+.alerta-titulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    color: var(--sangue);
+}
+
+.alerta-tipo {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--pergaminho-fosco);
+    font-style: italic;
+}
+
+.alerta .botao-secundario {
+    flex-shrink: 0;
+    border-color: var(--sangue);
+}
+
+@media (max-width: 560px) {
+    .painel {
+        padding: 1rem;
+    }
+
+    .alerta {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
 }
