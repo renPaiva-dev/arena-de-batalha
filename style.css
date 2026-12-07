@@ -486,3 +486,56 @@ body > .alerta {
 /* Gancho para a batalha (Etapa 5): o main.ts só liga/desliga a classe no body */
 body.em-batalha .lateral .chama { animation-duration: 1.1s; }
 body.em-batalha .lateral .brilho { opacity: 1; }
+
+/* ---------- Etapa 4: modo e participantes ---------- */
+
+input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--ouro);
+}
+
+.descricao-modo,
+.resumo-batalha {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.descricao-modo {
+    font-style: italic;
+    color: var(--pergaminho-fosco);
+}
+
+.resumo-batalha {
+    padding: 0.6rem 0.9rem;
+    background-color: var(--madeira-funda);
+    border-left: 4px solid var(--espectral);
+}
+
+.participantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+}
+
+.opcoes-grupo {
+    grid-column: 1 / -1;
+}
+
+.opcoes-titulo {
+    margin: 0 0 0.4rem;
+    color: var(--pergaminho-fosco);
+}
+
+.opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--pergaminho);
+    cursor: pointer;
+}

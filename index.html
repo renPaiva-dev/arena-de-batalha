@@ -158,10 +158,10 @@
             </div>
         </section>
 
-        <!-- Etapa 3: modo e participantes -->
+        <!-- Etapa 4: modo e participantes -->
         <section id="modo" class="painel">
             <h2>Modo de batalha</h2>
-            <fieldset disabled>
+            <fieldset>
                 <div class="campo">
                     <label for="select-modo">Modo</label>
                     <select id="select-modo">
@@ -170,8 +170,14 @@
                         <option value="coroa">A Coroa</option>
                     </select>
                 </div>
+                <div class="campo">
+                    <label for="limite-turnos">Limite de turnos (opcional)</label>
+                    <input type="number" id="limite-turnos" step="1" placeholder="Padrão do modo">
+                </div>
+                <p id="descricao-modo" class="descricao-modo"></p>
                 <div id="participantes" class="participantes"></div>
-                <button type="button" id="btn-iniciar-batalha">Iniciar batalha</button>
+                <button type="button" id="btn-preparar-batalha">Preparar batalha</button>
+                <p id="resumo-batalha" class="resumo-batalha" role="status" hidden></p>
             </fieldset>
         </section>
 
