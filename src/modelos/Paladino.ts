@@ -34,7 +34,7 @@ export class Paladino extends Jogador {
     }
 
     descreverHabilidade(): string {
-        return "Luz Sagrada: consome toda a fé, recupera 15% da vida máxima mais 25% da fé gasta e ataca. "
+        return "Luz Sagrada: consome toda a fé, recupera 10% da vida máxima mais 20% da fé gasta e ataca. "
             + "Um quarto do dano bloqueado vira fé, e a fé reforça o escudo (até +10% de redução).";
     }
 
