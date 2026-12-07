@@ -267,3 +267,139 @@ fieldset:disabled select {
         animation: none !important;
     }
 }
+
+/* ---------- Etapa 2: cards dos combatentes ---------- */
+
+.carta {
+    --realce: var(--ouro);
+    flex: 1 1 260px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem;
+    background-color: var(--madeira);
+    border: 1px solid var(--bronze);
+    border-top: 4px solid var(--realce);
+    border-radius: 2px;
+}
+
+.carta[data-classe="necromante"] { --realce: var(--espectral); }
+.carta[data-classe="paladino"] { --realce: #e8d9a0; }
+.carta[data-classe="cronomante"] { --realce: #8fb4d9; }
+.carta[data-classe="arqueiro"] { --realce: #9ba657; }
+.carta[data-classe="mago"] { --realce: #b08fd9; }
+.carta[data-classe="guerreiro"] { --realce: #d98f5f; }
+
+.carta-topo h3 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    color: var(--pergaminho);
+    overflow-wrap: anywhere;
+}
+
+.carta-classe {
+    margin: 0;
+    font-style: italic;
+    color: var(--realce);
+}
+
+.carta.derrotado {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+/* Medidores */
+.medidor-rotulo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: var(--pergaminho-fosco);
+}
+
+.medidor-trilho {
+    height: 8px;
+    background-color: var(--madeira-funda);
+    border: 1px solid var(--bronze);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.medidor-preenchimento {
+    height: 100%;
+    background-color: var(--sangue);
+}
+
+.medidor-energia .medidor-preenchimento { background-color: #6fa3d1; }
+.medidor-servo .medidor-preenchimento { background-color: var(--espectral); }
+
+/* Atributos */
+.atributos {
+    margin: 0;
+    display: grid;
+    gap: 0.15rem;
+}
+
+.atributo {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.atributo dt { color: var(--pergaminho-fosco); }
+.atributo dd { margin: 0; text-align: right; }
+
+/* Habilidade */
+.habilidade {
+    padding: 0.6rem 0.75rem;
+    background-color: var(--madeira-funda);
+    border-left: 3px solid var(--bronze);
+}
+
+.habilidade p { margin: 0; }
+
+.habilidade-estado {
+    font-family: var(--fonte-titulo);
+    font-size: 0.9rem;
+    color: var(--pergaminho-fosco);
+}
+
+.habilidade-estado.pronta { color: var(--espectral); }
+
+.habilidade-custo {
+    font-size: 0.95rem;
+    color: var(--bronze);
+}
+
+.habilidade-descricao {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+/* Servos do Necromante */
+.servos-titulo {
+    margin: 0 0 0.35rem;
+    font-family: var(--fonte-titulo);
+    font-size: 0.95rem;
+    color: var(--espectral);
+}
+
+.servos-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.servo-caido {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.carta-remover {
+    align-self: flex-start;
+    margin-top: auto;
+}
