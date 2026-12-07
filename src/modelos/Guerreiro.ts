@@ -1,15 +1,15 @@
 import { Jogador } from "./Jogador.js";
+import { ResultadoAcao } from "./ResultadoAcao.js";
 
 export class Guerreiro extends Jogador {
     private _bonusAtaque: number;
 
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, bonusAtaque: number) {
-        if(vida < 0 || vida > 100 || forcaAtaque <= 0 || bonusAtaque < 0) {
-            throw new Error("Todos os atributos devem possuir valores válidos")
+        super(id, nome, vida, forcaAtaque);
+        if (bonusAtaque < 0) {
+            throw new Error("O bônus de ataque não pode ser negativo.");
         }
-        super(id, nome, vida, forcaAtaque)
         this._bonusAtaque = bonusAtaque;
-
     }
 
     get bonusAtaque() {
@@ -17,17 +17,27 @@ export class Guerreiro extends Jogador {
     }
 
     set bonusAtaque(bonusAtaque: number) {
-        if(bonusAtaque >= 0) {
+        if (bonusAtaque >= 0) {
             this._bonusAtaque = bonusAtaque;
         }
     }
 
-    public atacar(adversario: Jogador): void {
-        if(adversario.estaVivo() == true && this.estaVivo() == true) {
-            super.atacar(adversario);
-            adversario.receberDano(this.bonusAtaque)
-        }
+    custoHabilidade(): number {
+        return 30;
     }
 
+    descreverHabilidade(): string {
+        return "Golpe Furioso: aumenta o bônus de ataque em 3 e ataca em seguida.";
+    }
 
+    protected calcularDano(alvo: Jogador): number {
+        return super.calcularDano(alvo) + this._bonusAtaque;
+    }
+
+    protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
+        this._bonusAtaque += 3;
+        let ataque = this.atacar(alvos[0]);
+        return this.criarResultado(ataque.alvo, "habilidade", ataque.valor,
+            `${this.nome} usou Golpe Furioso (bônus agora ${this._bonusAtaque}) e causou ${ataque.valor} de dano em ${ataque.alvo}.`);
+    }
 }
