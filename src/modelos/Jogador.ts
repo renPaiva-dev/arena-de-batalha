@@ -1,4 +1,5 @@
 import { ResultadoAcao } from "./ResultadoAcao.js";
+import { JogadorDerrotadoError, EnergiaInsuficienteError } from "../excecoes/ExcecoesDoJogo.js";
 
 export abstract class Jogador {
     private _id: number;
@@ -136,14 +137,14 @@ export abstract class Jogador {
 
     protected gastarEnergia(custo: number): void {
         if (this._energia < custo) {
-            throw new Error(`${this.nome} precisa de ${custo} de energia, mas tem ${this._energia}.`);
+            throw new EnergiaInsuficienteError(this.nome, custo, this._energia)
         }
         this._energia -= custo;
     }
 
     protected verificarSePodeAgir(): void {
         if (!this.estaVivo()) {
-            throw new Error(`${this.nome} foi derrotado e não pode agir.`);
+            throw new JogadorDerrotadoError(this.nome)
         }
     }
 

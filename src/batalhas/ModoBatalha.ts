@@ -1,5 +1,6 @@
 import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
+import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 
 export interface ResultadoBatalha {
     modo: string;
@@ -16,7 +17,7 @@ export abstract class ModoBatalha {
 
     constructor(nome: string, limiteTurnos: number = 100) {
         if (limiteTurnos <= 0) {
-            throw new Error("O limite de turnos deve ser maior que zero.");
+            throw new BatalhaInvalidaError("o limite de turnos deve ser maior que zero");
         }
         this._nome = nome;
         this._limiteTurnos = limiteTurnos;
@@ -49,7 +50,7 @@ export abstract class ModoBatalha {
             this.validar();
         }
         if (this.terminou()) {
-            throw new Error(`A batalha ${this._nome} já terminou.`);
+            throw new BatalhaInvalidaError(`a batalha ${this._nome} já terminou`);
         }
         this._turno++;
         let acoes = this.jogarTurno();

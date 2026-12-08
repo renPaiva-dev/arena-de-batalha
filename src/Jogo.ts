@@ -1,4 +1,5 @@
 import { Jogador } from "./modelos/Jogador.js";
+import {JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError } from "./excecoes/ExcecoesDoJogo.js";
 
 export class Jogo {
     private _jogadores: Jogador[] = [];
@@ -15,7 +16,7 @@ export class Jogo {
         for (let i = 0; i < this._jogadores.length; i++) {
             if (this._jogadores[i].id == id) {
                 return this._jogadores[i];
-            }
+            }   
         }
         return null;
     }

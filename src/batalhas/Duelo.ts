@@ -1,6 +1,7 @@
 import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { ModoBatalha } from "./ModoBatalha.js";
+import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Duelo extends ModoBatalha {
     private _jogador1: Jogador;
@@ -14,10 +15,10 @@ export class Duelo extends ModoBatalha {
 
     protected validar(): void {
         if (this._jogador1 === this._jogador2 || this._jogador1.id == this._jogador2.id) {
-            throw new Error("Um personagem não pode duelar contra ele mesmo.");
+            throw new BatalhaInvalidaError("um personagem não pode duelar contra ele mesmo");
         }
         if (!this._jogador1.estaVivo() || !this._jogador2.estaVivo()) {
-            throw new Error("Os dois personagens precisam estar vivos para duelar.");
+            throw new BatalhaInvalidaError("os dois personagens precisam estar vivos para duelar");
         }
     }
 
