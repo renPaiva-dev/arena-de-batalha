@@ -30,6 +30,22 @@ export class Necromante extends Jogador {
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
         const servosVivos = this._servos.filter(s => s.vida > 0);
 
+        // Prioriza drenar de um servo vivo se já houver ao menos um e a vida não estiver no máximo.
+        if (servosVivos.length > 0 && this.vida < this.vidaMaxima) {
+            const alvoDreno = servosVivos[0];
+            const drenado = Math.min(15, alvoDreno.vida);
+            alvoDreno.vida -= drenado;
+            const curado = this.recuperarVida(drenado);
+
+            return this.criarResultado(
+                this.nome,
+                "habilidade",
+                curado,
+                `${this.nome} drenou ${drenado} de vida de ${alvoDreno.nome} e recuperou ${curado} de vida.`
+            );
+        }
+
+        // Invoca servo se ainda tiver espaço (máximo de 2 servos vivos).
         if (servosVivos.length < 2) {
             const novoServo: Servo = {
                 nome: `Esqueleto ${this._proximoServo}`,
@@ -47,6 +63,7 @@ export class Necromante extends Jogador {
             );
         }
 
+        // Se já tem 2 servos vivos e vida cheia, drena de um servo mesmo assim.
         const alvoDreno = servosVivos[0];
         const drenado = Math.min(15, alvoDreno.vida);
         alvoDreno.vida -= drenado;
