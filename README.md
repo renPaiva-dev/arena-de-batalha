@@ -2,7 +2,7 @@
 
 ## Identificação
 
-**Nome do jogo:** Arena de Batalha - World of Anterra
+**Nome do jogo:** Arena de Batalha - Crônicas de Anterra
 
 | Integrante | GitHub |
 |---|---|
