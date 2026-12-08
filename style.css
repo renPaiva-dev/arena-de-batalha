@@ -284,12 +284,18 @@ fieldset:disabled select {
     border-radius: 2px;
 }
 
-.carta[data-classe="necromante"] { --realce: var(--espectral); }
-.carta[data-classe="paladino"] { --realce: #e8d9a0; }
-.carta[data-classe="cronomante"] { --realce: #8fb4d9; }
-.carta[data-classe="arqueiro"] { --realce: #9ba657; }
-.carta[data-classe="mago"] { --realce: #b08fd9; }
-.carta[data-classe="guerreiro"] { --realce: #d98f5f; }
+.carta[data-classe="necromante"],
+.entrada[data-classe="necromante"] { --realce: var(--espectral); }
+.carta[data-classe="paladino"],
+.entrada[data-classe="paladino"] { --realce: #e8d9a0; }
+.carta[data-classe="cronomante"],
+.entrada[data-classe="cronomante"] { --realce: #8fb4d9; }
+.carta[data-classe="arqueiro"],
+.entrada[data-classe="arqueiro"] { --realce: #9ba657; }
+.carta[data-classe="mago"],
+.entrada[data-classe="mago"] { --realce: #b08fd9; }
+.carta[data-classe="guerreiro"],
+.entrada[data-classe="guerreiro"] { --realce: #d98f5f; }
 
 .carta-topo h3 {
     margin: 0;
@@ -538,4 +544,174 @@ input[type="checkbox"] {
     gap: 0.45rem;
     color: var(--pergaminho);
     cursor: pointer;
+}
+
+/* ---------- Etapa 5: batalha (efeitos, grimório, arena) ---------- */
+
+.carta { position: relative; }
+
+.carta.vida-baixa {
+    border-color: var(--sangue);
+    box-shadow: 0 0 0 1px var(--sangue), 0 0 14px rgba(224, 103, 95, 0.35);
+}
+
+.carta.vida-baixa .medidor-vida .medidor-preenchimento { animation: pulsar 1.4s ease-in-out infinite; }
+.carta.portador { box-shadow: 0 0 0 1px var(--ouro), 0 0 16px rgba(201, 162, 75, 0.35); }
+.carta.ator { animation: destacar 1s ease-out; }
+.carta.atingida { animation: golpe 0.4s ease-out; }
+.carta.curada { animation: cura 0.9s ease-out; }
+.carta.ator.atingida { animation: destacar 1s ease-out, golpe 0.4s ease-out; }
+.carta.ator.curada { animation: destacar 1s ease-out, cura 0.9s ease-out; }
+
+.selo {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 0.85rem;
+}
+
+.selo-coroa { color: var(--ouro); }
+.selo-alerta { color: var(--sangue); }
+
+.flutuante {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.9rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.6rem;
+    font-weight: 700;
+    pointer-events: none;
+    text-shadow: 0 2px 4px #000;
+    animation: flutuar 1.4s ease-out forwards;
+}
+
+.flutuante.dano { color: var(--sangue); }
+.flutuante.cura { color: var(--espectral); }
+
+.servo { position: relative; }
+.servo .flutuante { top: 0; right: 0; font-size: 1.05rem; }
+.servo-novo { animation: emergir 0.8s ease-out backwards; }
+
+@keyframes destacar {
+    0% { box-shadow: 0 0 0 0 rgba(201, 162, 75, 0); }
+    30% { box-shadow: 0 0 0 3px var(--ouro), 0 0 20px rgba(201, 162, 75, 0.5); }
+    100% { box-shadow: 0 0 0 0 rgba(201, 162, 75, 0); }
+}
+
+@keyframes golpe {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+}
+
+@keyframes cura {
+    0% { box-shadow: 0 0 0 0 rgba(127, 212, 168, 0); }
+    35% { box-shadow: 0 0 0 3px var(--espectral), 0 0 20px rgba(127, 212, 168, 0.45); }
+    100% { box-shadow: 0 0 0 0 rgba(127, 212, 168, 0); }
+}
+
+@keyframes flutuar {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-36px); }
+}
+
+@keyframes emergir {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes pulsar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+/* Grimório: uma página por turno */
+.pagina { margin-bottom: 1.1rem; }
+
+.pagina h3 {
+    margin: 0 0 0.4rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1rem;
+    color: var(--bronze);
+    border-bottom: 1px dotted var(--bronze);
+}
+
+.pagina-atual h3 { color: var(--ouro); }
+
+.entradas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+}
+
+.entrada {
+    --realce: var(--ouro);
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.5rem;
+    animation: surgir 0.45s ease-out backwards;
+}
+
+.glifo { color: var(--realce); text-align: center; }
+.entrada.tipo-habilidade .glifo { text-shadow: 0 0 8px var(--realce); }
+.entrada.tipo-coroa .entrada-texto { color: var(--ouro); }
+
+@keyframes surgir {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Arena: a barra de controles acompanha a tela enquanto se olha os cards */
+#arena {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+}
+
+.estado-batalha {
+    margin: 0.75rem 0 0;
+    font-style: italic;
+    color: var(--pergaminho-fosco);
+}
+
+/* ---------- Etapa 6: resultado final ---------- */
+
+.resultado-titulo {
+    margin: 0 0 0.5rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.6rem;
+    color: var(--ouro);
+}
+
+.resultado-lista { margin: 0 0 1rem; padding-left: 1.2rem; }
+.resultado-dados { max-width: 22rem; }
+
+/* ---------- Etapa 7: responsividade e acessibilidade ---------- */
+
+.pular-conteudo {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    z-index: 20;
+    padding: 0.5rem 1rem;
+    background-color: var(--ouro);
+    color: var(--madeira-funda);
+    font-family: var(--fonte-titulo);
+}
+
+.pular-conteudo:focus { top: 0.5rem; }
+
+@media (max-width: 560px) {
+    .carta { max-width: none; flex-basis: 100%; }
+    .acoes button { flex: 1 1 100%; }
+    #arena { padding: 0.75rem 1rem; }
+    #arena h2 { display: none; }
+}
+
+@media (pointer: coarse) {
+    button, input, select { min-height: 44px; }
+    input[type="checkbox"] { min-height: 22px; min-width: 22px; }
 }
