@@ -50,7 +50,7 @@ Jogo de batalha por turnos desenvolvido em TypeScript, HTML e CSS, inspirado na 
 | Integrante | GitHub | Responsabilidade | Principais contribuições |
 |---|---|---|---|
 | Renato de Paiva | renPaiva-dev | _a definir_ | _a definir_ |
-| Alisson Gabriel | _seu-usuario-github_ | Interface web | Montagem dos painéis da UI, integração no `main.ts` com `ControleBatalha`, grimório, desfecho, tratamento de erros via `try/catch` e implementação da classe `Necromante`. |
+| Alisson Gabriel | alissong099 | Interface web | Montagem dos painéis da UI, integração no `main.ts` com `ControleBatalha`, grimório, desfecho, tratamento de erros via `try/catch` e implementação da classe `Necromante`. |
 | Samuel Alves | _a definir_ | _a definir_ | _a definir_ |
 
 ## Utilização de IA
