@@ -267,3 +267,275 @@ fieldset:disabled select {
         animation: none !important;
     }
 }
+
+/* ---------- Etapa 2: cards dos combatentes ---------- */
+
+.carta {
+    --realce: var(--ouro);
+    flex: 1 1 260px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem;
+    background-color: var(--madeira);
+    border: 1px solid var(--bronze);
+    border-top: 4px solid var(--realce);
+    border-radius: 2px;
+}
+
+.carta[data-classe="necromante"] { --realce: var(--espectral); }
+.carta[data-classe="paladino"] { --realce: #e8d9a0; }
+.carta[data-classe="cronomante"] { --realce: #8fb4d9; }
+.carta[data-classe="arqueiro"] { --realce: #9ba657; }
+.carta[data-classe="mago"] { --realce: #b08fd9; }
+.carta[data-classe="guerreiro"] { --realce: #d98f5f; }
+
+.carta-topo h3 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    color: var(--pergaminho);
+    overflow-wrap: anywhere;
+}
+
+.carta-classe {
+    margin: 0;
+    font-style: italic;
+    color: var(--realce);
+}
+
+.carta.derrotado {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+/* Medidores */
+.medidor-rotulo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: var(--pergaminho-fosco);
+}
+
+.medidor-trilho {
+    height: 8px;
+    background-color: var(--madeira-funda);
+    border: 1px solid var(--bronze);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.medidor-preenchimento {
+    height: 100%;
+    background-color: var(--sangue);
+}
+
+.medidor-energia .medidor-preenchimento { background-color: #6fa3d1; }
+.medidor-servo .medidor-preenchimento { background-color: var(--espectral); }
+
+/* Atributos */
+.atributos {
+    margin: 0;
+    display: grid;
+    gap: 0.15rem;
+}
+
+.atributo {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.atributo dt { color: var(--pergaminho-fosco); }
+.atributo dd { margin: 0; text-align: right; }
+
+/* Habilidade */
+.habilidade {
+    padding: 0.6rem 0.75rem;
+    background-color: var(--madeira-funda);
+    border-left: 3px solid var(--bronze);
+}
+
+.habilidade p { margin: 0; }
+
+.habilidade-estado {
+    font-family: var(--fonte-titulo);
+    font-size: 0.9rem;
+    color: var(--pergaminho-fosco);
+}
+
+.habilidade-estado.pronta { color: var(--espectral); }
+
+.habilidade-custo {
+    font-size: 0.95rem;
+    color: var(--bronze);
+}
+
+.habilidade-descricao {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+/* Servos do Necromante */
+.servos-titulo {
+    margin: 0 0 0.35rem;
+    font-family: var(--fonte-titulo);
+    font-size: 0.95rem;
+    color: var(--espectral);
+}
+
+.servos-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.servo-caido {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.carta-remover {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* ---------- Etapa 3: laterais de RPG (puramente decorativas) ---------- */
+
+.lateral {
+    display: none;
+}
+
+/* O conteúdo fica sempre acima das laterais */
+body > header,
+body > main,
+body > .alerta {
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 1280px) {
+    .lateral {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        z-index: 0;
+        /* usa só o espaço que sobra ao lado da coluna central de 960px */
+        width: min(calc((100vw - 960px) / 2 - 24px), 300px);
+        height: min(86vh, 700px);
+        pointer-events: none;
+        opacity: 0.92;
+        transition: opacity 0.4s ease;
+    }
+
+    .lateral-esquerda { left: 12px; }
+    .lateral-direita { right: 12px; }
+
+    .lateral svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+}
+
+.lateral .chao { fill: #000; opacity: 0.35; }
+.lateral .metal { fill: var(--couro); stroke: var(--bronze); stroke-width: 1.5; }
+.lateral .sombra { fill: var(--madeira-funda); stroke: var(--bronze); stroke-width: 1; }
+.lateral .pano { fill: #5a2320; stroke: var(--bronze); stroke-width: 1; }
+.lateral .haste { stroke: var(--bronze); stroke-width: 4; fill: none; stroke-linecap: round; }
+.lateral .haste.fina { stroke-width: 3; }
+.lateral .braco { stroke: var(--bronze); stroke-width: 8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.lateral .fenda { fill: var(--madeira-funda); }
+.lateral .ouro { stroke: var(--ouro); stroke-width: 2; fill: none; }
+
+.lateral .brasa-chama { fill: #d98f5f; }
+.lateral .brasa-miolo { fill: #f0d27a; }
+
+.lateral .manto { fill: #121c16; stroke: var(--espectral); stroke-opacity: 0.35; stroke-width: 1.2; }
+.lateral .dobra { stroke: var(--espectral); stroke-opacity: 0.18; stroke-width: 1; fill: none; }
+.lateral .braco-manto { stroke: #121c16; stroke-width: 12; fill: none; stroke-linecap: round; }
+.lateral .rosto { fill: #060d09; }
+.lateral .olho { fill: var(--espectral); }
+.lateral .espectro { fill: var(--espectral); }
+.lateral .espectro-miolo { fill: #d6f5e5; }
+.lateral .alma { fill: var(--espectral); opacity: 0.4; }
+.lateral .osso { fill: var(--pergaminho-fosco); }
+
+/* Única animação em repouso: a chama tremula */
+.lateral .chama {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: tremular 2.6s ease-in-out infinite;
+}
+
+.lateral .brilho {
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+}
+
+@keyframes tremular {
+    0%, 100% { transform: scale(1, 1); }
+    30% { transform: scale(0.95, 1.07); }
+    62% { transform: scale(1.04, 0.97); }
+}
+
+/* Gancho para a batalha (Etapa 5): o main.ts só liga/desliga a classe no body */
+body.em-batalha .lateral .chama { animation-duration: 1.1s; }
+body.em-batalha .lateral .brilho { opacity: 1; }
+
+/* ---------- Etapa 4: modo e participantes ---------- */
+
+input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--ouro);
+}
+
+.descricao-modo,
+.resumo-batalha {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.descricao-modo {
+    font-style: italic;
+    color: var(--pergaminho-fosco);
+}
+
+.resumo-batalha {
+    padding: 0.6rem 0.9rem;
+    background-color: var(--madeira-funda);
+    border-left: 4px solid var(--espectral);
+}
+
+.participantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+}
+
+.opcoes-grupo {
+    grid-column: 1 / -1;
+}
+
+.opcoes-titulo {
+    margin: 0 0 0.4rem;
+    color: var(--pergaminho-fosco);
+}
+
+.opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--pergaminho);
+    cursor: pointer;
+}
