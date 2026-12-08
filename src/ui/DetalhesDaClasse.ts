@@ -6,7 +6,8 @@ import { Paladino } from "../modelos/Paladino.js";
 import { Cronomante } from "../modelos/Cronomante.js";
 import { Necromante } from "../modelos/Necromante.js";
 import { ClasseId } from "./FabricaPersonagens.js";
-import { criarElemento, criarLinhaAtributo, criarMedidor } from "./Tela.js";
+import { EfeitosTurno } from "./Efeitos.js";
+import { criarElemento, criarFlutuante, criarLinhaAtributo, criarMedidor } from "./Tela.js";
 
 /**
  * Único lugar da interface que distingue uma classe da outra, e só para APRESENTAR:
@@ -59,14 +60,14 @@ export function criarAtributosExtras(jogador: Jogador): HTMLElement[] {
 }
 
 /** Bloco extra no fim do card. Hoje só o Necromante tem um: a lista de servos. */
-export function criarBlocoEspecial(jogador: Jogador): HTMLElement | null {
+export function criarBlocoEspecial(jogador: Jogador, efeitos: EfeitosTurno | null = null): HTMLElement | null {
     if (jogador instanceof Necromante) {
-        return criarBlocoServos(jogador);
+        return criarBlocoServos(jogador, efeitos);
     }
     return null;
 }
 
-function criarBlocoServos(necromante: Necromante): HTMLElement {
+function criarBlocoServos(necromante: Necromante, efeitos: EfeitosTurno | null): HTMLElement {
     let bloco = criarElemento("div", "servos");
     bloco.append(criarElemento("p", "servos-titulo", "Servos"));
 
@@ -76,11 +77,21 @@ function criarBlocoServos(necromante: Necromante): HTMLElement {
         return bloco;
     }
 
+    // Efeitos vêm da comparação antes/depois: servo novo "emerge", servo drenado mostra a diferença.
+    let primeiroNovo = efeitos?.servosNovos.get(necromante.id) ?? servos.length;
+    let variacoes = efeitos?.variacaoServos.get(necromante.id) ?? [];
+
     let lista = criarElemento("ul", "servos-lista");
     for (let i = 0; i < servos.length; i++) {
         let servo = servos[i];
-        let item = criarElemento("li", servo.vida > 0 ? "servo" : "servo servo-caido");
+        let classes = "servo";
+        if (servo.vida <= 0) classes += " servo-caido";
+        if (i >= primeiroNovo) classes += " servo-novo";
+        let item = criarElemento("li", classes);
         item.append(criarMedidor(servo.nome, servo.vida, servo.vidaMaxima, "medidor-servo"));
+        if (variacoes[i] != undefined && variacoes[i] != 0) {
+            item.append(criarFlutuante(variacoes[i]));
+        }
         lista.append(item);
     }
     bloco.append(lista);
