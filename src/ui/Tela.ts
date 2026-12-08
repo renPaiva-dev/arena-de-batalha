@@ -58,3 +58,11 @@ export function criarLinhaAtributo(rotulo: string, valor: string): HTMLElement {
     linha.append(criarElemento("dd", undefined, valor));
     return linha;
 }
+
+/** Número que sobe e some sobre um card (dano em vermelho, cura em verde). Remove-se sozinho. */
+export function criarFlutuante(valor: number): HTMLElement {
+    let texto = valor > 0 ? `+${valor}` : String(valor);
+    let elemento = criarElemento("span", valor > 0 ? "flutuante cura" : "flutuante dano", texto);
+    window.setTimeout(() => elemento.remove(), 1600);
+    return elemento;
+}
