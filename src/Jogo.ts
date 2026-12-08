@@ -5,12 +5,12 @@ export class Jogo {
     private _jogadores: Jogador[] = [];
 
     incluir(jogador: Jogador): boolean {
-        if (this.consultar(jogador.id) != null) {
-            return false;
-        }
-        this._jogadores.push(jogador);
-        return true;
+    if (this.consultar(jogador.id) != null) {
+        throw new JogadorDuplicadoError(jogador.nome, jogador.id);
     }
+    this._jogadores.push(jogador);
+    return true;
+}
 
     consultar(id: number): Jogador | null {
         for (let i = 0; i < this._jogadores.length; i++) {
@@ -22,26 +22,29 @@ export class Jogo {
     }
 
     excluir(id: number): boolean {
-        for (let i = 0; i < this._jogadores.length; i++) {
-            if (this._jogadores[i].id == id) {
-                this._jogadores.splice(i, 1);
-                return true;
-            }
+    for (let i = 0; i < this._jogadores.length; i++) {
+        if (this._jogadores[i].id == id) {
+            this._jogadores.splice(i, 1);
+            return true;
         }
-        return false;
     }
+    throw new JogadorNaoEncontradoError(id);
+}
 
     contarJogadoresVivos(): number {
         return this.listarJogadoresVivos().length;
     }
 
     recuperarEnergia(id: number, valor: number): number {
-        let jogador = this.consultar(id);
-        if (jogador == null) {
-            return 0;
-        }
-        return jogador.recuperarEnergia(valor);
+    let jogador = this.consultar(id);
+    if (jogador == null) {
+        throw new JogadorNaoEncontradoError(id);
     }
+    if (!jogador.estaVivo()) {
+        throw new JogadorDerrotadoError(jogador.nome);
+    }
+    return jogador.recuperarEnergia(valor);
+}
 
     consultarMaisForte(): Jogador | null {
         let maisForte: Jogador | null = null;
