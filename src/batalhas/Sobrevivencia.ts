@@ -1,6 +1,7 @@
 import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { ModoBatalha } from "./ModoBatalha.js";
+import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Sobrevivencia extends ModoBatalha {
     private _heroi: Jogador;
@@ -27,20 +28,20 @@ export class Sobrevivencia extends ModoBatalha {
 
     protected validar(): void {
         if (this._ondas.length == 0) {
-            throw new Error("A sobrevivência precisa de pelo menos um adversário.");
+            throw new BatalhaInvalidaError("a sobrevivência precisa de pelo menos um adversário");
         }
         if (!this._heroi.estaVivo()) {
-            throw new Error("O herói precisa estar vivo.");
+            throw new BatalhaInvalidaError("o herói precisa estar vivo");
         }
         for (let i = 0; i < this._ondas.length; i++) {
             if (this._ondas[i] == this._heroi) {
-                throw new Error(`${this._heroi.nome} não pode ser herói e adversário ao mesmo tempo.`);
+                throw new BatalhaInvalidaError(`${this._heroi.nome} não pode ser herói e adversário ao mesmo tempo`);
             }
             if (!this._ondas[i].estaVivo()) {
-                throw new Error("Todos os adversários precisam estar vivos.");
+                throw new BatalhaInvalidaError("todos os adversários precisam estar vivos");
             }
             if (this._ondas.indexOf(this._ondas[i]) != i) {
-                throw new Error("Um adversário não pode aparecer em mais de uma onda.");
+                throw new BatalhaInvalidaError("um adversário não pode aparecer em mais de uma onda");
             }
         }
     }

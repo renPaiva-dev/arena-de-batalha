@@ -1,6 +1,7 @@
 import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { ModoBatalha } from "./ModoBatalha.js";
+import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Coroa extends ModoBatalha {
     private _participantes: Jogador[];
@@ -21,14 +22,14 @@ export class Coroa extends ModoBatalha {
 
     protected validar(): void {
         if (this._participantes.length < 3) {
-            throw new Error("A Coroa precisa de pelo menos 3 participantes.");
+            throw new BatalhaInvalidaError("a Coroa precisa de pelo menos 3 participantes");
         }
         for (let i = 0; i < this._participantes.length; i++) {
             if (!this._participantes[i].estaVivo()) {
-                throw new Error("Todos os participantes precisam estar vivos.");
+                throw new BatalhaInvalidaError("todos os participantes precisam estar vivos");
             }
             if (this._participantes.indexOf(this._participantes[i]) != i) {
-                throw new Error("Um participante não pode aparecer duas vezes.");
+                throw new BatalhaInvalidaError("um participante não pode aparecer duas vezes");
             }
         }
     }
