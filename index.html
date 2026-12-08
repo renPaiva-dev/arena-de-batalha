@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="pular-conteudo" href="#cadastro">Ir para o conteúdo</a>
     <!-- Laterais decorativas (Etapa 3): arte original em SVG, só aparecem em telas largas -->
     <aside class="lateral lateral-esquerda" aria-hidden="true">
         <svg viewBox="0 0 220 520" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" focusable="false">
@@ -181,18 +182,20 @@
             </fieldset>
         </section>
 
-        <!-- Etapa 4: arena e turnos -->
-        <section id="arena" class="painel">
-            <h2>Arena de combate</h2>
+        <!-- Etapa 5: arena e turnos -->
+        <section id="arena" class="painel" aria-labelledby="titulo-arena">
+            <h2 id="titulo-arena">Arena de combate</h2>
             <div class="acoes">
                 <button type="button" id="btn-proximo-turno" disabled>Próximo turno</button>
                 <button type="button" id="btn-executar-ate-fim" disabled>Executar até o fim</button>
-                <button type="button" id="btn-reiniciar" class="botao-secundario" disabled>Reiniciar</button>
+                <button type="button" id="btn-pular" class="botao-secundario" hidden disabled>Pular animação</button>
+                <button type="button" id="btn-reiniciar" class="botao-secundario" disabled>Reiniciar combatentes</button>
             </div>
+            <p id="estado-batalha" class="estado-batalha" role="status"></p>
         </section>
 
         <!-- Etapa 5: resultado final -->
-        <section id="resultado" class="painel" hidden>
+        <section id="resultado" class="painel" aria-live="polite" hidden>
             <h2>Desfecho da batalha</h2>
             <div id="resultado-conteudo"></div>
         </section>
@@ -200,9 +203,7 @@
         <!-- Etapa 4/6: log em forma de grimório -->
         <section id="mensagens" class="painel">
             <h2>Grimório de batalha</h2>
-            <div id="log-batalha" class="grimorio">
-                <p class="vazio">Nenhuma página escrita. O registro começa quando a batalha for iniciada.</p>
-            </div>
+            <div id="log-batalha" class="grimorio" role="log" aria-label="Registro da batalha" tabindex="0"></div>
         </section>
     </main>
 
