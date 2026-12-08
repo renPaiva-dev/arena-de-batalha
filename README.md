@@ -2,42 +2,55 @@
 
 ## Identificação
 
-**Nome do jogo:** _a definir_
+**Nome do jogo:** Arena de Batalha - World of Anterra
 
 | Integrante | GitHub |
 |---|---|
 | Renato de Paiva | [renPaiva-dev](https://github.com/renPaiva-dev) |
-| Alisson Gabriel | _a definir_ |
+| Alisson Gabriel | [alissong099](https://github.com/alissong099) |
 | Samuel Alves | _a definir_ |
 
 ## Descrição
 
-_Proposta e principais características do jogo._
+Jogo de batalha por turnos desenvolvido em TypeScript, HTML e CSS, inspirado na temática *World of Anterra* e construído a partir da base de Programação Orientada a Objetos da disciplina. O projeto separa estritamente as regras de domínio e modos de batalha da interface web, permitindo cadastrar combatentes, configurar partidas, acompanhar cada turno no grimório, visualizar o desfecho e lidar com erros de forma amigável.
 
 ## Funcionalidades
 
 ### Personagens
 
-_Personagens implementados e suas habilidades._
+- **Jogador (base):** Define atributos essenciais (vida, força de ataque, energia e estado de atividade) e operações comuns de combate e recuperação.
+- **Guerreiro:** Combina ataque físico com bônus de ataque e mecânica própria de combate.
+- **Mago:** Utiliza energia/mana para potencializar ataques e ações mágicas.
+- **Necromante:** Invoca servos auxiliares (como esqueletos) que fortalecem o dano do conjurador e podem ser drenados para recuperar vida.
+- **Demais classes da equipe:** Outros personagens implementados pela equipe com habilidades e comportamentos distintos.
 
 ### Modos de batalha
 
-_Modos de batalha implementados e suas regras._
+- **Duelo:** Confronto direto entre dois combatentes até a derrota ou limite de turnos.
+- **Sobrevivência:** Enfrentamento sequencial em ondas de adversários.
+- **Coroa:** Disputa em que o combatente que derrota um adversário conquista a coroa e passa a ser alvo de atenção especial.
+- **Demais modos da equipe:** Modos adicionais implementados pela equipe seguindo a base de modos de batalha.
 
 ### Outros recursos
 
-_Demais recursos implementados._
+- Cadastro e remoção de combatentes na interface com geração de ID e atualização automática da seleção de participantes.
+- Configuração de modo e limite de turnos antes do início da partida.
+- Controle de execução com avanço turno a turno, execução automática/pausa/pular e reinício de batalha.
+- Registro de ações organizado por turno no **Grimório de Batalha** e painel de **Desfecho da Batalha**.
+- Tratamento centralizado de erros na interface com `try/catch` exibindo mensagens claras ao usuário sem expor lógica de domínio no DOM.
 
 ## Diferenciais criativos
 
-_Principais características que diferenciam o jogo._
+- **Ambientação *World of Anterra* e Grimório de Batalha:** Visual temático com registro das ações narrado turno a turno como páginas de grimório.
+- **Leitura de estado e efeitos visuais:** Destaques na arena e indicadores de dano, cura, vida baixa, combatentes derrotados, ondas e portador da coroa derivados do estado retornado pelo domínio.
+- **Invocação e dreno de servos no Necromante:** Mecânica de conjuração de servos que amplia o dano ofensivo e oferece alternativa de recuperação de vida.
 
 ## Contribuições
 
 | Integrante | GitHub | Responsabilidade | Principais contribuições |
 |---|---|---|---|
 | Renato de Paiva | renPaiva-dev | _a definir_ | _a definir_ |
-| Alisson Gabriel | _a definir_ | _a definir_ | _a definir_ |
+| Alisson Gabriel | _seu-usuario-github_ | Interface web | Montagem dos painéis da UI, integração no `main.ts` com `ControleBatalha`, grimório, desfecho, tratamento de erros via `try/catch` e implementação da classe `Necromante`. |
 | Samuel Alves | _a definir_ | _a definir_ | _a definir_ |
 
 ## Utilização de IA
@@ -46,8 +59,8 @@ _Principais características que diferenciam o jogo._
 |---|---|---|
 | Renato de Paiva | _a definir_ | _a definir_ |
 | Renato de Paiva | _a definir_ | _a definir_ |
-| Alisson Gabriel | _a definir_ | _a definir_ |
-| Alisson Gabriel | _a definir_ | _a definir_ |
+| Alisson Gabriel | Como conectar `ControleBatalha`, `PainelArena`, `PainelLog` e `PainelResultado` no `main.ts` mantendo a separação entre interface e domínio? | Gerou a ligação dos eventos da arena e do preparo da batalha; validado no navegador após corrigir `new PainelResultado()` sem argumentos e passar o ID correto do grimório. |
+| Alisson Gabriel | Revise a classe `Necromante` herdando de `Jogador` e retornando `ResultadoAcao` sem lógica de batalha na UI. | Ajustada a numeração de servos e validado o reaproveitamento de `super.calcularDano(alvo)` e `ResultadoAcao` na execução dos turnos. |
 | Samuel Alves | _a definir_ | _a definir_ |
 | Samuel Alves | _a definir_ | _a definir_ |
 

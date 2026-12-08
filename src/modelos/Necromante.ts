@@ -9,8 +9,9 @@ export interface Servo {
 
 export class Necromante extends Jogador {
     private _servos: Servo[] = [];
-    
-    constructor(id: number, nome: string, vida: number, forcaAtaque: number, energia: number) {
+    private _proximoServo: number = 1;
+
+    constructor(id: number, nome: string, vida: number, forcaAtaque: number, energia: number = 100) {
         super(id, nome, vida, forcaAtaque, energia);
     }
 
@@ -23,54 +24,45 @@ export class Necromante extends Jogador {
     }
 
     descreverHabilidade(): string {
-        return "Erga-se: invoca um servo para lutar e recupera combatentes. Invocando no máximo 2 servos. " + "Recupera a vida drenando do seu servo."
+        return "Erga-se: invoca até 2 servos que fortalecem o dano ou drena vida de um servo para se curar.";
     }
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
-        if (this._servos.filter(s => s.vida > 0).length < 2) {
+        const servosVivos = this._servos.filter(s => s.vida > 0);
+
+        if (servosVivos.length < 2) {
             const novoServo: Servo = {
-                nome: `Esqueleto ${this._servos.length + 1}`,
+                nome: `Esqueleto ${this._proximoServo}`,
                 vida: 30,
                 vidaMaxima: 30
             };
+            this._proximoServo++;
             this._servos.push(novoServo);
 
             return this.criarResultado(
                 this.nome,
                 "habilidade",
-                1,
-                `${this.nome} invocou ${novoServo.nome}`
+                novoServo.vida,
+                `${this.nome} invocou ${novoServo.nome}.`
             );
         }
 
-        const servoVivo = this._servos.find(s => s.vida > 0);
-        if (servoVivo) {
-            const drenado = Math.min(15, servoVivo.vida);
-            servoVivo.vida -= drenado;
-            const curado = this.recuperarVida(drenado);
-
-            return this.criarResultado(
-                this.nome,
-                "habilidade",
-                curado,
-                `${this.nome} drenou ${drenado} de vida de ${servoVivo.nome} e recuperou ${curado} de vida.`
-            );
-        }
+        const alvoDreno = servosVivos[0];
+        const drenado = Math.min(15, alvoDreno.vida);
+        alvoDreno.vida -= drenado;
+        const curado = this.recuperarVida(drenado);
 
         return this.criarResultado(
             this.nome,
             "habilidade",
-            0,
-            `${this.nome} tentou usar sua habilidade, mas não tem servos vivos para drenar.`
-        )
+            curado,
+            `${this.nome} drenou ${drenado} de vida de ${alvoDreno.nome} e recuperou ${curado} de vida.`
+        );
     }
 
     protected calcularDano(alvo: Jogador): number {
         const danoBase = super.calcularDano(alvo);
         const servosVivos = this._servos.filter(s => s.vida > 0).length;
-        const bonusServos = servosVivos * 10;
-
-        return danoBase + bonusServos;
+        return danoBase + servosVivos * 10;
     }
-
 }
