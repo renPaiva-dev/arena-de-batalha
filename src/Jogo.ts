@@ -1,50 +1,50 @@
 import { Jogador } from "./modelos/Jogador.js";
-import {JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError } from "./excecoes/ExcecoesDoJogo.js";
+import { JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError } from "./excecoes/ExcecoesDoJogo.js";
 
 export class Jogo {
     private _jogadores: Jogador[] = [];
 
     incluir(jogador: Jogador): boolean {
-    if (this.consultar(jogador.id) != null) {
-        throw new JogadorDuplicadoError(jogador.nome, jogador.id);
+        if (this.consultar(jogador.id) != null) {
+            throw new JogadorDuplicadoError(jogador.nome, jogador.id);
+        }
+        this._jogadores.push(jogador);
+        return true;
     }
-    this._jogadores.push(jogador);
-    return true;
-}
 
     consultar(id: number): Jogador | null {
         for (let i = 0; i < this._jogadores.length; i++) {
             if (this._jogadores[i].id == id) {
                 return this._jogadores[i];
-            }   
+            }
         }
         return null;
     }
 
     excluir(id: number): boolean {
-    for (let i = 0; i < this._jogadores.length; i++) {
-        if (this._jogadores[i].id == id) {
-            this._jogadores.splice(i, 1);
-            return true;
+        for (let i = 0; i < this._jogadores.length; i++) {
+            if (this._jogadores[i].id == id) {
+                this._jogadores.splice(i, 1);
+                return true;
+            }
         }
+        throw new JogadorNaoEncontradoError(id);
     }
-    throw new JogadorNaoEncontradoError(id);
-}
 
     contarJogadoresVivos(): number {
         return this.listarJogadoresVivos().length;
     }
 
     recuperarEnergia(id: number, valor: number): number {
-    let jogador = this.consultar(id);
-    if (jogador == null) {
-        throw new JogadorNaoEncontradoError(id);
+        let jogador = this.consultar(id);
+        if (jogador == null) {
+            throw new JogadorNaoEncontradoError(id);
+        }
+        if (!jogador.estaVivo()) {
+            throw new JogadorDerrotadoError(jogador.nome);
+        }
+        return jogador.recuperarEnergia(valor);
     }
-    if (!jogador.estaVivo()) {
-        throw new JogadorDerrotadoError(jogador.nome);
-    }
-    return jogador.recuperarEnergia(valor);
-}
 
     consultarMaisForte(): Jogador | null {
         let maisForte: Jogador | null = null;

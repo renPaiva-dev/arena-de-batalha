@@ -137,14 +137,14 @@ export abstract class Jogador {
 
     protected gastarEnergia(custo: number): void {
         if (this._energia < custo) {
-            throw new EnergiaInsuficienteError(this.nome, custo, this._energia)
+            throw new EnergiaInsuficienteError(this.nome, custo, this._energia);
         }
         this._energia -= custo;
     }
 
     protected verificarSePodeAgir(): void {
         if (!this.estaVivo()) {
-            throw new JogadorDerrotadoError(this.nome)
+            throw new JogadorDerrotadoError(this.nome);
         }
     }
 
