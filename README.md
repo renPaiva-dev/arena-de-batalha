@@ -92,4 +92,6 @@ npm test
 
 ## Publicação
 
-_Link da aplicação publicada._
+A aplicação é publicada no GitHub Pages por um workflow do GitHub Actions ([.github/workflows/pages.yml](.github/workflows/pages.yml)). A cada push na `main`, ele instala as dependências, roda os testes, compila o TypeScript e publica o `index.html`, o `style.css` e a pasta `dist`.
+
+Link: https://renpaiva-dev.github.io/arena-de-batalha/
