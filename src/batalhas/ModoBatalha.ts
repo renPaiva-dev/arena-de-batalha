@@ -45,6 +45,10 @@ export abstract class ModoBatalha {
 
     protected abstract definirVencedores(): Jogador[];
 
+    verificar(): void {
+        this.validar();
+    }
+
     executarTurno(): ResultadoAcao[] {
         if (this._turno == 0) {
             this.validar();

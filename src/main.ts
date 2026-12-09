@@ -77,6 +77,7 @@ painelModo.aoPreparar(() => {
         descartarBatalha();
         let config = painelModo.lerConfig();
         let batalha = FabricaBatalhas.criar(config);
+        batalha.verificar();
         batalhaAtual = batalha;
         ultimaConfig = config;
         painelModo.mostrarResumo(batalha, config);
@@ -93,6 +94,7 @@ painelArena.aoReiniciar(() => {
             throw new Error("Prepare uma batalha antes de reiniciar.");
         }
         let novaBatalha = FabricaBatalhas.criar(ultimaConfig);
+        novaBatalha.verificar();
         batalhaAtual = novaBatalha;
         painelModo.mostrarResumo(novaBatalha, ultimaConfig);
         controleBatalha.definir(novaBatalha);

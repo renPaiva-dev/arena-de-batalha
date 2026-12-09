@@ -237,7 +237,13 @@ fieldset:disabled select {
     border: 1px solid var(--sangue);
     border-left-width: 6px;
     border-radius: 2px;
-    width: calc(100% - 2rem);
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    width: min(56rem, calc(100% - 2rem));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
 .alerta[hidden] {

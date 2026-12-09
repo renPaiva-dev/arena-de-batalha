@@ -90,6 +90,7 @@ classDiagram
         - _turno: number
         - _limiteTurnos: number
         - _registro: ResultadoAcao[]
+        + verificar()
         + executarTurno()
         + executar()
         + terminou()
