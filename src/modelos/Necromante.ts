@@ -16,7 +16,12 @@ export class Necromante extends Jogador {
     }
 
     get servos(): Servo[] {
-        return this._servos.map(servo => ({ ...servo }));
+        let copia: Servo[] = [];
+        for (let i = 0; i < this._servos.length; i++) {
+            let servo = this._servos[i];
+            copia.push({ nome: servo.nome, vida: servo.vida, vidaMaxima: servo.vidaMaxima });
+        }
+        return copia;
     }
 
     custoHabilidade(): number {
@@ -28,58 +33,42 @@ export class Necromante extends Jogador {
     }
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
-        const servosVivos = this._servos.filter(s => s.vida > 0);
-
-        // Prioriza drenar de um servo vivo se já houver ao menos um e a vida não estiver no máximo.
-        if (servosVivos.length > 0 && this.vida < this.vidaMaxima) {
-            const alvoDreno = servosVivos[0];
-            const drenado = Math.min(15, alvoDreno.vida);
-            alvoDreno.vida -= drenado;
-            const curado = this.recuperarVida(drenado);
-
-            return this.criarResultado(
-                this.nome,
-                "habilidade",
-                curado,
-                `${this.nome} drenou ${drenado} de vida de ${alvoDreno.nome} e recuperou ${curado} de vida.`
-            );
+        let servosVivos = this.servosVivos();
+        if (servosVivos.length < 2 && (servosVivos.length == 0 || this.vida == this.vidaMaxima)) {
+            return this.invocarServo();
         }
-
-        // Invoca servo se ainda tiver espaço (máximo de 2 servos vivos).
-        if (servosVivos.length < 2) {
-            const novoServo: Servo = {
-                nome: `Esqueleto ${this._proximoServo}`,
-                vida: 30,
-                vidaMaxima: 30
-            };
-            this._proximoServo++;
-            this._servos.push(novoServo);
-
-            return this.criarResultado(
-                this.nome,
-                "habilidade",
-                novoServo.vida,
-                `${this.nome} invocou ${novoServo.nome}.`
-            );
-        }
-
-        // Se já tem 2 servos vivos e vida cheia, drena de um servo mesmo assim.
-        const alvoDreno = servosVivos[0];
-        const drenado = Math.min(15, alvoDreno.vida);
-        alvoDreno.vida -= drenado;
-        const curado = this.recuperarVida(drenado);
-
-        return this.criarResultado(
-            this.nome,
-            "habilidade",
-            curado,
-            `${this.nome} drenou ${drenado} de vida de ${alvoDreno.nome} e recuperou ${curado} de vida.`
-        );
+        return this.drenarServo(servosVivos[0]);
     }
 
     protected calcularDano(alvo: Jogador): number {
-        const danoBase = super.calcularDano(alvo);
-        const servosVivos = this._servos.filter(s => s.vida > 0).length;
-        return danoBase + servosVivos * 10;
+        return super.calcularDano(alvo) + this.servosVivos().length * 10;
+    }
+
+    private servosVivos(): Servo[] {
+        let vivos: Servo[] = [];
+        for (let i = 0; i < this._servos.length; i++) {
+            if (this._servos[i].vida > 0) {
+                vivos.push(this._servos[i]);
+            }
+        }
+        return vivos;
+    }
+
+    private invocarServo(): ResultadoAcao {
+        let servo: Servo = { nome: `Esqueleto ${this._proximoServo}`, vida: 30, vidaMaxima: 30 };
+        this._proximoServo++;
+        this._servos.push(servo);
+        return this.criarResultado(this.nome, "habilidade", servo.vida, `${this.nome} invocou ${servo.nome}.`);
+    }
+
+    private drenarServo(servo: Servo): ResultadoAcao {
+        let drenado = 15;
+        if (servo.vida < drenado) {
+            drenado = servo.vida;
+        }
+        servo.vida -= drenado;
+        let curado = this.recuperarVida(drenado);
+        return this.criarResultado(this.nome, "habilidade", curado,
+            `${this.nome} drenou ${drenado} de vida de ${servo.nome} e recuperou ${curado} de vida.`);
     }
 }
