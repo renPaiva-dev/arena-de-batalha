@@ -47,7 +47,8 @@ Jogo de batalha por turnos desenvolvido em TypeScript, HTML e CSS, inspirado na 
 
 ### Créditos
 
-- Imagem de fundo: *The Course of Empire: Destruction* (1836), de Thomas Cole, em domínio público ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg)).
+- Imagem de fundo e retrato do personagem lateral: *Baldur's Gate 3* (Larian Studios), usados apenas como ilustração neste trabalho acadêmico, sem fins comerciais.
+- Logo *Crônicas de Anterra* feita para o projeto.
 - Personagens em pixel art desenhados pela equipe.
 
 ## Contribuições

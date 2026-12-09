@@ -26,7 +26,7 @@ body {
     min-height: 100vh;
     background-color: var(--madeira-funda);
     background-image:
-        linear-gradient(rgba(20, 14, 10, 0.72), rgba(20, 14, 10, 0.9)),
+        linear-gradient(rgba(20, 14, 10, 0.45), rgba(20, 14, 10, 0.82) 40%, rgba(20, 14, 10, 0.92)),
         url("assets/fundo-batalha.jpg");
     background-size: cover;
     background-position: center;
@@ -60,9 +60,56 @@ h1, h2 {
 }
 
 h1 {
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    letter-spacing: 0.06em;
-    text-shadow: 0 2px 0 var(--madeira-funda), 0 0 24px rgba(201, 162, 75, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.logo {
+    display: block;
+    width: min(100%, 620px);
+    height: auto;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 28px rgba(201, 162, 75, 0.18));
+}
+
+.titulo-arena {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--pergaminho);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.titulo-arena::before,
+.titulo-arena::after {
+    content: "";
+    width: clamp(2rem, 8vw, 5rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+}
+
+.personagem-lateral {
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .personagem-lateral {
+        display: block;
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        z-index: 0;
+        width: min(520px, calc((100vw - 960px) / 2 + 90px));
+        height: auto;
+        pointer-events: none;
+        filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.6));
+        -webkit-mask-image: linear-gradient(to top, transparent, #000 25%);
+        mask-image: linear-gradient(to top, transparent, #000 25%);
+    }
 }
 
 h2 {
@@ -77,7 +124,8 @@ h2 {
     max-width: 34rem;
     margin: 0.75rem auto 0;
     font-style: italic;
-    color: var(--pergaminho-fosco);
+    color: var(--pergaminho);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 main {
