@@ -1,6 +1,6 @@
 # Diagrama de classes
 
-Arquitetura da Arena de Batalha 2.0, dividida em quatro diagramas para ficar legível: primeiro a visão geral e depois cada parte em detalhe. As imagens ficam em [diagramas/](diagramas/) e são geradas pelo script `diagramas/gerar.py` (`python3 docs/diagramas/gerar.py`).
+Arquitetura da Arena de Batalha 2.0, dividida em quatro diagramas para ficar legível: primeiro a visão geral e depois cada parte em detalhe. As imagens ficam em [diagramas/](diagramas/).
 
 Legenda: `-` privado · `#` protegido · `+` público · *itálico* = abstrato (cada subclasse implementa o seu). Construtores, `get`/`set` comuns, parâmetros e tipos de retorno foram omitidos; `/` marca um atributo derivado, calculado por um `get` (`Paladino.reducaoAtual`, `Sobrevivencia.totalOndas`). A mesma legenda, com os tipos de seta e as multiplicidades, está no rodapé do primeiro diagrama.
 
