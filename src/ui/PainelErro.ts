@@ -9,17 +9,9 @@ export function mensagemDeErro(erro: unknown): string {
     return "Algo inesperado aconteceu. Tente novamente.";
 }
 
-export function tipoDeErro(erro: unknown): string | null {
-    if (erro instanceof Error && erro.name != "Error") {
-        return erro.name;
-    }
-    return null;
-}
-
 export class PainelErro {
     private _raiz: HTMLElement;
     private _mensagem: HTMLElement;
-    private _tipo: HTMLElement;
 
     constructor(idRaiz: string) {
         let raiz = document.getElementById(idRaiz);
@@ -28,28 +20,23 @@ export class PainelErro {
         }
         this._raiz = raiz;
         this._mensagem = this.buscar("mensagem");
-        this._tipo = this.buscar("tipo");
 
         let fechar = this.buscar("fechar");
         fechar.addEventListener("click", () => this.limpar());
     }
 
-    exibir(mensagem: string, tipo: string | null = null): void {
+    exibir(mensagem: string): void {
         this._mensagem.textContent = mensagem;
-        this._tipo.textContent = tipo ?? "";
-        this._tipo.hidden = tipo == null;
         this._raiz.hidden = false;
     }
 
     limpar(): void {
         this._mensagem.textContent = "";
-        this._tipo.textContent = "";
-        this._tipo.hidden = true;
         this._raiz.hidden = true;
     }
 
     tratar(erro: unknown): void {
-        this.exibir(mensagemDeErro(erro), tipoDeErro(erro));
+        this.exibir(mensagemDeErro(erro));
     }
 
     executarSeguro<T>(acao: () => T): T | undefined {

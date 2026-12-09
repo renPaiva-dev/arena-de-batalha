@@ -314,13 +314,6 @@ fieldset:disabled select {
     color: var(--sangue);
 }
 
-.alerta-tipo {
-    margin-top: 0.25rem;
-    font-size: 0.9rem;
-    color: var(--pergaminho-fosco);
-    font-style: italic;
-}
-
 .alerta .botao-secundario {
     flex-shrink: 0;
     border-color: var(--sangue);
