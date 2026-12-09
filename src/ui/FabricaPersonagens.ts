@@ -8,14 +8,12 @@ import { Necromante } from "../modelos/Necromante.js";
 
 export type ClasseId = "guerreiro" | "mago" | "arqueiro" | "paladino" | "cronomante" | "necromante";
 
-/** Campo extra pedido no formulário. `dica` é só um texto de ajuda: quem valida é o construtor do domínio. */
 export interface CampoExtra {
     chave: string;
     rotulo: string;
     dica: string;
 }
 
-/** Dados crus do formulário. Guardar a ficha permite recriar o personagem depois (Reiniciar). */
 export interface FichaPersonagem {
     classe: ClasseId;
     nome: string;
@@ -24,7 +22,6 @@ export interface FichaPersonagem {
     extras: Record<string, number>;
 }
 
-/** Quais campos extras cada classe pede, na ordem dos parâmetros do construtor. */
 export const CAMPOS_EXTRAS: Record<ClasseId, CampoExtra[]> = {
     guerreiro: [{ chave: "bonusAtaque", rotulo: "Bônus de ataque", dica: "0 ou mais" }],
     mago: [{ chave: "energia", rotulo: "Energia inicial", dica: "0 a 100" }],
@@ -34,11 +31,6 @@ export const CAMPOS_EXTRAS: Record<ClasseId, CampoExtra[]> = {
     necromante: [{ chave: "energia", rotulo: "Energia inicial", dica: "0 a 100" }]
 };
 
-/**
- * Único lugar da interface que dá `new` em personagens.
- * Os limites de cada atributo são validados pelos construtores do domínio:
- * se algo for inválido, o erro lançado chega ao banner pelo executarSeguro.
- */
 export class FabricaPersonagens {
     static criar(ficha: FichaPersonagem, id: number): Jogador {
         let extras = ficha.extras;

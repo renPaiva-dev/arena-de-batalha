@@ -9,11 +9,6 @@ import { ClasseId } from "./FabricaPersonagens.js";
 import { EfeitosTurno } from "./Efeitos.js";
 import { criarElemento, criarFlutuante, criarLinhaAtributo, criarMedidor } from "./Tela.js";
 
-/**
- * Único lugar da interface que distingue uma classe da outra, e só para APRESENTAR:
- * lê getters públicos e devolve elementos. Não calcula nada do jogo.
- */
-
 const ROTULOS: Record<ClasseId, string> = {
     guerreiro: "Guerreiro",
     mago: "Mago",
@@ -38,7 +33,6 @@ export function rotuloDaClasse(jogador: Jogador): string {
     return classe == null ? "Combatente" : ROTULOS[classe];
 }
 
-/** Linhas de atributos próprios da classe (além de força de ataque). */
 export function criarAtributosExtras(jogador: Jogador): HTMLElement[] {
     let linhas: HTMLElement[] = [];
     if (jogador instanceof Guerreiro) {
@@ -59,7 +53,6 @@ export function criarAtributosExtras(jogador: Jogador): HTMLElement[] {
     return linhas;
 }
 
-/** Bloco extra no fim do card. Hoje só o Necromante tem um: a lista de servos. */
 export function criarBlocoEspecial(jogador: Jogador, efeitos: EfeitosTurno | null = null): HTMLElement | null {
     if (jogador instanceof Necromante) {
         return criarBlocoServos(jogador, efeitos);
@@ -77,7 +70,6 @@ function criarBlocoServos(necromante: Necromante, efeitos: EfeitosTurno | null):
         return bloco;
     }
 
-    // Efeitos vêm da comparação antes/depois: servo novo "emerge", servo drenado mostra a diferença.
     let primeiroNovo = efeitos?.servosNovos.get(necromante.id) ?? servos.length;
     let variacoes = efeitos?.variacaoServos.get(necromante.id) ?? [];
 

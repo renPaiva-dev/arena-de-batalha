@@ -5,19 +5,14 @@ import { buscar, criarElemento, criarFlutuante, criarLinhaAtributo, criarMedidor
 import { vidaBaixa } from "./Visual.js";
 
 export interface OpcoesCartas {
-    efeitos?: EfeitosTurno | null;   // diferenças de estado do(s) último(s) turno(s)
-    portador?: Jogador | null;       // portador da coroa, se o modo for A Coroa
+    efeitos?: EfeitosTurno | null;
+    portador?: Jogador | null;
 }
 
-/**
- * Lista de cards. Desenha o que os getters do domínio informam e os efeitos
- * (diferenças antes/depois) recebidos. Não altera nenhum personagem.
- */
 export class PainelPersonagens {
     private _raiz: HTMLElement;
     private _aoRemover: ((id: number) => void) | null = null;
 
-    // Escala visual da barra de energia. O limite real é regra do domínio (Jogador).
     private static readonly ESCALA_ENERGIA = 100;
 
     constructor(idRaiz: string) {

@@ -1,4 +1,4 @@
-/// <reference types="node" />
+
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { Jogo } from "../Jogo.js";
@@ -10,7 +10,6 @@ import {
     JogadorNaoEncontradoError,
     BatalhaInvalidaError
 } from "../excecoes/ExcecoesDoJogo.js";
-
 
 class JogadorTeste extends Jogador {
     custoHabilidade(): number {
@@ -32,7 +31,6 @@ function novoJogador(id: number, nome: string, vida: number, forca: number): Jog
 }
 
 describe("Arena de Batalha", () => {
-    // Exceções
     it("Jogo lança JogadorDuplicadoError ao incluir um id repetido", () => {
         let jogo = new Jogo();
         jogo.incluir(novoJogador(1, "Ana", 100, 10));
@@ -44,7 +42,6 @@ describe("Arena de Batalha", () => {
         assert.throws(() => jogo.excluir(99), JogadorNaoEncontradoError);
     });
 
-    // Personagens
     it("personagem que recebe dano maior que a vida fica com vida 0 e é derrotado", () => {
         let ana = novoJogador(1, "Ana", 50, 10);
         let danoCausado = ana.receberDano(80);
@@ -53,7 +50,6 @@ describe("Arena de Batalha", () => {
         assert.equal(ana.estaVivo(), false);
     });
 
-    // Modos de batalha
     it("Duelo: vence quem derrota o adversário primeiro", () => {
         let forte = novoJogador(1, "Forte", 100, 30);
         let fraco = novoJogador(2, "Fraco", 50, 5);

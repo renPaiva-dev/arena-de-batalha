@@ -2,7 +2,6 @@ import { buscar } from "./Tela.js";
 
 export type EstadoArena = "sem-batalha" | "parada" | "executando" | "encerrada";
 
-/** Botões e linha de andamento da arena. Só habilita/desabilita e mostra texto. */
 export class PainelArena {
     private _proximo: HTMLButtonElement;
     private _executar: HTMLButtonElement;

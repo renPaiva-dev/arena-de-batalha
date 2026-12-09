@@ -1,7 +1,6 @@
 import { ResultadoBatalha } from "../batalhas/ModoBatalha.js";
 import { buscar, criarElemento, criarLinhaAtributo, limpar } from "./Tela.js";
 
-/** Desfecho da batalha: lê só o ResultadoBatalha devolvido pelo domínio. */
 export class PainelResultado {
     private _secao: HTMLElement;
     private _conteudo: HTMLElement;

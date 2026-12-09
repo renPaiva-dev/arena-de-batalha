@@ -2,12 +2,6 @@ import { Jogador } from "../modelos/Jogador.js";
 import { Necromante, Servo } from "../modelos/Necromante.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 
-/**
- * Efeitos visuais de um turno (ou de vários, ao pular a animação).
- * São calculados só COMPARANDO o que os getters mostravam antes e depois:
- * a interface nunca calcula dano nem cura, apenas observa a diferença.
- */
-
 export interface Instantaneo {
     vida: number;
     servos: number[];
@@ -16,10 +10,10 @@ export interface Instantaneo {
 export type Instantaneos = Map<number, Instantaneo>;
 
 export interface EfeitosTurno {
-    atores: Set<string>;                    // nomes de quem agiu (vêm de ResultadoAcao.ator)
-    variacaoVida: Map<number, number>;      // id do jogador -> diferença de vida
-    servosNovos: Map<number, number>;       // id do necromante -> primeiro índice de servo novo
-    variacaoServos: Map<number, number[]>;  // id do necromante -> diferença de vida por servo
+    atores: Set<string>;
+    variacaoVida: Map<number, number>;
+    servosNovos: Map<number, number>;
+    variacaoServos: Map<number, number[]>;
 }
 
 export function servosDe(jogador: Jogador): Servo[] {

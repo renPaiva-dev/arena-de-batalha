@@ -1,8 +1,3 @@
-/**
- * Helpers genéricos de DOM. Não conhecem personagens nem regras de batalha.
- * Todo texto entra por textContent (nunca innerHTML), então nomes digitados
- * pelo usuário não podem injetar HTML.
- */
 
 export function buscar<T extends HTMLElement>(id: string): T {
     let elemento = document.getElementById(id);
@@ -30,10 +25,6 @@ export function limpar(elemento: HTMLElement): void {
     }
 }
 
-/**
- * Barra de medição (vida, energia, vida de servo).
- * Só desenha os números recebidos. `maximo` é a escala da barra.
- */
 export function criarMedidor(rotulo: string, atual: number, maximo: number, classe: string): HTMLElement {
     let medidor = criarElemento("div", `medidor ${classe}`);
 
@@ -51,7 +42,6 @@ export function criarMedidor(rotulo: string, atual: number, maximo: number, clas
     return medidor;
 }
 
-/** Linha "rótulo: valor" usada na lista de atributos do card. */
 export function criarLinhaAtributo(rotulo: string, valor: string): HTMLElement {
     let linha = criarElemento("div", "atributo");
     linha.append(criarElemento("dt", undefined, rotulo));
@@ -59,7 +49,6 @@ export function criarLinhaAtributo(rotulo: string, valor: string): HTMLElement {
     return linha;
 }
 
-/** Número que sobe e some sobre um card (dano em vermelho, cura em verde). Remove-se sozinho. */
 export function criarFlutuante(valor: number): HTMLElement {
     let texto = valor > 0 ? `+${valor}` : String(valor);
     let elemento = criarElemento("span", valor > 0 ? "flutuante cura" : "flutuante dano", texto);

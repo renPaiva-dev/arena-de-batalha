@@ -10,14 +10,8 @@ import { PainelLog } from "./PainelLog.js";
 import { PainelPersonagens } from "./PainelPersonagens.js";
 import { PainelResultado } from "./PainelResultado.js";
 
-// Intervalo entre turnos no "Executar até o fim". É só ritmo de apresentação.
 const RITMO_MS = 1100;
 
-/**
- * Conduz a batalha na tela: pede turnos ao domínio (`executarTurno`), e repassa
- * o que voltou (ResultadoAcao / ResultadoBatalha) aos painéis. Quem decide dano,
- * cura, alvo e vencedor é sempre o domínio. Todo erro vai para o banner.
- */
 export class ControleBatalha {
     private _batalha: ModoBatalha | null = null;
     private _executando: boolean = false;
@@ -40,7 +34,6 @@ export class ControleBatalha {
         this._resultado = resultado;
     }
 
-    /** Recebe uma batalha preparada e deixa a arena pronta para o primeiro turno. */
     definir(batalha: ModoBatalha): void {
         this.interromper();
         this._batalha = batalha;
@@ -68,7 +61,6 @@ export class ControleBatalha {
         }
     }
 
-    /** Alterna entre rodar os turnos em sequência (com pausa entre eles) e pausar. */
     alternarExecucao(): void {
         if (this._batalha == null) {
             return;
@@ -83,7 +75,6 @@ export class ControleBatalha {
         this.passoAutomatico();
     }
 
-    /** Roda os turnos restantes de uma vez, sem pausas. */
     pular(): void {
         if (this._batalha == null) {
             return;
@@ -102,12 +93,11 @@ export class ControleBatalha {
             return;
         }
         if (this._batalha == null || this._batalha.terminou()) {
-            return; // finalizar() já cuidou do resto
+            return;
         }
         this._temporizador = window.setTimeout(() => this.passoAutomatico(), RITMO_MS);
     }
 
-    /** Executa até `limite` turnos. Devolve false se o domínio lançou erro (já exibido no banner). */
     private executarTurnos(limite: number): boolean {
         const batalha = this._batalha;
         if (batalha == null) {
@@ -119,7 +109,6 @@ export class ControleBatalha {
         let executados = 0;
         let ok = true;
 
-        // No turno 0 sempre pedimos o turno ao domínio: é ele quem valida os participantes.
         while (executados < limite && (batalha.turno == 0 || !batalha.terminou())) {
             let acoes = this._erro.executarSeguro(() => batalha.executarTurno());
             if (acoes == undefined) {
@@ -176,7 +165,6 @@ export class ControleBatalha {
         return null;
     }
 
-    // As laterais de RPG reagem a esta classe (só visual).
     private ambientar(emBatalha: boolean): void {
         document.body.classList.toggle("em-batalha", emBatalha);
     }

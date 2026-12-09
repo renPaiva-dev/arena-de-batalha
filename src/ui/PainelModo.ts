@@ -10,10 +10,6 @@ const DESCRICOES: Record<ModoId, string> = {
     coroa: "Todos contra todos: quem derrota alguém primeiro conquista a coroa, e a coroa vira alvo de todos."
 };
 
-/**
- * Seleção do modo e dos participantes. Só coleta escolhas e devolve uma ConfigBatalha;
- * quem monta o modo é a FabricaBatalhas e quem valida as escolhas é o domínio.
- */
 export class PainelModo {
     private _modo: HTMLSelectElement;
     private _descricao: HTMLElement;
@@ -39,7 +35,6 @@ export class PainelModo {
         this._botao.addEventListener("click", acao);
     }
 
-    /** Chamado sempre que a lista de combatentes muda. Mantém as escolhas que ainda fazem sentido. */
     atualizarJogadores(jogadores: Jogador[]): void {
         let escolhas = this.capturarEscolhas();
         this._jogadores = jogadores.slice();
@@ -181,7 +176,6 @@ export class PainelModo {
         let escolhas = new Map<string, string[]>();
         let selects = this._participantes.querySelectorAll<HTMLSelectElement>("select");
         for (let i = 0; i < selects.length; i++) {
-            // Só guarda o que o usuário escolheu; os valores padrão são recalculados a cada desenho.
             if (selects[i].dataset.tocado == "sim") {
                 escolhas.set(selects[i].name, [selects[i].value]);
             }

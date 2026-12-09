@@ -1,11 +1,6 @@
 import { CAMPOS_EXTRAS, CampoExtra, ClasseId, FichaPersonagem } from "./FabricaPersonagens.js";
 import { buscar, criarElemento, limpar } from "./Tela.js";
 
-/**
- * Formulário de cadastro. Só lê campos e monta uma ficha: não cria personagens
- * (isso é da FabricaPersonagens) e não decide nada sobre o jogo.
- * Erros de leitura (campo vazio ou não numérico) são lançados e tratados por quem chama.
- */
 export class PainelCadastro {
     private _form: HTMLFormElement;
     private _classe: HTMLSelectElement;
@@ -27,7 +22,6 @@ export class PainelCadastro {
         this.montarCamposExtras();
     }
 
-    /** Registra o que fazer quando o formulário for enviado (o navegador não recarrega a página). */
     aoEnviar(acao: () => void): void {
         this._form.addEventListener("submit", (evento) => {
             evento.preventDefault();
@@ -58,7 +52,6 @@ export class PainelCadastro {
         };
     }
 
-    /** Esvazia os campos depois de um cadastro bem-sucedido, mantendo a classe escolhida. */
     limpar(): void {
         this._nome.value = "";
         this._vida.value = "";

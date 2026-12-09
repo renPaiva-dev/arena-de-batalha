@@ -1,12 +1,4 @@
-/**
- * Banner de erros da interface.
- *
- * Só apresenta mensagens: não conhece nenhuma regra de batalha.
- * Todo acesso ao domínio (Jogo, modos de batalha, personagens) deve passar por
- * `executarSeguro`, que captura qualquer erro lançado e o mostra na tela.
- */
 
-/** Extrai um texto legível de qualquer valor capturado em um `catch` (tipo `unknown`). */
 export function mensagemDeErro(erro: unknown): string {
     if (erro instanceof Error && erro.message.trim() != "") {
         return erro.message;
@@ -17,10 +9,6 @@ export function mensagemDeErro(erro: unknown): string {
     return "Algo inesperado aconteceu. Tente novamente.";
 }
 
-/**
- * Nome da classe do erro (ex.: "JogadorDuplicadoError"), quando for uma exceção
- * personalizada. Para o `Error` genérico devolve null, porque o nome não ajuda o usuário.
- */
 export function tipoDeErro(erro: unknown): string | null {
     if (erro instanceof Error && erro.name != "Error") {
         return erro.name;
@@ -64,11 +52,6 @@ export class PainelErro {
         this.exibir(mensagemDeErro(erro), tipoDeErro(erro));
     }
 
-    /**
-     * Executa uma chamada ao domínio dentro de try/catch.
-     * Limpa o erro anterior, devolve o resultado em caso de sucesso
-     * e `undefined` em caso de erro (que fica visível no banner).
-     */
     executarSeguro<T>(acao: () => T): T | undefined {
         this.limpar();
         try {

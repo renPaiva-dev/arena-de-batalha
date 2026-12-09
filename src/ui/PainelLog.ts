@@ -2,10 +2,6 @@ import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { buscar, criarElemento, limpar } from "./Tela.js";
 import { classeDoTipo, glifoDoTipo } from "./Visual.js";
 
-/**
- * Log em forma de grimório: uma "página" por turno, uma entrada por ResultadoAcao.
- * Só imprime `mensagem` e `tipo`, que já vêm prontos do domínio.
- */
 export class PainelLog {
     private _raiz: HTMLElement;
     private _vazio: boolean = true;
@@ -24,7 +20,6 @@ export class PainelLog {
         this._paginaAtual = null;
     }
 
-    /** `classeDoAtor` devolve o id da classe de quem agiu (ou null); serve só para colorir o glifo. */
     adicionarTurno(numero: number, acoes: ResultadoAcao[], classeDoAtor: (nome: string) => string | null): void {
         if (this._vazio) {
             limpar(this._raiz);

@@ -3,7 +3,6 @@ import { Sobrevivencia } from "../batalhas/Sobrevivencia.js";
 import { Coroa } from "../batalhas/Coroa.js";
 import { Jogador } from "../modelos/Jogador.js";
 
-/** Lê getters públicos dos modos para mostrar o andamento. Não decide nada sobre a batalha. */
 export function descreverEstado(batalha: ModoBatalha): string {
     let frases = [`Turno ${batalha.turno} de ${batalha.limiteTurnos}.`];
     if (batalha instanceof Sobrevivencia) {

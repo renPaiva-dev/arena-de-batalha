@@ -11,7 +11,6 @@ import { PainelErro } from "./ui/PainelErro.js";
 import { PainelModo } from "./ui/PainelModo.js";
 import { PainelPersonagens } from "./ui/PainelPersonagens.js";
 
-// main.ts só monta os painéis e liga os eventos. Nenhuma regra de batalha fica aqui.
 const jogo: Jogo = new Jogo();
 const painelErro: PainelErro = new PainelErro("alerta-erro");
 const painelCadastro: PainelCadastro = new PainelCadastro("form-cadastro");
@@ -19,7 +18,6 @@ const painelPersonagens: PainelPersonagens = new PainelPersonagens("lista-person
 const painelModo: PainelModo = new PainelModo();
 const painelArena: PainelArena = new PainelArena();
 
-// Substitua pelos IDs reais do seu index.html para o log e o painel de resultado.
 const painelLog: PainelLog = new PainelLog("log-batalha");
 const painelResultado: PainelResultado = new PainelResultado();
 
@@ -32,10 +30,8 @@ const controleBatalha: ControleBatalha = new ControleBatalha(
     painelResultado
 );
 
-// O formulário não pede id, então a interface gera um sequencial.
 let proximoId: number = 1;
 
-// Batalha e configuração atuais (usadas para descartar ou recriar a batalha).
 let batalhaAtual: ModoBatalha | null = null;
 let ultimaConfig: ConfigBatalha | null = null;
 
@@ -45,7 +41,6 @@ function atualizarPersonagens(): void {
     painelModo.atualizarJogadores(jogadores);
 }
 
-// Mudar a lista de combatentes invalida a batalha preparada.
 function descartarBatalha(): void {
     batalhaAtual = null;
     ultimaConfig = null;

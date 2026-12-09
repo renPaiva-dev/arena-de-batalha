@@ -3,17 +3,6 @@ import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 import { ModoBatalha } from "./ModoBatalha.js";
 
-/**
- * Modo Equipes: duas equipes se enfrentam até restar só uma com jogadores vivos.
- *
- * Regras próprias deste modo:
- * 1. Foco no mais forte: todos atacam o adversário vivo com maior força de ataque
- *    (sobrescreve `escolherAlvo`; em empate, vale o primeiro da lista).
- * 2. Iniciativa alternada: nos turnos ímpares a Equipe A age primeiro; nos pares, a B.
- * 3. Apoio: no fim de cada turno, o aliado mais ferido (menor porcentagem de vida) de
- *    cada equipe recupera 10% da vida máxima.
- * 4. Se os turnos acabarem, vence a equipe com mais vida total; se empatar, não há vencedor.
- */
 export class Equipes extends ModoBatalha {
     private _equipeA: Jogador[];
     private _equipeB: Jogador[];

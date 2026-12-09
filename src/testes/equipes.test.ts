@@ -1,4 +1,4 @@
-/// <reference types="node" />
+
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { Jogador } from "../modelos/Jogador.js";
@@ -6,7 +6,6 @@ import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { Equipes } from "../batalhas/Equipes.js";
 import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 
-// Personagem simples só para os testes (sem energia: só ataques básicos, dano = força).
 class JogadorTeste extends Jogador {
     custoHabilidade(): number {
         return 30;
@@ -59,7 +58,7 @@ describe("Modo Equipes", () => {
         let a2 = novoJogador(2, "A2", 100, 10);
         let b1 = novoJogador(3, "B1", 100, 30);
         let acoes = new Equipes([a1, a2], [b1]).executarTurno();
-        // 3 ataques (A1, A2, B1) + 2 apoios (um por equipe)
+
         assert.equal(acoes.length, 5);
         assert.equal(acoes[3].tipo, "apoio");
         assert.equal(acoes[3].alvo, "A1");
