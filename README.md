@@ -47,6 +47,7 @@ Todos os modos herdam de `ModoBatalha`, que controla os turnos, o registro e o l
 - Tratamento centralizado de erros na interface com `try/catch` exibindo mensagens claras ao usuário sem expor lógica de domínio no DOM. Para ver as exceções na tela:
   - `JogadorDuplicadoError`: cadastrar um combatente com um ID que já existe.
   - `JogadorDerrotadoError`: clicar em **+30 de energia** no card de um combatente derrotado.
+  - `AtributoInvalidoError`: cadastrar um combatente com vida 0 ou um Paladino com redução de dano acima de 0,5.
   - `BatalhaInvalidaError`: preparar um Duelo com o mesmo combatente dos dois lados, uma equipe vazia ou A Coroa com menos de 3 participantes.
 
 ## Diferenciais criativos
@@ -66,7 +67,7 @@ Todos os modos herdam de `ModoBatalha`, que controla os turnos, o registro e o l
 
 | Integrante | GitHub | Responsabilidade | Principais contribuições |
 |---|---|---|---|
-| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, classe base `Jogador` com o Template Method da habilidade, personagens Guerreiro, Mago, Arqueiro, Paladino e Cronomante, base `ModoBatalha` com Duelo, Sobrevivência e A Coroa, balanceamento, modo Equipes na interface, pixel art das classes, publicação no GitHub Pages, testes de personagens, modos e exceções (de 12 para 42 casos), `restaurar()` dos personagens e getters que devolvem cópias das listas internas. |
+| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, classe base `Jogador` com o Template Method da habilidade, personagens Guerreiro, Mago, Arqueiro, Paladino e Cronomante, base `ModoBatalha` com Duelo, Sobrevivência e A Coroa, balanceamento, modo Equipes na interface, pixel art das classes, publicação no GitHub Pages, testes de personagens, modos e exceções (de 12 para 44 casos), `restaurar()` dos personagens e getters que devolvem cópias das listas internas. |
 | Alisson Gabriel | alissong099 | Interface web | Montagem dos painéis da UI, integração no `main.ts` com `ControleBatalha`, grimório, desfecho, tratamento de erros via `try/catch` e implementação da classe `Necromante`. |
 | Samuel Alves | SamuelFront | Qualidade e integração | exceções personalizadas (JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError, EnergiaInsuficienteError, BatalhaInvalidaError) e lançamento no Jogo, executor npm test com testes, integração e conferência de erros na interface, além do modo de batalha Equipes e seus testes. |
 
@@ -109,7 +110,7 @@ npm test
 
 ## Testes
 
-O `npm test` compila os testes e roda 42 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 42` e `fail 0` no resumo final.
+O `npm test` compila os testes e roda 44 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 44` e `fail 0` no resumo final.
 
 Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sorteio que sempre dá (ou nunca dá) crítico, e o `JogadorTeste` de [src/testes/apoio.ts](src/testes/apoio.ts) começa sem energia para só usar o ataque básico.
 
@@ -124,7 +125,7 @@ Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sortei
 | Derrotado tenta atacar ou usar a habilidade | Lança `JogadorDerrotadoError` com a mensagem "Ana foi derrotado e não pode agir." |
 | Atacar um alvo já derrotado | Lança `JogadorDerrotadoError` com a mensagem "Bia foi derrotado e não pode ser atacado." |
 | Mago com 20 de energia usa a habilidade (custo 30) | Lança `EnergiaInsuficienteError` e não gasta energia nem causa dano |
-| Hierarquia das exceções | As 5 exceções herdam de `JogoError` e de `Error` |
+| Hierarquia das exceções | As 7 exceções herdam de `JogoError` e de `Error` |
 | Alterar as listas devolvidas por `listarJogadores`, `equipeA`, `participantes`, `registro` e `historicoVida` | O estado interno não muda (os getters devolvem cópias) |
 | Listar e contar vivos, consultar o mais forte | Derrotados ficam de fora das três consultas |
 | Dano maior que a vida | A vida fica em 0 e o personagem é derrotado |
@@ -147,6 +148,8 @@ Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sortei
 | Alterar a lista de servos de fora | Os servos reais não mudam (o getter devolve cópia) |
 | Restaurar um personagem de cada classe depois de lutar | Vida e energia voltam ao cadastro; bônus do Guerreiro, fé, servos e histórico voltam ao início |
 | Cronomante recebe 3 golpes (100 → 80 → 50 → 40) e usa Rebobinar | Volta para 80, causa 30 de dano e o histórico zera |
+| Cadastrar com vida 0, força negativa, energia 101, bônus negativo, crítico 1,5 ou redução 0,8 | Lança `AtributoInvalidoError` |
+| Mago usa a habilidade só contra um derrotado, contra ele mesmo ou sem alvos | Lança `AlvoInvalidoError` e não gasta energia |
 
 **Modos de batalha** (`equipes.test.ts` e `modos.test.ts`)
 

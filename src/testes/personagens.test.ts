@@ -7,6 +7,7 @@ import { Arqueiro } from "../modelos/Arqueiro.js";
 import { Paladino } from "../modelos/Paladino.js";
 import { Necromante } from "../modelos/Necromante.js";
 import { Cronomante } from "../modelos/Cronomante.js";
+import { AtributoInvalidoError, AlvoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
 
 describe("Personagens", () => {
     it("Guerreiro: o bônus soma ao ataque e o Golpe Furioso aumenta o bônus em 3", () => {
@@ -174,5 +175,33 @@ describe("Personagens", () => {
         assert.equal(rebobinar.valor, 30);
         assert.equal(alvo.vida, 70);
         assert.equal(chronos.podeUsarHabilidade(), false);
+    });
+
+    it("atributos inválidos no cadastro lançam AtributoInvalidoError", () => {
+        assert.throws(() => novoJogador(1, "Ana", 0, 10), {
+            name: "AtributoInvalidoError",
+            message: "Vida e força de ataque devem ser maiores que zero."
+        });
+        assert.throws(() => novoJogador(1, "Ana", 100, -5), AtributoInvalidoError);
+        assert.throws(() => new Mago(1, "Merlin", 100, 10, 101), {
+            name: "AtributoInvalidoError",
+            message: "A energia deve estar entre 0 e 100."
+        });
+        assert.throws(() => new Guerreiro(1, "Thor", 100, 10, -1), AtributoInvalidoError);
+        assert.throws(() => new Arqueiro(1, "Legolas", 100, 10, 1.5), AtributoInvalidoError);
+        assert.throws(() => new Paladino(1, "Artus", 100, 10, 0.8), AtributoInvalidoError);
+    });
+
+    it("habilidade sem alvo válido lança AlvoInvalidoError e não gasta energia", () => {
+        let merlin = new Mago(1, "Merlin", 100, 10, 100);
+        let caido = novoJogador(2, "Caído", 10, 1);
+        caido.receberDano(10);
+        assert.throws(() => merlin.usarHabilidade([caido]), {
+            name: "AlvoInvalidoError",
+            message: "Merlin não tem alvos válidos para a habilidade."
+        });
+        assert.throws(() => merlin.usarHabilidade([merlin]), AlvoInvalidoError);
+        assert.throws(() => merlin.usarHabilidade([]), AlvoInvalidoError);
+        assert.equal(merlin.energia, 100);
     });
 });

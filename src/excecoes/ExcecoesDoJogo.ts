@@ -29,3 +29,15 @@ export class BatalhaInvalidaError extends JogoError {
         super(`Batalha inválida: ${motivo}`);
     }
 }
+
+export class AtributoInvalidoError extends JogoError {
+    constructor(mensagem: string) {
+        super(mensagem);
+    }
+}
+
+export class AlvoInvalidoError extends JogoError {
+    constructor(nome: string) {
+        super(`${nome} não tem alvos válidos para a habilidade.`);
+    }
+}

@@ -1,5 +1,6 @@
 import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
+import { AtributoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Paladino extends Jogador {
     private _reducaoDano: number;
@@ -8,7 +9,7 @@ export class Paladino extends Jogador {
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, reducaoDano: number) {
         super(id, nome, vida, forcaAtaque);
         if (reducaoDano < 0 || reducaoDano > 0.5) {
-            throw new Error("A redução de dano deve estar entre 0 e 0.5.");
+            throw new AtributoInvalidoError("A redução de dano deve estar entre 0 e 0.5.");
         }
         this._reducaoDano = reducaoDano;
     }

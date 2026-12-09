@@ -1,5 +1,5 @@
 import { ResultadoAcao } from "./ResultadoAcao.js";
-import { JogadorDerrotadoError, EnergiaInsuficienteError } from "../excecoes/ExcecoesDoJogo.js";
+import { JogadorDerrotadoError, EnergiaInsuficienteError, AtributoInvalidoError, AlvoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
 
 export abstract class Jogador {
     private _id: number;
@@ -12,10 +12,10 @@ export abstract class Jogador {
 
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, energia: number = 100) {
         if (vida <= 0 || forcaAtaque <= 0) {
-            throw new Error("Vida e força de ataque devem ser maiores que zero.");
+            throw new AtributoInvalidoError("Vida e força de ataque devem ser maiores que zero.");
         }
         if (energia < 0 || energia > 100) {
-            throw new Error("A energia deve estar entre 0 e 100.");
+            throw new AtributoInvalidoError("A energia deve estar entre 0 e 100.");
         }
         this._id = id;
         this._nome = nome;
@@ -79,7 +79,7 @@ export abstract class Jogador {
             }
         }
         if (alvosValidos.length == 0) {
-            throw new Error(`${this.nome} não tem alvos válidos para a habilidade.`);
+            throw new AlvoInvalidoError(this.nome);
         }
         this.gastarEnergia(this.custoHabilidade());
         return this.executarHabilidade(alvosValidos);

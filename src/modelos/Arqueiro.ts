@@ -1,5 +1,6 @@
 import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
+import { AtributoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Arqueiro extends Jogador {
     private _chanceCritico: number;
@@ -10,7 +11,7 @@ export class Arqueiro extends Jogador {
                 chanceCritico: number, sortear: () => number = Math.random) {
         super(id, nome, vida, forcaAtaque);
         if (chanceCritico < 0 || chanceCritico > 1) {
-            throw new Error("A chance de crítico deve estar entre 0 e 1.");
+            throw new AtributoInvalidoError("A chance de crítico deve estar entre 0 e 1.");
         }
         this._chanceCritico = chanceCritico;
         this._sortear = sortear;

@@ -9,7 +9,9 @@ import {
     JogadorNaoEncontradoError,
     JogadorDerrotadoError,
     EnergiaInsuficienteError,
-    BatalhaInvalidaError
+    BatalhaInvalidaError,
+    AtributoInvalidoError,
+    AlvoInvalidoError
 } from "../excecoes/ExcecoesDoJogo.js";
 import { JogoError } from "../excecoes/JogoError.js";
 import { Mago } from "../modelos/Mago.js";
@@ -108,7 +110,9 @@ describe("Arena de Batalha", () => {
             new JogadorNaoEncontradoError(1),
             new JogadorDerrotadoError("Ana"),
             new EnergiaInsuficienteError("Ana", 30, 10),
-            new BatalhaInvalidaError("teste")
+            new BatalhaInvalidaError("teste"),
+            new AtributoInvalidoError("teste"),
+            new AlvoInvalidoError("Ana")
         ];
         for (let i = 0; i < erros.length; i++) {
             assert.ok(erros[i] instanceof JogoError);

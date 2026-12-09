@@ -1,5 +1,6 @@
 import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
+import { AtributoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Guerreiro extends Jogador {
     private _bonusAtaque: number;
@@ -8,7 +9,7 @@ export class Guerreiro extends Jogador {
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, bonusAtaque: number) {
         super(id, nome, vida, forcaAtaque);
         if (bonusAtaque < 0) {
-            throw new Error("O bônus de ataque não pode ser negativo.");
+            throw new AtributoInvalidoError("O bônus de ataque não pode ser negativo.");
         }
         this._bonusAtaque = bonusAtaque;
         this._bonusInicial = bonusAtaque;

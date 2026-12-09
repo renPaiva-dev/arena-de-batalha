@@ -129,23 +129,23 @@ def arvore(pai, filhos, bus_y, desvio_x=None):
 
 # ---------------------------------------------------------------- 1. visão geral
 def visao_geral():
-    jogo = Box("Jogo", minw=170).at(40, 40)
-    jogador = Box("Jogador", "abstract", abstrata=True, minw=170).at(390, 32)
-    racao = Box("ResultadoAcao", "interface", minw=170).at(740, 32)
-    erro = Box("JogoError", "abstract", abstrata=True, minw=170).at(40, 262)
-    modo = Box("ModoBatalha", "abstract", abstrata=True, minw=170).at(390, 262)
-    rbat = Box("ResultadoBatalha", "interface", minw=170).at(740, 262)
+    jogo = Box("Jogo", minw=170).at(40, 60)
+    jogador = Box("Jogador", "abstract", abstrata=True, minw=170).at(390, 52)
+    racao = Box("ResultadoAcao", "interface", minw=170).at(740, 52)
+    erro = Box("JogoError", "abstract", abstrata=True, minw=170).at(40, 282)
+    modo = Box("ModoBatalha", "abstract", abstrata=True, minw=170).at(390, 282)
+    rbat = Box("ResultadoBatalha", "interface", minw=170).at(740, 282)
     jogo.y = jogador.cy - jogo.h / 2
     o = [b.svg() for b in (jogo, jogador, racao, erro, modo, rbat)]
     y = jogador.cy
     # Jogo <>-- Jogador
     o += [linha([(jogador.x, y), (jogo.r, y)], "agregacao"),
           rotulo((jogo.r + jogador.x) / 2, y - 8, "cadastra", italico=True),
-          rotulo(jogo.r + 28, y + 18, "1"), rotulo(jogador.x - 10, y + 18, "0..*", "end")]
+          rotulo(jogo.r + 28, y + 18, "0..*"), rotulo(jogador.x - 10, y + 18, "0..*", "end")]
     # ModoBatalha <>-- Jogador
     o += [linha([(jogador.cx, jogador.b), (modo.cx, modo.y)], "agregacao"),
           rotulo(jogador.cx + 10, (jogador.b + modo.y) / 2 + 4, "participantes", "start", italico=True),
-          rotulo(jogador.cx - 8, jogador.b + 18, "2..*", "end"), rotulo(modo.cx - 8, modo.y - 26, "1", "end")]
+          rotulo(jogador.cx - 8, jogador.b + 18, "2..*", "end"), rotulo(modo.cx - 8, modo.y - 26, "0..*", "end")]
     # dependências
     o += [linha([(jogador.r, y), (racao.x, y)], "dependencia", True),
           rotulo((jogador.r + racao.x) / 2, y - 8, "gera", italico=True)]
@@ -155,7 +155,17 @@ def visao_geral():
     # ResultadoBatalha <>-- ResultadoAcao
     o += [linha([(racao.cx, racao.b), (rbat.cx, rbat.y)], "agregacao"),
           rotulo(racao.cx + 10, (racao.b + rbat.y) / 2 + 4, "registro", "start", italico=True),
-          rotulo(racao.cx - 8, racao.b + 18, "0..*", "end"), rotulo(rbat.cx - 8, rbat.y - 26, "1", "end")]
+          rotulo(racao.cx - 8, racao.b + 18, "0..*", "end"), rotulo(rbat.cx - 8, rbat.y - 26, "0..*", "end")]
+    # ModoBatalha <>-- ResultadoAcao (o _registro do modo)
+    o += [linha([(racao.x + 15, racao.b), (modo.r - 15, modo.y)], "agregacao"),
+          rotulo(662, (racao.b + modo.y) / 2 + 4, "registro", "start", italico=True),
+          rotulo(740, racao.b + 25, "0..*", "start"), rotulo(574, modo.y - 12, "0..1", "start")]
+    # ResultadoBatalha --- Jogador (vencedores), contornando o diagrama por cima
+    xv, yv = rbat.r + 32, jogador.y - 28
+    o += [linha([(jogador.x + 135, jogador.y), (jogador.x + 135, yv), (xv, yv), (xv, rbat.cy), (rbat.r, rbat.cy)]),
+          rotulo((jogador.x + 135 + xv) / 2, yv - 6, "vencedores", italico=True),
+          rotulo(jogador.x + 141, jogador.y - 8, "0..*", "start"),
+          rotulo((rbat.r + xv) / 2, rbat.cy - 6, "0..*")]
     # lança
     o += [linha([(modo.x, y2), (erro.r, y2)], "dependencia", True),
           rotulo((modo.x + erro.r) / 2, y2 - 8, "lança", italico=True),
@@ -167,13 +177,17 @@ def visao_geral():
     ly = int(modo.b) + 70
     o.append(f'<line x1="30" y1="{ly-22}" x2="920" y2="{ly-22}" stroke="#ddd"/>')
     itens = [("heranca", False, "herança"), ("agregacao", False, "agregação (o todo fica no losango)"),
-             ("composicao", False, "composição"), ("dependencia", True, "dependência (usa / lança)")]
+             ("composicao", False, "composição"), (None, False, "associação"),
+             ("dependencia", True, "dependência (usa / lança)")]
     x = 40
     for marca, tr, txt in itens:
+        largura_item = 60 + len(txt) * 6.6
+        if x + largura_item > 930:
+            x, ly = 40, ly + 26
         o.append(linha([(x, ly), (x + 50, ly)], marca, tr))
         o.append(rotulo(x + 60, ly + 4, txt, "start", 12))
-        x += 60 + len(txt) * 6.6 + 30
-    o.append(rotulo(40, ly + 30, "0..* = zero ou mais · 2..* = dois ou mais · 1 = exatamente um",
+        x += largura_item + 30
+    o.append(rotulo(40, ly + 30, "0..* = zero ou mais · 0..1 = zero ou um · 2..* = dois ou mais · 1 = exatamente um",
                     "start", 12))
     vis = [("+", "público (qualquer classe usa)"), ("#", "protegido (a classe e as subclasses)"),
            ("-", "privado (só a própria classe)")]
@@ -186,7 +200,9 @@ def visao_geral():
     o.append(f'<text x="{x}" y="{ly+56}" font-family="{SANS}" font-size="12" font-style="italic" '
              f'fill="#111">itálico</text>')
     o.append(rotulo(x + 44, ly + 56, "= abstrato", "start", 12))
-    salvar("visao-geral.svg", 950, ly + 74, o)
+    o.append(rotulo(40, ly + 82, "Construtores, get/set comuns, parâmetros e tipos de retorno foram omitidos; "
+                    "/ = atributo derivado (calculado por um get).", "start", 12))
+    salvar("visao-geral.svg", 960, ly + 100, o)
 
 
 # ---------------------------------------------------------------- 2. personagens
@@ -200,21 +216,22 @@ def personagens():
         "# calcularDano()", "# ajustarDanoRecebido()", "# gastarEnergia()",
         "# verificarSePodeAgir()", "# criarResultado()"])
     W = 240
+    hab = ["+ custoHabilidade()", "+ descreverHabilidade()"]  # abstratos em Jogador
     guer = Box("Guerreiro", attrs=["- _bonusAtaque: number", "- _bonusInicial: number"],
-               metodos=["+ restaurar()", "# calcularDano()", "# executarHabilidade()"], minw=W)
-    mago = Box("Mago", metodos=["+ atacar()", "# executarHabilidade()"], minw=W)
-    arq = Box("Arqueiro", attrs=["- _chanceCritico: number", "- _sortear: Function",
+               metodos=hab + ["+ restaurar()", "# calcularDano()", "# executarHabilidade()"], minw=W)
+    mago = Box("Mago", metodos=hab + ["+ atacar()", "# executarHabilidade()"], minw=W)
+    arq = Box("Arqueiro", attrs=["- _chanceCritico: number", "- _sortear: () => number",
                                  "- _ultimoFoiCritico: boolean"],
-              metodos=["+ atacar()", "+ restaurar()", "# calcularDano()", "# executarHabilidade()",
-                       "- danoComCritico()"], minw=W)
-    pal = Box("Paladino", attrs=["- _reducaoDano: number", "- _fe: number"],
-              metodos=["+ reducaoAtual()", "+ restaurar()", "# ajustarDanoRecebido()",
-                       "# executarHabilidade()", "- ganharFe()"], minw=W)
+              metodos=hab + ["+ atacar()", "+ restaurar()", "# calcularDano()", "# executarHabilidade()",
+                             "- danoComCritico()"], minw=W)
+    pal = Box("Paladino", attrs=["- _reducaoDano: number", "- _fe: number", "+ /reducaoAtual: number"],
+              metodos=hab + ["+ restaurar()", "# ajustarDanoRecebido()",
+                             "# executarHabilidade()", "- ganharFe()"], minw=W)
     cro = Box("Cronomante", attrs=["- _historicoVida: number[]"],
-              metodos=["+ podeUsarHabilidade()", "+ receberDano()", "+ restaurar()",
-                       "# executarHabilidade()"], minw=W)
+              metodos=hab + ["+ podeUsarHabilidade()", "+ receberDano()", "+ restaurar()",
+                             "# executarHabilidade()"], minw=W)
     nec = Box("Necromante", attrs=["- _servos: Servo[]", "- _proximoServo: number"],
-              metodos=["+ restaurar()", "# calcularDano()", "# ajustarDanoRecebido()",
+              metodos=hab + ["+ restaurar()", "# calcularDano()", "# ajustarDanoRecebido()",
                        "# executarHabilidade()", "- servosVivos()", "- invocarServo()",
                        "- drenarServo()"], minw=W)
     servo = Box("Servo", "interface", attrs=["+ nome: string", "+ vida: number", "+ vidaMaxima: number"],
@@ -243,8 +260,10 @@ def personagens():
           rotulo(nec.cx - 10, (nec.b + servo.y) / 2 + 4, "servos", "end", italico=True)]
     # nota
     nx, ny = L, servo.y
-    nota = ["Todos herdam de Jogador. Cada um muda só o que é", "dele: o dano causado (calcularDano), o dano",
-            "sofrido (ajustarDanoRecebido) e a habilidade", "(executarHabilidade). Itálico = abstrato."]
+    nota = ["Todos herdam de Jogador e implementam custoHabilidade,",
+            "descreverHabilidade e executarHabilidade. Os ganchos",
+            "calcularDano (dano causado) e ajustarDanoRecebido (dano",
+            "sofrido) mudam o dano sem repetir a lógica de vida.", "Itálico = abstrato."]
     hn = len(nota) * 18 + 16
     o.append(f'<path d="M{nx},{ny} H{nx+2*W+G-16} L{nx+2*W+G},{ny+16} V{ny+hn} H{nx} Z" '
              f'fill="#fffbe6" stroke="#b59a3a" stroke-width="1.2"/>')
@@ -270,14 +289,17 @@ def modos():
         "+ modo: string", "+ vencedores: Jogador[]", "+ turnos: number", "+ registro: ResultadoAcao[]"])
     racao = Box("ResultadoAcao", "interface", attrs=[
         "+ ator: string", "+ alvo: string", "+ tipo: string", "+ valor: number", "+ mensagem: string"])
-    W = 215
-    duelo = Box("Duelo", attrs=["- _jogador1: Jogador", "- _jogador2: Jogador"], minw=W)
-    sobre = Box("Sobrevivencia", attrs=["- _heroi: Jogador", "- _ondas: Jogador[]", "- _ondaAtual: number"],
-                metodos=["- descansar()"], minw=W)
-    coroa = Box("Coroa", attrs=["- _participantes: Jogador[]", "- _portador: Jogador"],
-                metodos=["# escolherAlvo()", "- adversariosDe()", "- passarCoroa()"], minw=W)
+    W = 225
+    regras = ["# validar()", "# jogarTurno()", "# definirVencedores()"]  # abstratos em ModoBatalha
+    duelo = Box("Duelo", attrs=["- _jogador1: Jogador", "- _jogador2: Jogador"], metodos=regras, minw=W)
+    sobre = Box("Sobrevivencia", attrs=["- _heroi: Jogador", "- _ondas: Jogador[]", "- _ondaAtual: number",
+                                        "+ /totalOndas: number"],
+                metodos=regras + ["- descansar()"], minw=W)
+    coroa = Box("Coroa", attrs=["- _participantes: Jogador[]", "- _portador: Jogador | null"],
+                metodos=regras + ["# escolherAlvo()", "- adversariosDe()", "- passarCoroa()"], minw=W)
     equip = Box("Equipes", attrs=["- _equipeA: Jogador[]", "- _equipeB: Jogador[]"],
-                metodos=["# escolherAlvo()", "- jogarEquipe()", "- aplicarApoio()", "- somarVida()"], minw=W)
+                metodos=regras + ["# escolherAlvo()", "- jogarEquipe()", "- aplicarApoio()", "- somarVida()"],
+                minw=W)
     L, G = 30, 30
     total = 4 * W + 3 * G
     largura = total + 2 * L
@@ -295,21 +317,26 @@ def modos():
     o += arvore(modo, (duelo, sobre, coroa, equip), yf - 34)
     # Jogo <>-- Jogador
     o += [linha([(jogador.cx, jogador.y), (jogo.cx, jogo.b)], "agregacao"),
-          rotulo(jogo.cx + 10, jogo.b + 20, "1", "start"),
+          rotulo(jogo.cx + 10, jogo.b + 20, "0..*", "start"),
           rotulo(jogador.cx + 10, jogador.y - 8, "0..*", "start"),
           rotulo(jogo.cx - 10, (jogo.b + jogador.y) / 2 + 4, "cadastra", "end", italico=True)]
     # ModoBatalha <>-- Jogador
     y = jogador.cy
     o += [linha([(jogador.r, y), (modo.x, y)], "agregacao"),
-          rotulo(jogador.r + 8, y + 18, "2..*", "start"), rotulo(modo.x - 26, y + 18, "1", "end"),
+          rotulo(jogador.r + 8, y + 18, "2..*", "start"), rotulo(modo.x - 26, y + 18, "0..*", "end"),
           rotulo((jogador.r + modo.x) / 2, y - 8, "participantes", italico=True)]
     # ModoBatalha ..> ResultadoBatalha
     y = rbat.cy
     o += [linha([(modo.r, y), (rbat.x, y)], "dependencia", True),
           rotulo((modo.r + rbat.x) / 2, y - 8, "retorna", italico=True)]
+    # ModoBatalha <>-- ResultadoAcao (o _registro do modo)
+    y = racao.cy
+    o += [linha([(racao.x, y), (modo.r, y)], "agregacao"),
+          rotulo((modo.r + racao.x) / 2, y - 8, "registro", italico=True),
+          rotulo(modo.r + 26, y + 18, "0..1", "start"), rotulo(racao.x - 8, y + 18, "0..*", "end")]
     # ResultadoBatalha <>-- ResultadoAcao
     o += [linha([(racao.cx, racao.y), (rbat.cx, rbat.b)], "agregacao"),
-          rotulo(rbat.cx + 10, rbat.b + 20, "1", "start"),
+          rotulo(rbat.cx + 10, rbat.b + 20, "0..*", "start"),
           rotulo(racao.cx + 10, racao.y - 8, "0..*", "start"),
           rotulo(rbat.cx - 10, (rbat.b + racao.y) / 2 + 4, "registro", "end", italico=True)]
     salvar("modos-de-batalha.svg", largura, max(b.b for b in (duelo, sobre, coroa, equip)) + 30, o)
@@ -321,11 +348,13 @@ def excecoes():
     base = Box("JogoError", "abstract", abstrata=True, minw=200)
     filhas = [Box("JogadorDuplicadoError", nota="lançada pelo Jogo", minw=270),
               Box("JogadorNaoEncontradoError", nota="lançada pelo Jogo", minw=270),
-              Box("JogadorDerrotadoError", nota="lançada pelo Jogador", minw=270),
+              Box("JogadorDerrotadoError", nota="lançada pelo Jogador e pelo Jogo", minw=270),
               Box("EnergiaInsuficienteError", nota="lançada pelo Jogador", minw=270),
-              Box("BatalhaInvalidaError", nota="lançada pelos modos de batalha", minw=270)]
+              Box("BatalhaInvalidaError", nota="lançada pelos modos de batalha", minw=270),
+              Box("AtributoInvalidoError", nota="lançada ao criar um personagem", minw=270),
+              Box("AlvoInvalidoError", nota="lançada pelo Jogador", minw=270)]
     G = 16
-    altura = sum(f.h for f in filhas) + G * 4
+    altura = sum(f.h for f in filhas) + G * (len(filhas) - 1)
     y = 30
     for f in filhas:
         f.at(470, y)

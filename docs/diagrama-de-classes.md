@@ -2,7 +2,7 @@
 
 Arquitetura da Arena de Batalha 2.0, dividida em quatro diagramas para ficar legível: primeiro a visão geral e depois cada parte em detalhe. As imagens ficam em [diagramas/](diagramas/) e são geradas pelo script `diagramas/gerar.py` (`python3 docs/diagramas/gerar.py`).
 
-Legenda: `-` privado · `#` protegido · `+` público · *itálico* = abstrato (cada subclasse implementa o seu). Os `get`/`set` comuns foram omitidos. A mesma legenda, com os tipos de seta e as multiplicidades, está no rodapé do primeiro diagrama.
+Legenda: `-` privado · `#` protegido · `+` público · *itálico* = abstrato (cada subclasse implementa o seu). Construtores, `get`/`set` comuns, parâmetros e tipos de retorno foram omitidos; `/` marca um atributo derivado, calculado por um `get` (`Paladino.reducaoAtual`, `Sobrevivencia.totalOndas`). A mesma legenda, com os tipos de seta e as multiplicidades, está no rodapé do primeiro diagrama.
 
 ## 1. Visão geral
 
@@ -58,5 +58,5 @@ O `Jogo` não conhece os modos: a interface pega os participantes no `Jogo` e en
 - **As classes de jogo não acessam o DOM.** Toda ação devolve um `ResultadoAcao`, com uma mensagem pronta e os valores. A interface só lê esses resultados.
 
 ### Exceções
-- **Todas as exceções do jogo herdam de `JogoError`**, que herda de `Error`. Assim a interface pode tratar qualquer erro do jogo com um único `catch` e mostrar a mensagem no banner.
-- `JogadorDuplicadoError` e `JogadorNaoEncontradoError` são lançadas pelo `Jogo`; `JogadorDerrotadoError` e `EnergiaInsuficienteError`, pelo `Jogador`; `BatalhaInvalidaError`, pelos modos de batalha, quando os participantes não servem para o modo ou a batalha já terminou.
+- **Todas as exceções do jogo herdam de `JogoError`**, que herda de `Error`. Assim a interface pode tratar qualquer erro do jogo com um único `catch` e mostrar a mensagem no banner. Só os erros da própria interface (campo vazio no formulário, elemento que falta no HTML) usam `Error` direto.
+- `JogadorDuplicadoError` e `JogadorNaoEncontradoError` são lançadas pelo `Jogo`; `EnergiaInsuficienteError` e `AlvoInvalidoError` (habilidade sem nenhum alvo vivo além do próprio personagem), pelo `Jogador`; `AtributoInvalidoError`, pelo construtor do `Jogador` e das subclasses, quando um atributo do cadastro está fora do intervalo; `JogadorDerrotadoError`, pelo `Jogador` (ao agir ou atacar alguém já derrotado) e pelo `Jogo` (ao recuperar a energia de um derrotado); `BatalhaInvalidaError`, pelos modos de batalha, quando os participantes não servem para o modo ou a batalha já terminou.

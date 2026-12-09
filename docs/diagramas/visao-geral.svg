@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="950" height="449" viewBox="0 0 950 449">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="521" viewBox="0 0 960 521">
 <defs>
 <marker id="heranca" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto">
   <path d="M1,1 L17,9 L1,17 Z" fill="#fff" stroke="#333" stroke-width="1.4"/></marker>
@@ -9,68 +9,79 @@
 <marker id="dependencia" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
   <path d="M1,1 L13,7 L1,13" fill="none" stroke="#333" stroke-width="1.5"/></marker>
 </defs>
-<rect width="950" height="449" rx="8" fill="#ffffff"/>
-<rect x="40" y="39.5" width="170" height="28" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
-<path d="M40.7,67.5 V43.5 q0,-3.3 3.3,-3.3 H206 q3.3,0 3.3,3.3 V67.5 Z" fill="#d7e8d2"/>
-<text x="125.0" y="59.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111">Jogo</text>
-<rect x="390" y="32" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
-<path d="M390.7,75 V36 q0,-3.3 3.3,-3.3 H556 q3.3,0 3.3,3.3 V75 Z" fill="#d7e8d2"/>
-<text x="475.0" y="47" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«abstract»</text>
-<text x="475.0" y="67" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111" font-style="italic">Jogador</text>
-<rect x="740" y="32" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
-<path d="M740.7,75 V36 q0,-3.3 3.3,-3.3 H906 q3.3,0 3.3,3.3 V75 Z" fill="#d7e8d2"/>
-<text x="825.0" y="47" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«interface»</text>
-<text x="825.0" y="67" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111">ResultadoAcao</text>
-<rect x="40" y="262" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
-<path d="M40.7,305 V266 q0,-3.3 3.3,-3.3 H206 q3.3,0 3.3,3.3 V305 Z" fill="#d7e8d2"/>
-<text x="125.0" y="277" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«abstract»</text>
-<text x="125.0" y="297" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111" font-style="italic">JogoError</text>
-<rect x="390" y="262" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
-<path d="M390.7,305 V266 q0,-3.3 3.3,-3.3 H556 q3.3,0 3.3,3.3 V305 Z" fill="#d7e8d2"/>
-<text x="475.0" y="277" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«abstract»</text>
-<text x="475.0" y="297" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111" font-style="italic">ModoBatalha</text>
-<rect x="740" y="262" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
-<path d="M740.7,305 V266 q0,-3.3 3.3,-3.3 H906 q3.3,0 3.3,3.3 V305 Z" fill="#d7e8d2"/>
-<text x="825.0" y="277" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«interface»</text>
-<text x="825.0" y="297" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111">ResultadoBatalha</text>
-<path d="M390,53.5 L210,53.5" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
-<text x="300.0" y="45.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cadastra</text>
-<text x="238" y="71.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
-<text x="380" y="71.5" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
-<path d="M475.0,75 L475.0,262" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
-<text x="485.0" y="172.5" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">participantes</text>
-<text x="467.0" y="93" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2..*</text>
-<text x="467.0" y="236" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
-<path d="M560,53.5 L740,53.5" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
-<text x="650.0" y="45.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">gera</text>
-<path d="M560,283.5 L740,283.5" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
-<text x="650.0" y="275.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">retorna</text>
-<path d="M825.0,75 L825.0,262" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
-<text x="835.0" y="172.5" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">registro</text>
-<text x="817.0" y="93" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
-<text x="817.0" y="236" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
-<path d="M390,283.5 L210,283.5" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
-<text x="300.0" y="275.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lança</text>
-<path d="M125.0,67.5 L125.0,262" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
-<text x="135.0" y="168.75" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lança</text>
-<path d="M410,75 L190,262" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
-<text x="322.0" y="172.5" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lança</text>
-<line x1="30" y1="353" x2="920" y2="353" stroke="#ddd"/>
-<path d="M40,375 L90,375" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#heranca)"/>
-<text x="100" y="379" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">herança</text>
-<path d="M176.2,375 L226.2,375" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
-<text x="236.2" y="379" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">agregação (o todo fica no losango)</text>
-<path d="M490.59999999999997,375 L540.5999999999999,375" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#composicao)"/>
-<text x="550.5999999999999" y="379" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">composição</text>
-<path d="M646.5999999999999,375 L696.5999999999999,375" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
-<text x="706.5999999999999" y="379" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">dependência (usa / lança)</text>
-<text x="40" y="405" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..* = zero ou mais · 2..* = dois ou mais · 1 = exatamente um</text>
-<text x="40" y="431" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="14" font-weight="bold" fill="#111">+</text>
-<text x="56" y="431" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">público (qualquer classe usa)</text>
-<text x="281.4" y="431" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="14" font-weight="bold" fill="#111">#</text>
-<text x="297.4" y="431" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">protegido (a classe e as subclasses)</text>
-<text x="569.0" y="431" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="14" font-weight="bold" fill="#111">-</text>
-<text x="585.0" y="431" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">privado (só a própria classe)</text>
-<text x="810.4" y="431" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-style="italic" fill="#111">itálico</text>
-<text x="854.4" y="431" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">= abstrato</text>
+<rect width="960" height="521" rx="8" fill="#ffffff"/>
+<rect x="40" y="59.5" width="170" height="28" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
+<path d="M40.7,87.5 V63.5 q0,-3.3 3.3,-3.3 H206 q3.3,0 3.3,3.3 V87.5 Z" fill="#d7e8d2"/>
+<text x="125.0" y="79.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111">Jogo</text>
+<rect x="390" y="52" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
+<path d="M390.7,95 V56 q0,-3.3 3.3,-3.3 H556 q3.3,0 3.3,3.3 V95 Z" fill="#d7e8d2"/>
+<text x="475.0" y="67" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«abstract»</text>
+<text x="475.0" y="87" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111" font-style="italic">Jogador</text>
+<rect x="740" y="52" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
+<path d="M740.7,95 V56 q0,-3.3 3.3,-3.3 H906 q3.3,0 3.3,3.3 V95 Z" fill="#d7e8d2"/>
+<text x="825.0" y="67" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«interface»</text>
+<text x="825.0" y="87" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111">ResultadoAcao</text>
+<rect x="40" y="282" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
+<path d="M40.7,325 V286 q0,-3.3 3.3,-3.3 H206 q3.3,0 3.3,3.3 V325 Z" fill="#d7e8d2"/>
+<text x="125.0" y="297" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«abstract»</text>
+<text x="125.0" y="317" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111" font-style="italic">JogoError</text>
+<rect x="390" y="282" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
+<path d="M390.7,325 V286 q0,-3.3 3.3,-3.3 H556 q3.3,0 3.3,3.3 V325 Z" fill="#d7e8d2"/>
+<text x="475.0" y="297" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«abstract»</text>
+<text x="475.0" y="317" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111" font-style="italic">ModoBatalha</text>
+<rect x="740" y="282" width="170" height="43" rx="4" fill="#f3f8f1" stroke="#3d6b4c" stroke-width="1.4"/>
+<path d="M740.7,325 V286 q0,-3.3 3.3,-3.3 H906 q3.3,0 3.3,3.3 V325 Z" fill="#d7e8d2"/>
+<text x="825.0" y="297" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#333">«interface»</text>
+<text x="825.0" y="317" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111">ResultadoBatalha</text>
+<path d="M390,73.5 L210,73.5" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
+<text x="300.0" y="65.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cadastra</text>
+<text x="238" y="91.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
+<text x="380" y="91.5" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
+<path d="M475.0,95 L475.0,282" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
+<text x="485.0" y="192.5" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">participantes</text>
+<text x="467.0" y="113" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2..*</text>
+<text x="467.0" y="256" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
+<path d="M560,73.5 L740,73.5" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
+<text x="650.0" y="65.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">gera</text>
+<path d="M560,303.5 L740,303.5" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
+<text x="650.0" y="295.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">retorna</text>
+<path d="M825.0,95 L825.0,282" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
+<text x="835.0" y="192.5" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">registro</text>
+<text x="817.0" y="113" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
+<text x="817.0" y="256" text-anchor="end" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
+<path d="M755,95 L545,282" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
+<text x="662" y="192.5" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">registro</text>
+<text x="740" y="120" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
+<text x="574" y="270" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..1</text>
+<path d="M525,52 L525,24 L942,24 L942,303.5 L910,303.5" fill="none" stroke="#333" stroke-width="1.4"/>
+<text x="733.5" y="18" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">vencedores</text>
+<text x="531" y="44" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
+<text x="926.0" y="297.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..*</text>
+<path d="M390,303.5 L210,303.5" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
+<text x="300.0" y="295.5" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lança</text>
+<path d="M125.0,87.5 L125.0,282" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
+<text x="135.0" y="188.75" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lança</text>
+<path d="M410,95 L190,282" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
+<text x="322.0" y="192.5" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lança</text>
+<line x1="30" y1="373" x2="920" y2="373" stroke="#ddd"/>
+<path d="M40,395 L90,395" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#heranca)"/>
+<text x="100" y="399" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">herança</text>
+<path d="M176.2,395 L226.2,395" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#agregacao)"/>
+<text x="236.2" y="399" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">agregação (o todo fica no losango)</text>
+<path d="M490.59999999999997,395 L540.5999999999999,395" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#composicao)"/>
+<text x="550.5999999999999" y="399" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">composição</text>
+<path d="M646.5999999999999,395 L696.5999999999999,395" fill="none" stroke="#333" stroke-width="1.4"/>
+<text x="706.5999999999999" y="399" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">associação</text>
+<path d="M40,421 L90,421" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#dependencia)"/>
+<text x="100" y="425" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">dependência (usa / lança)</text>
+<text x="40" y="451" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0..* = zero ou mais · 0..1 = zero ou um · 2..* = dois ou mais · 1 = exatamente um</text>
+<text x="40" y="477" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="14" font-weight="bold" fill="#111">+</text>
+<text x="56" y="477" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">público (qualquer classe usa)</text>
+<text x="281.4" y="477" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="14" font-weight="bold" fill="#111">#</text>
+<text x="297.4" y="477" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">protegido (a classe e as subclasses)</text>
+<text x="569.0" y="477" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="14" font-weight="bold" fill="#111">-</text>
+<text x="585.0" y="477" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">privado (só a própria classe)</text>
+<text x="810.4" y="477" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-style="italic" fill="#111">itálico</text>
+<text x="854.4" y="477" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">= abstrato</text>
+<text x="40" y="503" text-anchor="start" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Construtores, get/set comuns, parâmetros e tipos de retorno foram omitidos; / = atributo derivado (calculado por um get).</text>
 </svg>
