@@ -6,100 +6,11 @@
     <title>Arena de Batalha · Crônicas de Anterra</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <a class="pular-conteudo" href="#cadastro">Ir para o conteúdo</a>
-    <!-- Laterais decorativas (Etapa 3): arte original em SVG, só aparecem em telas largas -->
-    <aside class="lateral lateral-esquerda" aria-hidden="true">
-        <svg viewBox="0 0 220 520" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <defs>
-                <radialGradient id="luz-brasa">
-                    <stop offset="0" stop-color="#d98f5f" stop-opacity="0.55"/>
-                    <stop offset="1" stop-color="#d98f5f" stop-opacity="0"/>
-                </radialGradient>
-            </defs>
-            <ellipse class="chao" cx="110" cy="498" rx="104" ry="8"/>
-
-            <!-- estandarte -->
-            <line class="haste" x1="26" y1="108" x2="26" y2="498"/>
-            <circle class="metal" cx="26" cy="104" r="4"/>
-            <path class="pano" d="M26 120 H84 V200 L55 182 L26 200 Z"/>
-            <circle class="ouro" cx="55" cy="148" r="10"/>
-            <path class="ouro" d="M55 138 V158 M45 148 H65"/>
-
-            <!-- cavaleiro -->
-            <path class="sombra" d="M82 190 L138 190 L152 470 L68 470 Z"/>
-            <rect class="metal" x="92" y="400" width="16" height="92"/>
-            <rect class="metal" x="112" y="400" width="16" height="92"/>
-            <path class="metal" d="M82 330 H138 L142 404 H78 Z"/>
-            <path class="metal" d="M86 232 Q110 216 134 232 L138 332 H82 Z"/>
-            <ellipse class="metal" cx="82" cy="234" rx="14" ry="10"/>
-            <ellipse class="metal" cx="138" cy="234" rx="14" ry="10"/>
-            <path class="braco" d="M82 244 L86 292 L104 308"/>
-            <path class="braco" d="M138 244 L134 292 L116 308"/>
-            <path class="metal" d="M98 178 Q110 160 122 178 V205 Q110 212 98 205 Z"/>
-            <rect class="fenda" x="100" y="188" width="20" height="3"/>
-            <path class="pano" d="M110 162 Q126 140 142 156 Q128 150 116 170 Z"/>
-            <line class="haste fina" x1="110" y1="307" x2="110" y2="314"/>
-            <rect class="metal" x="96" y="314" width="28" height="5"/>
-            <polygon class="metal" points="107,319 113,319 110,492"/>
-            <circle class="metal" cx="110" cy="302" r="5"/>
-
-            <!-- braseiro -->
-            <circle class="brilho" cx="190" cy="410" r="44" fill="url(#luz-brasa)"/>
-            <line class="haste fina" x1="182" y1="448" x2="176" y2="496"/>
-            <line class="haste fina" x1="198" y1="448" x2="204" y2="496"/>
-            <path class="sombra" d="M170 428 H210 Q208 448 190 452 Q172 448 170 428 Z"/>
-            <g class="chama">
-                <path class="brasa-chama" d="M190 430 Q174 408 187 386 Q190 400 198 396 Q208 412 190 430 Z"/>
-                <path class="brasa-miolo" d="M190 428 Q182 414 189 404 Q192 412 196 410 Q198 420 190 428 Z"/>
-            </g>
-        </svg>
-    </aside>
-
-    <aside class="lateral lateral-direita" aria-hidden="true">
-        <svg viewBox="0 0 220 520" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <defs>
-                <radialGradient id="luz-espectral">
-                    <stop offset="0" stop-color="#7fd4a8" stop-opacity="0.5"/>
-                    <stop offset="1" stop-color="#7fd4a8" stop-opacity="0"/>
-                </radialGradient>
-            </defs>
-            <ellipse class="chao" cx="110" cy="498" rx="104" ry="8"/>
-
-            <!-- almas flutuantes -->
-            <path class="alma" d="M38 250 Q30 266 38 276 Q46 266 38 250 Z"/>
-            <path class="alma" d="M62 352 Q55 366 62 374 Q69 366 62 352 Z"/>
-            <path class="alma" d="M28 424 Q21 438 28 446 Q35 438 28 424 Z"/>
-
-            <!-- cajado e chama espectral -->
-            <line class="haste" x1="172" y1="150" x2="172" y2="498"/>
-            <path class="haste" d="M172 150 Q150 150 156 128 Q164 114 178 122"/>
-            <circle class="brilho" cx="172" cy="108" r="46" fill="url(#luz-espectral)"/>
-            <g class="chama">
-                <path class="espectro" d="M172 130 Q156 108 169 84 Q172 98 181 94 Q191 112 172 130 Z"/>
-                <path class="espectro-miolo" d="M172 128 Q164 112 171 102 Q174 110 178 108 Q180 118 172 128 Z"/>
-            </g>
-
-            <!-- figura encapuzada -->
-            <path class="manto" d="M70 204 Q110 172 150 204 L176 492 H44 Z"/>
-            <path class="dobra" d="M110 206 V492 M84 230 L66 490 M136 230 L154 490"/>
-            <path class="braco-manto" d="M138 236 Q160 250 171 264"/>
-            <circle class="manto" cx="172" cy="266" r="6"/>
-            <path class="manto" d="M82 204 Q84 142 110 126 Q136 142 138 204 Q110 184 82 204 Z"/>
-            <ellipse class="rosto" cx="110" cy="168" rx="15" ry="19"/>
-            <circle class="olho" cx="104" cy="166" r="2.6"/>
-            <circle class="olho" cx="116" cy="166" r="2.6"/>
-
-            <!-- caveira aos pés -->
-            <circle class="osso" cx="52" cy="483" r="9"/>
-            <rect class="osso" x="47" y="488" width="10" height="6"/>
-            <circle class="rosto" cx="49" cy="482" r="2"/>
-            <circle class="rosto" cx="55" cy="482" r="2"/>
-        </svg>
-    </aside>
 
     <header class="cabecalho">
         <h1>Arena de Batalha</h1>

@@ -45,6 +45,11 @@ Jogo de batalha por turnos desenvolvido em TypeScript, HTML e CSS, inspirado na 
 - **Leitura de estado e efeitos visuais:** Destaques na arena e indicadores de dano, cura, vida baixa, combatentes derrotados, ondas e portador da coroa derivados do estado retornado pelo domínio.
 - **Invocação e dreno de servos no Necromante:** Mecânica de conjuração de servos que amplia o dano ofensivo e oferece alternativa de recuperação de vida.
 
+### Créditos
+
+- Imagem de fundo: *The Course of Empire: Destruction* (1836), de Thomas Cole, em domínio público ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg)).
+- Personagens em pixel art desenhados pela equipe.
+
 ## Contribuições
 
 | Integrante | GitHub | Responsabilidade | Principais contribuições |
@@ -92,6 +97,6 @@ npm test
 
 ## Publicação
 
-A aplicação é publicada no GitHub Pages por um workflow do GitHub Actions ([.github/workflows/pages.yml](.github/workflows/pages.yml)). A cada push na `main`, ele instala as dependências, roda os testes, compila o TypeScript e publica o `index.html`, o `style.css` e a pasta `dist`.
+A aplicação é publicada no GitHub Pages por um workflow do GitHub Actions ([.github/workflows/pages.yml](.github/workflows/pages.yml)). A cada push na `main`, ele instala as dependências, roda os testes, compila o TypeScript e publica o `index.html`, o `style.css` e as pastas `dist` e `assets`.
 
 Link: https://renpaiva-dev.github.io/arena-de-batalha/

@@ -14,7 +14,7 @@
     --sangue-fundo: #3a1b19;
 
     --fonte-titulo: "Cinzel", "Trajan Pro", Georgia, serif;
-    --fonte-texto: "Crimson Pro", Georgia, "Times New Roman", serif;
+    --fonte-texto: "Inter", "Segoe UI", system-ui, sans-serif;
 }
 
 * {
@@ -24,20 +24,24 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--madeira);
-    background-image: radial-gradient(ellipse at top, var(--couro) 0%, var(--madeira) 55%, var(--madeira-funda) 100%);
+    background-color: var(--madeira-funda);
+    background-image:
+        linear-gradient(rgba(20, 14, 10, 0.72), rgba(20, 14, 10, 0.9)),
+        url("assets/fundo-batalha.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     color: var(--pergaminho);
     font-family: var(--fonte-texto);
     font-variant-numeric: lining-nums;
     color-scheme: dark;
-    font-size: 1.125rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.55;
 }
 
 /* Moldura da página: a "mesa" do jogo */
 body > header,
-body > main,
-body > .alerta {
+body > main {
     max-width: 960px;
     margin-left: auto;
     margin-right: auto;
@@ -84,7 +88,8 @@ main {
 .painel {
     margin-bottom: 1.5rem;
     padding: 1.25rem 1.5rem 1.5rem;
-    background-color: var(--couro);
+    background-color: rgba(43, 33, 24, 0.86);
+    backdrop-filter: blur(4px);
     border: 3px double var(--bronze);
     border-radius: 2px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -151,7 +156,7 @@ input::placeholder {
 /* Botões */
 button {
     padding: 0.55rem 1.1rem;
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -206,9 +211,10 @@ fieldset:disabled select {
 }
 
 .lista-cartas {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1rem;
+    align-items: start;
 }
 
 .participantes {
@@ -255,7 +261,7 @@ fieldset:disabled select {
 }
 
 .alerta-titulo {
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
     font-weight: 700;
     color: var(--sangue);
 }
@@ -293,8 +299,6 @@ fieldset:disabled select {
 
 .carta {
     --realce: var(--ouro);
-    flex: 1 1 260px;
-    max-width: 320px;
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
@@ -372,7 +376,8 @@ fieldset:disabled select {
 
 .carta-topo h3 {
     margin: 0;
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
+    font-weight: 600;
     font-size: 1.15rem;
     color: var(--pergaminho);
     overflow-wrap: anywhere;
@@ -445,7 +450,8 @@ fieldset:disabled select {
 .habilidade p { margin: 0; }
 
 .habilidade-estado {
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
+    font-weight: 600;
     font-size: 0.9rem;
     color: var(--pergaminho-fosco);
 }
@@ -466,7 +472,8 @@ fieldset:disabled select {
 /* Servos do Necromante */
 .servos-titulo {
     margin: 0 0 0.35rem;
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
+    font-weight: 600;
     font-size: 0.95rem;
     color: var(--espectral);
 }
@@ -489,88 +496,11 @@ fieldset:disabled select {
     margin-top: auto;
 }
 
-/* ---------- Etapa 3: laterais de RPG (puramente decorativas) ---------- */
-
-.lateral {
-    display: none;
-}
-
-/* O conteúdo fica sempre acima das laterais */
 body > header,
-body > main,
-body > .alerta {
+body > main {
     position: relative;
     z-index: 1;
 }
-
-@media (min-width: 1280px) {
-    .lateral {
-        display: block;
-        position: fixed;
-        bottom: 0;
-        z-index: 0;
-        /* usa só o espaço que sobra ao lado da coluna central de 960px */
-        width: min(calc((100vw - 960px) / 2 - 24px), 300px);
-        height: min(86vh, 700px);
-        pointer-events: none;
-        opacity: 0.92;
-        transition: opacity 0.4s ease;
-    }
-
-    .lateral-esquerda { left: 12px; }
-    .lateral-direita { right: 12px; }
-
-    .lateral svg {
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-    }
-}
-
-.lateral .chao { fill: #000; opacity: 0.35; }
-.lateral .metal { fill: var(--couro); stroke: var(--bronze); stroke-width: 1.5; }
-.lateral .sombra { fill: var(--madeira-funda); stroke: var(--bronze); stroke-width: 1; }
-.lateral .pano { fill: #5a2320; stroke: var(--bronze); stroke-width: 1; }
-.lateral .haste { stroke: var(--bronze); stroke-width: 4; fill: none; stroke-linecap: round; }
-.lateral .haste.fina { stroke-width: 3; }
-.lateral .braco { stroke: var(--bronze); stroke-width: 8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.lateral .fenda { fill: var(--madeira-funda); }
-.lateral .ouro { stroke: var(--ouro); stroke-width: 2; fill: none; }
-
-.lateral .brasa-chama { fill: #d98f5f; }
-.lateral .brasa-miolo { fill: #f0d27a; }
-
-.lateral .manto { fill: #121c16; stroke: var(--espectral); stroke-opacity: 0.35; stroke-width: 1.2; }
-.lateral .dobra { stroke: var(--espectral); stroke-opacity: 0.18; stroke-width: 1; fill: none; }
-.lateral .braco-manto { stroke: #121c16; stroke-width: 12; fill: none; stroke-linecap: round; }
-.lateral .rosto { fill: #060d09; }
-.lateral .olho { fill: var(--espectral); }
-.lateral .espectro { fill: var(--espectral); }
-.lateral .espectro-miolo { fill: #d6f5e5; }
-.lateral .alma { fill: var(--espectral); opacity: 0.4; }
-.lateral .osso { fill: var(--pergaminho-fosco); }
-
-/* Única animação em repouso: a chama tremula */
-.lateral .chama {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: tremular 2.6s ease-in-out infinite;
-}
-
-.lateral .brilho {
-    opacity: 0.7;
-    transition: opacity 0.4s ease;
-}
-
-@keyframes tremular {
-    0%, 100% { transform: scale(1, 1); }
-    30% { transform: scale(0.95, 1.07); }
-    62% { transform: scale(1.04, 0.97); }
-}
-
-/* Gancho para a batalha (Etapa 5): o main.ts só liga/desliga a classe no body */
-body.em-batalha .lateral .chama { animation-duration: 1.1s; }
-body.em-batalha .lateral .brilho { opacity: 1; }
 
 /* ---------- Etapa 4: modo e participantes ---------- */
 
@@ -645,7 +575,8 @@ input[type="checkbox"] {
 
 .selo {
     margin: 0;
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
+    font-weight: 600;
     font-size: 0.85rem;
 }
 
@@ -656,7 +587,7 @@ input[type="checkbox"] {
     position: absolute;
     top: 0.6rem;
     right: 0.9rem;
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
     font-size: 1.6rem;
     font-weight: 700;
     pointer-events: none;
@@ -711,7 +642,8 @@ input[type="checkbox"] {
 
 .pagina h3 {
     margin: 0 0 0.4rem;
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
+    font-weight: 600;
     font-size: 1rem;
     color: var(--bronze);
     border-bottom: 1px dotted var(--bronze);
@@ -754,7 +686,8 @@ input[type="checkbox"] {
 
 .resultado-titulo {
     margin: 0 0 0.5rem;
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
+    font-weight: 600;
     font-size: 1.6rem;
     color: var(--ouro);
 }
@@ -772,13 +705,13 @@ input[type="checkbox"] {
     padding: 0.5rem 1rem;
     background-color: var(--ouro);
     color: var(--madeira-funda);
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-texto);
+    font-weight: 600;
 }
 
 .pular-conteudo:focus { top: 0.5rem; }
 
 @media (max-width: 560px) {
-    .carta { max-width: none; flex-basis: 100%; }
     .acoes button { flex: 1 1 100%; }
     #arena { padding: 0.75rem 1rem; }
     #arena h2 { display: none; }
