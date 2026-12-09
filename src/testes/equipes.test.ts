@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import { novoJogador } from "./apoio.js";
 import { Equipes } from "../batalhas/Equipes.js";
 import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
-import { tituloDoResultado } from "../ui/DetalhesDoModo.js";
 
 describe("Modo Equipes", () => {
     it("lança BatalhaInvalidaError com equipe vazia ou jogador repetido", () => {
@@ -63,6 +62,6 @@ describe("Modo Equipes", () => {
         let batalha = new Equipes([a1, a2], [b1]);
         let resultado = batalha.executar();
         assert.deepEqual(resultado.vencedores, [a1, a2]);
-        assert.equal(tituloDoResultado(batalha, resultado.vencedores), "Vitória da Equipe A");
+        assert.equal(resultado.titulo, "Vitória da Equipe A");
     });
 });

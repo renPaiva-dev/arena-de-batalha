@@ -1,13 +1,9 @@
 import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
-
-export interface Servo {
-    nome: string;
-    vida: number;
-    vidaMaxima: number;
-}
+import { AtributoExtra, Servo } from "./Detalhes.js";
 
 export class Necromante extends Jogador {
+    private static readonly MAX_SERVOS = 2;
     private _servos: Servo[] = [];
     private _proximoServo: number = 1;
 
@@ -22,6 +18,24 @@ export class Necromante extends Jogador {
             copia.push({ nome: servo.nome, vida: servo.vida, vidaMaxima: servo.vidaMaxima });
         }
         return copia;
+    }
+
+    nomeClasse(): string {
+        return "Necromante";
+    }
+
+    nomeEnergia(): string {
+        return "Essência";
+    }
+
+    atributosExtras(): AtributoExtra[] {
+        return [{ rotulo: "Servos vivos", valor: `${this.servosVivos().length} de ${Necromante.MAX_SERVOS}` }];
+    }
+
+    // Com todos os servos vivos e a vida cheia não há o que invocar nem o que curar:
+    // o dreno gastaria essência e vida do servo para recuperar 0.
+    protected habilidadeTeriaEfeito(): boolean {
+        return this.servosVivos().length < Necromante.MAX_SERVOS || this.vida < this.vidaMaxima;
     }
 
     custoHabilidade(): number {
@@ -41,7 +55,7 @@ export class Necromante extends Jogador {
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
         let servosVivos = this.servosVivos();
-        if (servosVivos.length < 2 && (servosVivos.length == 0 || this.vida == this.vidaMaxima)) {
+        if (servosVivos.length < Necromante.MAX_SERVOS && (servosVivos.length == 0 || this.vida == this.vidaMaxima)) {
             return this.invocarServo(alvos[0]);
         }
         return this.drenarServo(servosVivos[0]);

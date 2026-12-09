@@ -1,6 +1,6 @@
 import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
-import { ModoBatalha } from "./ModoBatalha.js";
+import { ModoBatalha, PapelNaBatalha } from "./ModoBatalha.js";
 import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Coroa extends ModoBatalha {
@@ -18,6 +18,20 @@ export class Coroa extends ModoBatalha {
 
     get portador() {
         return this._portador;
+    }
+
+    descreverEstado(): string {
+        let portador = this._portador == null
+            ? "A coroa ainda não tem portador."
+            : `Portador da coroa: ${this._portador.nome}.`;
+        return `${super.descreverEstado()} ${portador}`;
+    }
+
+    papelDe(jogador: Jogador): PapelNaBatalha | null {
+        if (jogador === this._portador && jogador.estaVivo()) {
+            return { chave: "coroa", rotulo: "Portador da coroa" };
+        }
+        return null;
     }
 
     protected validar(): void {
@@ -44,15 +58,21 @@ export class Coroa extends ModoBatalha {
             }
             let vivosAntes = this.vivos(this._participantes);
             let alvo = this.escolherAlvo(adversarios);
+            let vidaAlvoAntes = alvo.vida;
             let acao = this.agir(ator, adversarios);
             if (acao == null) {
                 continue;
             }
             acoes.push(acao);
 
-            if (ator == this._portador && alvo.estaVivo() && acao.valor > 0) {
-                let bonus = alvo.receberDano(Math.round(acao.valor * 0.5));
+            // O bônus vem do dano que o alvo sofreu de fato, e não do valor da ação:
+            // uma cura (dreno do Necromante) não vira dano, e uma Explosão Arcana
+            // não soma no alvo o dano causado nos outros.
+            let danoNoAlvo = vidaAlvoAntes - alvo.vida;
+            if (ator == this._portador && alvo.estaVivo() && danoNoAlvo > 0) {
+                let bonus = alvo.receberDano(Math.round(danoNoAlvo * 0.5));
                 acoes.push({
+                    idAtor: ator.id,
                     ator: ator.nome,
                     alvo: alvo.nome,
                     tipo: "coroa",
@@ -111,7 +131,7 @@ export class Coroa extends ModoBatalha {
                 this._portador = ator;
                 let cura = ator.recuperarVida(Math.round(ator.vidaMaxima * 0.4));
                 mensagem += ` A coroa revigorou ${ator.nome} em ${cura} de vida.`;
-                return { ator: ator.nome, alvo: derrotado.nome, tipo: "coroa", valor: cura, mensagem: mensagem };
+                return { idAtor: ator.id, ator: ator.nome, alvo: derrotado.nome, tipo: "coroa", valor: cura, mensagem: mensagem };
             }
         }
         return null;

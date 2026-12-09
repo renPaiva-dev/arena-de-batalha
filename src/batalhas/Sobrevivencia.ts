@@ -26,6 +26,17 @@ export class Sobrevivencia extends ModoBatalha {
         return this._ondaAtual;
     }
 
+    descreverEstado(): string {
+        return `${super.descreverEstado()} Ondas vencidas: ${this._ondaAtual} de ${this._ondas.length}.`;
+    }
+
+    protected tituloResultado(vencedores: Jogador[]): string {
+        if (vencedores.length > 0 && vencedores.indexOf(this._heroi) == -1) {
+            return `${this._heroi.nome} caiu: vitória das ondas`;
+        }
+        return super.tituloResultado(vencedores);
+    }
+
     protected validar(): void {
         if (this._ondas.length == 0) {
             throw new BatalhaInvalidaError("a sobrevivência precisa de pelo menos um adversário");
@@ -83,6 +94,7 @@ export class Sobrevivencia extends ModoBatalha {
         let vida = this._heroi.recuperarVida(Math.round(this._heroi.vidaMaxima * 0.2));
         let energia = this._heroi.recuperarEnergia(30);
         return {
+            idAtor: this._heroi.id,
             ator: this._heroi.nome,
             alvo: this._heroi.nome,
             tipo: "descanso",

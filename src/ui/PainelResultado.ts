@@ -10,13 +10,13 @@ export class PainelResultado {
         this._conteudo = buscar<HTMLElement>("resultado-conteudo");
     }
 
-    mostrar(resultado: ResultadoBatalha, tituloTexto: string): void {
+    mostrar(resultado: ResultadoBatalha): void {
         limpar(this._conteudo);
         let vencedores = resultado.vencedores;
 
         let titulo = criarElemento("h3", "resultado-titulo");
         titulo.tabIndex = -1;
-        titulo.textContent = tituloTexto;
+        titulo.textContent = resultado.titulo;
         this._conteudo.append(titulo);
 
         if (vencedores.length == 0) {

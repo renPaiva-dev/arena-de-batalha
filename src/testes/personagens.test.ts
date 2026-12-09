@@ -7,7 +7,7 @@ import { Arqueiro } from "../modelos/Arqueiro.js";
 import { Paladino } from "../modelos/Paladino.js";
 import { Necromante } from "../modelos/Necromante.js";
 import { Cronomante } from "../modelos/Cronomante.js";
-import { AtributoInvalidoError, AlvoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
+import { AtributoInvalidoError, AlvoInvalidoError, HabilidadeSemEfeitoError } from "../excecoes/ExcecoesDoJogo.js";
 
 describe("Personagens", () => {
     it("Guerreiro: o bônus soma ao ataque e o Golpe Furioso aumenta o bônus em 3", () => {
@@ -114,6 +114,22 @@ describe("Personagens", () => {
         assert.equal(kel.servos[0].vida, 5);
     });
 
+    it("Necromante: com 2 servos e a vida cheia, não usa a habilidade à toa", () => {
+        let kel = new Necromante(1, "Kel", 100, 10);
+        let alvo = novoJogador(2, "Alvo", 300, 1);
+        kel.usarHabilidade([alvo]);
+        kel.usarHabilidade([alvo]);
+
+        assert.equal(kel.energia, 40);
+        assert.equal(kel.podeUsarHabilidade(), false);
+        assert.throws(() => kel.usarHabilidade([alvo]), HabilidadeSemEfeitoError);
+        assert.equal(kel.energia, 40);
+        assert.equal(kel.servos[0].vida, 30);
+
+        kel.receberDano(10);
+        assert.equal(kel.podeUsarHabilidade(), true);
+    });
+
     it("Necromante: a lista de servos é uma cópia e não altera os servos reais", () => {
         let kel = new Necromante(1, "Kel", 100, 10);
         kel.usarHabilidade([novoJogador(2, "Alvo", 100, 1)]);
@@ -175,6 +191,24 @@ describe("Personagens", () => {
         assert.equal(rebobinar.valor, 30);
         assert.equal(alvo.vida, 70);
         assert.equal(chronos.podeUsarHabilidade(), false);
+    });
+
+    it("Cronomante: chamar o Rebobinar sem nada a voltar lança HabilidadeSemEfeitoError e não gasta energia", () => {
+        let chronos = new Cronomante(1, "Chronos", 100, 10);
+        let alvo = novoJogador(2, "Alvo", 100, 1);
+
+        assert.throws(() => chronos.usarHabilidade([alvo]), {
+            name: "HabilidadeSemEfeitoError",
+            message: "Chronos não pode usar a habilidade agora: ela não teria efeito."
+        });
+        assert.equal(chronos.energia, 100);
+        assert.equal(alvo.vida, 100);
+
+        // A vida de 2 golpes atrás já foi recuperada pela cura: também não há o que voltar.
+        chronos.receberDano(20);
+        chronos.recuperarVida(20);
+        assert.throws(() => chronos.usarHabilidade([alvo]), HabilidadeSemEfeitoError);
+        assert.equal(chronos.energia, 100);
     });
 
     it("atributos inválidos no cadastro lançam AtributoInvalidoError", () => {

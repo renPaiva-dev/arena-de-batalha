@@ -26,7 +26,7 @@ O diagrama de classes, com as decisões de modelagem, está em [docs/diagrama-de
 - **Arqueiro:** Tem uma chance de acerto crítico (dano x2) em cada ataque básico. Habilidade *Tiro Certeiro* (25 de energia): crítico garantido.
 - **Paladino:** Reduz o dano recebido (de 0 a 50%). Um quarto do dano bloqueado vira fé, e a fé reforça o escudo em até +10%. Habilidade *Luz Sagrada* (40 de energia): gasta toda a fé, recupera 10% da vida máxima mais 20% da fé gasta e ataca.
 - **Cronomante:** Guarda a vida que tinha nos 2 últimos golpes recebidos. Habilidade *Rebobinar* (40 de energia): volta a vida para como estava 2 golpes atrás, e 75% da vida recuperada atinge o alvo como dano.
-- **Necromante:** Usa essência. Habilidade (30 de essência): invoca um esqueleto de 30 de vida e ataca, ou drena um servo para recuperar até 15 de vida. Cada servo vivo soma 5 ao dano, e o primeiro servo absorve metade do dano que o necromante recebe.
+- **Necromante:** Usa essência. Habilidade (30 de essência): invoca um esqueleto de 30 de vida e ataca, ou drena um servo para recuperar até 15 de vida. Cada servo vivo soma 5 ao dano, e o primeiro servo absorve metade do dano que o necromante recebe. Com 2 servos e a vida cheia, ele ataca em vez de gastar essência num dreno que não curaria nada.
 
 ### Modos de batalha
 
@@ -34,7 +34,7 @@ Todos os modos herdam de `ModoBatalha`, que controla os turnos, o registro e o l
 
 - **Duelo:** Dois combatentes se enfrentam até um ser derrotado. Se o limite de turnos acabar antes, a batalha termina empatada.
 - **Sobrevivência:** Um herói enfrenta os adversários um de cada vez, em ondas. Ao vencer uma onda, descansa e recupera 20% da vida e 30 de energia.
-- **A Coroa:** Todos contra todos, com pelo menos 3 participantes. Quem derrota alguém primeiro conquista a coroa, recupera 40% da vida e ganha 50% de dano extra, mas vira o alvo de todos. Quem derrota o portador toma a coroa.
+- **A Coroa:** Todos contra todos, com pelo menos 3 participantes. Quem derrota alguém primeiro conquista a coroa, recupera 40% da vida e ganha 50% de dano extra sobre o dano que o alvo sofreu, mas vira o alvo de todos. Quem derrota o portador toma a coroa.
 - **Equipes:** Duas equipes se enfrentam. Todos atacam o adversário com mais força de ataque, a equipe que age primeiro alterna a cada turno e, no fim do turno, cada equipe cura 10% da vida do aliado mais ferido. Se o limite acabar, vence a equipe com mais vida somada.
 
 ### Outros recursos
@@ -67,7 +67,7 @@ Todos os modos herdam de `ModoBatalha`, que controla os turnos, o registro e o l
 
 | Integrante | GitHub | Responsabilidade | Principais contribuições |
 |---|---|---|---|
-| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, classe base `Jogador` com o Template Method da habilidade, personagens Guerreiro, Mago, Arqueiro, Paladino e Cronomante, base `ModoBatalha` com Duelo, Sobrevivência e A Coroa, balanceamento, modo Equipes na interface, pixel art das classes, publicação no GitHub Pages, testes de personagens, modos e exceções (de 12 para 44 casos), `restaurar()` dos personagens e getters que devolvem cópias das listas internas. |
+| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, classe base `Jogador` com o Template Method da habilidade, personagens Guerreiro, Mago, Arqueiro, Paladino e Cronomante, base `ModoBatalha` com Duelo, Sobrevivência e A Coroa, balanceamento, modo Equipes na interface, pixel art das classes, publicação no GitHub Pages, testes de personagens, modos e exceções (de 12 para 49 casos), `restaurar()` dos personagens e getters que devolvem cópias das listas internas. |
 | Alisson Gabriel | alissong099 | Interface web | Montagem dos painéis da UI, integração no `main.ts` com `ControleBatalha`, grimório, desfecho, tratamento de erros via `try/catch` e implementação da classe `Necromante`. |
 | Samuel Alves | SamuelFront | Qualidade e integração | exceções personalizadas (JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError, EnergiaInsuficienteError, BatalhaInvalidaError) e lançamento no Jogo, executor npm test com testes, integração e conferência de erros na interface, além do modo de batalha Equipes e seus testes. |
 
@@ -110,7 +110,7 @@ npm test
 
 ## Testes
 
-O `npm test` compila os testes e roda 44 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 44` e `fail 0` no resumo final.
+O `npm test` compila os testes e roda 49 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 49` e `fail 0` no resumo final.
 
 Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sorteio que sempre dá (ou nunca dá) crítico, e o `JogadorTeste` de [src/testes/apoio.ts](src/testes/apoio.ts) começa sem energia para só usar o ataque básico.
 
@@ -125,7 +125,8 @@ Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sortei
 | Derrotado tenta atacar ou usar a habilidade | Lança `JogadorDerrotadoError` com a mensagem "Ana foi derrotado e não pode agir." |
 | Atacar um alvo já derrotado | Lança `JogadorDerrotadoError` com a mensagem "Bia foi derrotado e não pode ser atacado." |
 | Mago com 20 de energia usa a habilidade (custo 30) | Lança `EnergiaInsuficienteError` e não gasta energia nem causa dano |
-| Hierarquia das exceções | As 7 exceções herdam de `JogoError` e de `Error` |
+| Hierarquia das exceções | As 8 exceções herdam de `JogoError` e de `Error` |
+| Dois combatentes chamados "Ana" (ids 1 e 2) duelam | As ações do turno têm `ator` "Ana" nas duas, mas `idAtor` 1 e 2 |
 | Alterar as listas devolvidas por `listarJogadores`, `equipeA`, `participantes`, `registro` e `historicoVida` | O estado interno não muda (os getters devolvem cópias) |
 | Listar e contar vivos, consultar o mais forte | Derrotados ficam de fora das três consultas |
 | Dano maior que a vida | A vida fica em 0 e o personagem é derrotado |
@@ -145,9 +146,11 @@ Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sortei
 | Luz Sagrada com 8 de fé | Fé zera, cura 12 (vida 30 → 42) e causa 10 de dano |
 | Necromante invoca um servo e recebe 20 de dano | Ataque causa 15; o servo absorve 10 e o Necromante perde 10 |
 | Necromante ferido usa a habilidade de novo | Drena 15 do servo e recupera 10 (até a vida máxima) |
+| Necromante com 2 servos e a vida cheia | Não pode usar a habilidade (o dreno curaria 0); chamada direta lança `HabilidadeSemEfeitoError` sem gastar essência; ferido, volta a poder |
 | Alterar a lista de servos de fora | Os servos reais não mudam (o getter devolve cópia) |
 | Restaurar um personagem de cada classe depois de lutar | Vida e energia voltam ao cadastro; bônus do Guerreiro, fé, servos e histórico voltam ao início |
 | Cronomante recebe 3 golpes (100 → 80 → 50 → 40) e usa Rebobinar | Volta para 80, causa 30 de dano e o histórico zera |
+| Cronomante chama o Rebobinar sem ter levado golpe, ou já curado | Lança `HabilidadeSemEfeitoError` e não gasta energia |
 | Cadastrar com vida 0, força negativa, energia 101, bônus negativo, crítico 1,5 ou redução 0,8 | Lança `AtributoInvalidoError` |
 | Mago usa a habilidade só contra um derrotado, contra ele mesmo ou sem alvos | Lança `AlvoInvalidoError` e não gasta energia |
 
@@ -168,6 +171,8 @@ Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sortei
 | A Coroa com 2 participantes | Lança `BatalhaInvalidaError` |
 | A Coroa: primeira vitória | Quem derrota pega a coroa, cura 40% e vira o alvo dos outros |
 | A Coroa: portador ataca | Causa 50% de dano extra |
+| A Coroa: portador usa a Explosão Arcana em 2 alvos (20 em cada) | O bônus é 10 (50% do dano no alvo), não 20 (50% do total) |
+| A Coroa: portador Necromante drena um servo | A cura não gera dano bônus da coroa e o alvo não perde vida |
 | A Coroa: limite de turnos | Vence quem está com a coroa |
 | Limite de turnos igual a zero | Lança `BatalhaInvalidaError` |
 | Jogar um turno depois do fim da batalha | Lança `BatalhaInvalidaError` |

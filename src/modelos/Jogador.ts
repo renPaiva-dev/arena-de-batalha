@@ -1,5 +1,6 @@
 import { ResultadoAcao } from "./ResultadoAcao.js";
-import { JogadorDerrotadoError, EnergiaInsuficienteError, AtributoInvalidoError, AlvoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
+import { AtributoExtra, MedidorExtra, Servo } from "./Detalhes.js";
+import { JogadorDerrotadoError, EnergiaInsuficienteError, AtributoInvalidoError, AlvoInvalidoError, HabilidadeSemEfeitoError } from "../excecoes/ExcecoesDoJogo.js";
 
 export abstract class Jogador {
     private _id: number;
@@ -54,11 +55,32 @@ export abstract class Jogador {
         this._nome = nome;
     }
 
+    abstract nomeClasse(): string;
+
     abstract custoHabilidade(): number;
 
     abstract descreverHabilidade(): string;
 
     protected abstract executarHabilidade(alvos: Jogador[]): ResultadoAcao;
+
+    // Como o recurso da habilidade se chama nesta classe (Mana, Essência...).
+    nomeEnergia(): string {
+        return "Energia";
+    }
+
+    // Atributos e medidores próprios da classe, além dos comuns a todo personagem.
+    atributosExtras(): AtributoExtra[] {
+        return [];
+    }
+
+    medidoresExtras(): MedidorExtra[] {
+        return [];
+    }
+
+    // Criaturas invocadas pelo personagem. Só quem invoca sobrescreve.
+    get servos(): Servo[] {
+        return [];
+    }
 
     atacar(adversario: Jogador): ResultadoAcao {
         this.verificarSePodeAgir();
@@ -81,12 +103,21 @@ export abstract class Jogador {
         if (alvosValidos.length == 0) {
             throw new AlvoInvalidoError(this.nome);
         }
+        if (!this.habilidadeTeriaEfeito()) {
+            throw new HabilidadeSemEfeitoError(this.nome);
+        }
         this.gastarEnergia(this.custoHabilidade());
         return this.executarHabilidade(alvosValidos);
     }
 
     podeUsarHabilidade(): boolean {
-        return this.estaVivo() && this._energia >= this.custoHabilidade();
+        return this.estaVivo() && this._energia >= this.custoHabilidade() && this.habilidadeTeriaEfeito();
+    }
+
+    // Condição própria da classe para a habilidade fazer alguma coisa. Vale tanto para
+    // a IA (podeUsarHabilidade) quanto para quem chama usarHabilidade direto.
+    protected habilidadeTeriaEfeito(): boolean {
+        return true;
     }
 
     protected calcularDano(alvo: Jogador): number {
@@ -158,6 +189,6 @@ export abstract class Jogador {
     }
 
     protected criarResultado(alvo: string, tipo: string, valor: number, mensagem: string): ResultadoAcao {
-        return { ator: this.nome, alvo: alvo, tipo: tipo, valor: valor, mensagem: mensagem };
+        return { idAtor: this.id, ator: this.nome, alvo: alvo, tipo: tipo, valor: valor, mensagem: mensagem };
     }
 }

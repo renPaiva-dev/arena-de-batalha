@@ -679,7 +679,7 @@ input[type="checkbox"] {
 }
 
 .carta.vida-baixa .medidor-vida .medidor-preenchimento { animation: pulsar 1.4s ease-in-out infinite; }
-.carta.portador { box-shadow: 0 0 0 1px var(--ouro), 0 0 16px rgba(201, 162, 75, 0.35); }
+.carta.papel-coroa { box-shadow: 0 0 0 1px var(--ouro), 0 0 16px rgba(201, 162, 75, 0.35); }
 .carta.ator { animation: destacar 1s ease-out; }
 .carta.atingida { animation: golpe 0.4s ease-out; }
 .carta.curada { animation: cura 0.9s ease-out; }
@@ -694,6 +694,7 @@ input[type="checkbox"] {
 }
 
 .selo-coroa { color: var(--ouro); }
+.selo-coroa::before { content: "♛ "; }
 .selo-alerta { color: var(--sangue); }
 .selo-equipe-a { color: #7fb4e8; }
 .selo-equipe-b { color: #e8a07f; }

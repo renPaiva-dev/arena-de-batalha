@@ -212,26 +212,28 @@ def personagens():
         "- _forcaAtaque: number", "- _energia: number", "- _energiaInicial: number"], metodos=[
         "+ atacar()", "+ usarHabilidade()", "+ podeUsarHabilidade()", "+ receberDano()",
         "+ recuperarVida()", "+ recuperarEnergia()", "+ estaVivo()", "+ restaurar()",
-        "+ custoHabilidade()*", "+ descreverHabilidade()*", "# executarHabilidade()*",
-        "# calcularDano()", "# ajustarDanoRecebido()", "# gastarEnergia()",
+        "+ nomeClasse()*", "+ custoHabilidade()*", "+ descreverHabilidade()*", "# executarHabilidade()*",
+        "+ nomeEnergia()", "+ atributosExtras()", "+ medidoresExtras()", "+ /servos: Servo[]",
+        "# habilidadeTeriaEfeito()", "# calcularDano()", "# ajustarDanoRecebido()", "# gastarEnergia()",
         "# verificarSePodeAgir()", "# criarResultado()"])
     W = 240
-    hab = ["+ custoHabilidade()", "+ descreverHabilidade()"]  # abstratos em Jogador
+    hab = ["+ nomeClasse()", "+ custoHabilidade()", "+ descreverHabilidade()"]  # abstratos em Jogador
     guer = Box("Guerreiro", attrs=["- _bonusAtaque: number", "- _bonusInicial: number"],
-               metodos=hab + ["+ restaurar()", "# calcularDano()", "# executarHabilidade()"], minw=W)
-    mago = Box("Mago", metodos=hab + ["+ atacar()", "# executarHabilidade()"], minw=W)
+               metodos=hab + ["+ atributosExtras()", "+ restaurar()", "# calcularDano()", "# executarHabilidade()"], minw=W)
+    mago = Box("Mago", metodos=hab + ["+ nomeEnergia()", "+ atacar()", "# executarHabilidade()"], minw=W)
     arq = Box("Arqueiro", attrs=["- _chanceCritico: number", "- _sortear: () => number",
                                  "- _ultimoFoiCritico: boolean"],
-              metodos=hab + ["+ atacar()", "+ restaurar()", "# calcularDano()", "# executarHabilidade()",
+              metodos=hab + ["+ atributosExtras()", "+ atacar()", "+ restaurar()", "# calcularDano()",
+                             "# executarHabilidade()",
                              "- danoComCritico()"], minw=W)
     pal = Box("Paladino", attrs=["- _reducaoDano: number", "- _fe: number", "+ /reducaoAtual: number"],
-              metodos=hab + ["+ restaurar()", "# ajustarDanoRecebido()",
+              metodos=hab + ["+ atributosExtras()", "+ medidoresExtras()", "+ restaurar()", "# ajustarDanoRecebido()",
                              "# executarHabilidade()", "- ganharFe()"], minw=W)
     cro = Box("Cronomante", attrs=["- _historicoVida: number[]"],
-              metodos=hab + ["+ podeUsarHabilidade()", "+ receberDano()", "+ restaurar()",
+              metodos=hab + ["+ atributosExtras()", "+ receberDano()", "+ restaurar()", "# habilidadeTeriaEfeito()",
                              "# executarHabilidade()"], minw=W)
-    nec = Box("Necromante", attrs=["- _servos: Servo[]", "- _proximoServo: number"],
-              metodos=hab + ["+ restaurar()", "# calcularDano()", "# ajustarDanoRecebido()",
+    nec = Box("Necromante", attrs=["- _servos: Servo[]", "- _proximoServo: number", "+ /servos: Servo[]"],
+              metodos=hab + ["+ nomeEnergia()", "+ atributosExtras()", "+ restaurar()", "# habilidadeTeriaEfeito()", "# calcularDano()", "# ajustarDanoRecebido()",
                        "# executarHabilidade()", "- servosVivos()", "- invocarServo()",
                        "- drenarServo()"], minw=W)
     servo = Box("Servo", "interface", attrs=["+ nome: string", "+ vida: number", "+ vidaMaxima: number"],
@@ -263,13 +265,16 @@ def personagens():
     nota = ["Todos herdam de Jogador e implementam custoHabilidade,",
             "descreverHabilidade e executarHabilidade. Os ganchos",
             "calcularDano (dano causado) e ajustarDanoRecebido (dano",
-            "sofrido) mudam o dano sem repetir a lógica de vida.", "Itálico = abstrato."]
+            "sofrido) mudam o dano sem repetir a lógica de vida.",
+            "habilidadeTeriaEfeito vale para a IA e para usarHabilidade.",
+            "nomeClasse, nomeEnergia, atributosExtras, medidoresExtras",
+            "e servos dizem à interface o que exibir, sem instanceof.", "Itálico = abstrato."]
     hn = len(nota) * 18 + 16
     o.append(f'<path d="M{nx},{ny} H{nx+2*W+G-16} L{nx+2*W+G},{ny+16} V{ny+hn} H{nx} Z" '
              f'fill="#fffbe6" stroke="#b59a3a" stroke-width="1.2"/>')
     for i, t in enumerate(nota):
         o.append(f'<text x="{nx+12}" y="{ny+24+i*18}" font-family="{SANS}" font-size="13" fill="#333">{escape(t)}</text>')
-    salvar("personagens.svg", largura, servo.b + 30, o)
+    salvar("personagens.svg", largura, max(servo.b, ny + hn) + 30, o)
 
 
 # ---------------------------------------------------------------- 3. jogo e modos
@@ -283,22 +288,24 @@ def modos():
         "- _nome: string", "- _turno: number", "- _limiteTurnos: number",
         "- _registro: ResultadoAcao[]"], metodos=[
         "+ verificar()", "+ executarTurno()", "+ executar()", "+ terminou()", "+ resultado()",
-        "# validar()*", "# jogarTurno()*", "# definirVencedores()*", "# agir()",
+        "+ descreverEstado()", "+ papelDe()", "# tituloResultado()", "# validar()*", "# jogarTurno()*", "# definirVencedores()*", "# agir()",
         "# escolherAlvo()", "# vivos()"])
     rbat = Box("ResultadoBatalha", "interface", attrs=[
-        "+ modo: string", "+ vencedores: Jogador[]", "+ turnos: number", "+ registro: ResultadoAcao[]"])
+        "+ modo: string", "+ vencedores: Jogador[]", "+ titulo: string", "+ turnos: number", "+ registro: ResultadoAcao[]"])
     racao = Box("ResultadoAcao", "interface", attrs=[
-        "+ ator: string", "+ alvo: string", "+ tipo: string", "+ valor: number", "+ mensagem: string"])
+        "+ idAtor: number", "+ ator: string", "+ alvo: string", "+ tipo: string", "+ valor: number", "+ mensagem: string"])
     W = 225
     regras = ["# validar()", "# jogarTurno()", "# definirVencedores()"]  # abstratos em ModoBatalha
     duelo = Box("Duelo", attrs=["- _jogador1: Jogador", "- _jogador2: Jogador"], metodos=regras, minw=W)
     sobre = Box("Sobrevivencia", attrs=["- _heroi: Jogador", "- _ondas: Jogador[]", "- _ondaAtual: number",
                                         "+ /totalOndas: number"],
-                metodos=regras + ["- descansar()"], minw=W)
+                metodos=regras + ["+ descreverEstado()", "# tituloResultado()", "- descansar()"], minw=W)
     coroa = Box("Coroa", attrs=["- _participantes: Jogador[]", "- _portador: Jogador | null"],
-                metodos=regras + ["# escolherAlvo()", "- adversariosDe()", "- passarCoroa()"], minw=W)
+                metodos=regras + ["+ descreverEstado()", "+ papelDe()", "# escolherAlvo()",
+                                  "- adversariosDe()", "- passarCoroa()"], minw=W)
     equip = Box("Equipes", attrs=["- _equipeA: Jogador[]", "- _equipeB: Jogador[]"],
-                metodos=regras + ["# escolherAlvo()", "- jogarEquipe()", "- aplicarApoio()", "- somarVida()"],
+                metodos=regras + ["+ descreverEstado()", "+ papelDe()", "# tituloResultado()", "# escolherAlvo()",
+                                  "- jogarEquipe()", "- aplicarApoio()", "- somarVida()"],
                 minw=W)
     L, G = 30, 30
     total = 4 * W + 3 * G
@@ -352,7 +359,8 @@ def excecoes():
               Box("EnergiaInsuficienteError", nota="lançada pelo Jogador", minw=270),
               Box("BatalhaInvalidaError", nota="lançada pelos modos de batalha", minw=270),
               Box("AtributoInvalidoError", nota="lançada ao criar um personagem", minw=270),
-              Box("AlvoInvalidoError", nota="lançada pelo Jogador", minw=270)]
+              Box("AlvoInvalidoError", nota="lançada pelo Jogador", minw=270),
+              Box("HabilidadeSemEfeitoError", nota="lançada pelo Jogador", minw=270)]
     G = 16
     altura = sum(f.h for f in filhas) + G * (len(filhas) - 1)
     y = 30

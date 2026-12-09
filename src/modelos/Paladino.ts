@@ -1,5 +1,6 @@
 import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
+import { AtributoExtra, MedidorExtra } from "./Detalhes.js";
 import { AtributoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Paladino extends Jogador {
@@ -28,6 +29,18 @@ export class Paladino extends Jogador {
             reducao = 0.6;
         }
         return reducao;
+    }
+
+    nomeClasse(): string {
+        return "Paladino";
+    }
+
+    atributosExtras(): AtributoExtra[] {
+        return [{ rotulo: "Redução de dano atual", valor: `${Math.round(this.reducaoAtual * 100)}%` }];
+    }
+
+    medidoresExtras(): MedidorExtra[] {
+        return [{ chave: "fe", rotulo: "Fé", atual: this._fe, maximo: 100 }];
     }
 
     custoHabilidade(): number {

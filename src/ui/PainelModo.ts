@@ -1,6 +1,5 @@
 import { Jogador } from "../modelos/Jogador.js";
 import { ModoBatalha } from "../batalhas/ModoBatalha.js";
-import { rotuloDaClasse } from "./DetalhesDaClasse.js";
 import { ConfigBatalha, ModoId } from "./FabricaBatalhas.js";
 import { buscar, criarElemento, limpar } from "./Tela.js";
 
@@ -243,6 +242,6 @@ export class PainelModo {
 
     private descreverJogador(jogador: Jogador): string {
         let marca = jogador.estaVivo() ? "" : " †";
-        return `${jogador.nome}${marca} (${rotuloDaClasse(jogador)})`;
+        return `${jogador.nome}${marca} (${jogador.nomeClasse()})`;
     }
 }

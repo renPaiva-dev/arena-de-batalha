@@ -6,6 +6,14 @@ export class Mago extends Jogador {
         super(id, nome, vida, forcaAtaque, energia);
     }
 
+    nomeClasse(): string {
+        return "Mago";
+    }
+
+    nomeEnergia(): string {
+        return "Mana";
+    }
+
     custoHabilidade(): number {
         return 30;
     }

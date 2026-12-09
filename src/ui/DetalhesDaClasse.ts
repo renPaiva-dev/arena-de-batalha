@@ -1,90 +1,44 @@
 import { Jogador } from "../modelos/Jogador.js";
-import { Guerreiro } from "../modelos/Guerreiro.js";
-import { Mago } from "../modelos/Mago.js";
-import { Arqueiro } from "../modelos/Arqueiro.js";
-import { Paladino } from "../modelos/Paladino.js";
-import { Cronomante } from "../modelos/Cronomante.js";
-import { Necromante } from "../modelos/Necromante.js";
-import { ClasseId } from "./FabricaPersonagens.js";
+import { CAMPOS_EXTRAS, ClasseId } from "./FabricaPersonagens.js";
 import { EfeitosTurno } from "./Efeitos.js";
 import { criarElemento, criarFlutuante, criarLinhaAtributo, criarMedidor } from "./Tela.js";
 
-const ROTULOS: Record<ClasseId, string> = {
-    guerreiro: "Guerreiro",
-    mago: "Mago",
-    arqueiro: "Arqueiro",
-    paladino: "Paladino",
-    cronomante: "Cronomante",
-    necromante: "Necromante"
-};
-
+// Chave visual da classe (sprite e cor), derivada do nome que o próprio personagem informa.
 export function identificarClasse(jogador: Jogador): ClasseId | null {
-    if (jogador instanceof Necromante) return "necromante";
-    if (jogador instanceof Paladino) return "paladino";
-    if (jogador instanceof Cronomante) return "cronomante";
-    if (jogador instanceof Arqueiro) return "arqueiro";
-    if (jogador instanceof Mago) return "mago";
-    if (jogador instanceof Guerreiro) return "guerreiro";
-    return null;
-}
-
-export function rotuloDaClasse(jogador: Jogador): string {
-    let classe = identificarClasse(jogador);
-    return classe == null ? "Combatente" : ROTULOS[classe];
-}
-
-export function rotuloDaEnergia(jogador: Jogador): string {
-    if (jogador instanceof Mago) return "Mana";
-    if (jogador instanceof Necromante) return "Essência";
-    return "Energia";
+    let chave = jogador.nomeClasse().toLowerCase();
+    return chave in CAMPOS_EXTRAS ? chave as ClasseId : null;
 }
 
 export function criarMedidoresExtras(jogador: Jogador): HTMLElement[] {
     let medidores: HTMLElement[] = [];
-    if (jogador instanceof Paladino) {
-        medidores.push(criarMedidor("Fé", jogador.fe, 100, "medidor-fe"));
+    let extras = jogador.medidoresExtras();
+    for (let i = 0; i < extras.length; i++) {
+        let m = extras[i];
+        medidores.push(criarMedidor(m.rotulo, m.atual, m.maximo, `medidor-${m.chave}`));
     }
     return medidores;
 }
 
 export function criarAtributosExtras(jogador: Jogador): HTMLElement[] {
     let linhas: HTMLElement[] = [];
-    if (jogador instanceof Guerreiro) {
-        linhas.push(criarLinhaAtributo("Bônus de ataque", String(jogador.bonusAtaque)));
-    }
-    if (jogador instanceof Arqueiro) {
-        linhas.push(criarLinhaAtributo("Chance de crítico", `${Math.round(jogador.chanceCritico * 100)}%`));
-    }
-    if (jogador instanceof Paladino) {
-        linhas.push(criarLinhaAtributo("Redução de dano atual", `${Math.round(jogador.reducaoAtual * 100)}%`));
-    }
-    if (jogador instanceof Cronomante) {
-        let historico = jogador.historicoVida;
-        linhas.push(criarLinhaAtributo("Vida antes dos últimos golpes",
-            historico.length == 0 ? "nenhuma" : historico.join(", ")));
+    let extras = jogador.atributosExtras();
+    for (let i = 0; i < extras.length; i++) {
+        linhas.push(criarLinhaAtributo(extras[i].rotulo, extras[i].valor));
     }
     return linhas;
 }
 
-export function criarBlocoEspecial(jogador: Jogador, efeitos: EfeitosTurno | null = null): HTMLElement | null {
-    if (jogador instanceof Necromante) {
-        return criarBlocoServos(jogador, efeitos);
+export function criarBlocoServos(jogador: Jogador, efeitos: EfeitosTurno | null = null): HTMLElement | null {
+    let servos = jogador.servos;
+    if (servos.length == 0) {
+        return null;
     }
-    return null;
-}
 
-function criarBlocoServos(necromante: Necromante, efeitos: EfeitosTurno | null): HTMLElement {
     let bloco = criarElemento("div", "servos");
     bloco.append(criarElemento("p", "servos-titulo", "Servos"));
 
-    let servos = necromante.servos;
-    if (servos.length == 0) {
-        bloco.append(criarElemento("p", "vazio", "Nenhum servo invocado."));
-        return bloco;
-    }
-
-    let primeiroNovo = efeitos?.servosNovos.get(necromante.id) ?? servos.length;
-    let variacoes = efeitos?.variacaoServos.get(necromante.id) ?? [];
+    let primeiroNovo = efeitos?.servosNovos.get(jogador.id) ?? servos.length;
+    let variacoes = efeitos?.variacaoServos.get(jogador.id) ?? [];
 
     let lista = criarElemento("ul", "servos-lista");
     for (let i = 0; i < servos.length; i++) {

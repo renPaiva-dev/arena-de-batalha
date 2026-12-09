@@ -11,7 +11,8 @@ import {
     EnergiaInsuficienteError,
     BatalhaInvalidaError,
     AtributoInvalidoError,
-    AlvoInvalidoError
+    AlvoInvalidoError,
+    HabilidadeSemEfeitoError
 } from "../excecoes/ExcecoesDoJogo.js";
 import { JogoError } from "../excecoes/JogoError.js";
 import { Mago } from "../modelos/Mago.js";
@@ -112,7 +113,8 @@ describe("Arena de Batalha", () => {
             new EnergiaInsuficienteError("Ana", 30, 10),
             new BatalhaInvalidaError("teste"),
             new AtributoInvalidoError("teste"),
-            new AlvoInvalidoError("Ana")
+            new AlvoInvalidoError("Ana"),
+            new HabilidadeSemEfeitoError("Ana")
         ];
         for (let i = 0; i < erros.length; i++) {
             assert.ok(erros[i] instanceof JogoError);
@@ -155,6 +157,19 @@ describe("Arena de Batalha", () => {
         assert.equal(resultado.vencedores.length, 1);
         assert.equal(resultado.vencedores[0], forte);
         assert.equal(resultado.turnos, 2);
+    });
+
+    it("com dois combatentes de mesmo nome, cada ação identifica quem agiu pelo id", () => {
+        let jogo = new Jogo();
+        let ana1 = novoJogador(1, "Ana", 100, 10);
+        let ana2 = novoJogador(2, "Ana", 100, 10);
+        jogo.incluir(ana1);
+        jogo.incluir(ana2);
+
+        let acoes = new Duelo(ana1, ana2).executarTurno();
+        assert.deepEqual(acoes.map(a => a.ator), ["Ana", "Ana"]);
+        assert.deepEqual(acoes.map(a => a.idAtor), [1, 2]);
+        assert.equal(jogo.consultar(acoes[1].idAtor), ana2);
     });
 
     it("Duelo: lança BatalhaInvalidaError se o personagem duela contra ele mesmo", () => {

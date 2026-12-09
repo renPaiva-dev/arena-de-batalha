@@ -20,7 +20,7 @@ export class PainelLog {
         this._paginaAtual = null;
     }
 
-    adicionarTurno(numero: number, acoes: ResultadoAcao[], classeDoAtor: (nome: string) => string | null): void {
+    adicionarTurno(numero: number, acoes: ResultadoAcao[], classeDoAtor: (id: number) => string | null): void {
         if (this._vazio) {
             limpar(this._raiz);
             this._vazio = false;
@@ -37,7 +37,7 @@ export class PainelLog {
         }
         for (let i = 0; i < acoes.length; i++) {
             let item = criarElemento("li", `entrada ${classeDoTipo(acoes[i].tipo)}`);
-            let classe = classeDoAtor(acoes[i].ator);
+            let classe = classeDoAtor(acoes[i].idAtor);
             if (classe != null) {
                 item.dataset.classe = classe;
             }

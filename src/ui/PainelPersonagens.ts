@@ -1,5 +1,6 @@
 import { Jogador } from "../modelos/Jogador.js";
-import { criarAtributosExtras, criarBlocoEspecial, criarMedidoresExtras, identificarClasse, rotuloDaClasse, rotuloDaEnergia } from "./DetalhesDaClasse.js";
+import { PapelNaBatalha } from "../batalhas/ModoBatalha.js";
+import { criarAtributosExtras, criarBlocoServos, criarMedidoresExtras, identificarClasse } from "./DetalhesDaClasse.js";
 import { criarSprite } from "./Sprites.js";
 import { EfeitosTurno } from "./Efeitos.js";
 import { buscar, criarElemento, criarFlutuante, criarLinhaAtributo, criarMedidor, limpar } from "./Tela.js";
@@ -7,8 +8,7 @@ import { vidaBaixa } from "./Visual.js";
 
 export interface OpcoesCartas {
     efeitos?: EfeitosTurno | null;
-    portador?: Jogador | null;
-    equipe?: (jogador: Jogador) => string | null;
+    papel?: (jogador: Jogador) => PapelNaBatalha | null;
 }
 
 export class PainelPersonagens {
@@ -48,15 +48,15 @@ export class PainelPersonagens {
         let efeitos = opcoes.efeitos ?? null;
         let variacao = efeitos?.variacaoVida.get(jogador.id) ?? 0;
         let baixa = vidaBaixa(jogador.vida, jogador.vidaMaxima);
-        let portador = vivo && opcoes.portador === jogador;
+        let papel = opcoes.papel?.(jogador) ?? null;
 
         let classes = "carta";
         if (!vivo) classes += " derrotado";
-        if (efeitos?.atores.has(jogador.nome)) classes += " ator";
+        if (efeitos?.atores.has(jogador.id)) classes += " ator";
         if (variacao < 0) classes += " atingida";
         if (variacao > 0) classes += " curada";
         if (baixa) classes += " vida-baixa";
-        if (portador) classes += " portador";
+        if (papel != null) classes += ` papel-${papel.chave}`;
 
         let carta = criarElemento("article", classes);
         let classe = identificarClasse(jogador);
@@ -69,16 +69,9 @@ export class PainelPersonagens {
         topo.append(retrato);
         let identificacao = criarElemento("div", "identificacao");
         identificacao.append(criarElemento("h3", undefined, vivo ? jogador.nome : `${jogador.nome} †`));
-        identificacao.append(criarElemento("p", "carta-classe", rotuloDaClasse(jogador)));
-        if (portador) {
-            identificacao.append(criarElemento("p", "selo selo-coroa", "♛ Portador da coroa"));
-        }
-        if (opcoes.equipe != undefined) {
-            let equipe = opcoes.equipe(jogador);
-            if (equipe != null) {
-                let tipo = equipe == "Equipe A" ? "selo-equipe-a" : "selo-equipe-b";
-                identificacao.append(criarElemento("p", "selo " + tipo, equipe));
-            }
+        identificacao.append(criarElemento("p", "carta-classe", jogador.nomeClasse()));
+        if (papel != null) {
+            identificacao.append(criarElemento("p", `selo selo-${papel.chave}`, papel.rotulo));
         }
         if (baixa) {
             identificacao.append(criarElemento("p", "selo selo-alerta", "Vida baixa"));
@@ -87,7 +80,7 @@ export class PainelPersonagens {
         carta.append(topo);
 
         carta.append(criarMedidor("Vida", jogador.vida, jogador.vidaMaxima, "medidor-vida"));
-        carta.append(criarMedidor(rotuloDaEnergia(jogador), jogador.energia, PainelPersonagens.ESCALA_ENERGIA, "medidor-energia"));
+        carta.append(criarMedidor(jogador.nomeEnergia(), jogador.energia, PainelPersonagens.ESCALA_ENERGIA, "medidor-energia"));
         let medidoresExtras = criarMedidoresExtras(jogador);
         for (let i = 0; i < medidoresExtras.length; i++) {
             carta.append(medidoresExtras[i]);
@@ -103,7 +96,7 @@ export class PainelPersonagens {
 
         carta.append(this.criarHabilidade(jogador, vivo));
 
-        let especial = criarBlocoEspecial(jogador, efeitos);
+        let especial = criarBlocoServos(jogador, efeitos);
         if (especial != null) {
             carta.append(especial);
         }
@@ -129,13 +122,13 @@ export class PainelPersonagens {
     // Fica habilitado no personagem derrotado de propósito: quem recusa é o Jogo,
     // com JogadorDerrotadoError, e a mensagem aparece no banner de erro.
     private criarBotaoRecuperar(jogador: Jogador, vivo: boolean): HTMLButtonElement {
-        let recurso = rotuloDaEnergia(jogador).toLowerCase();
+        let recurso = jogador.nomeEnergia().toLowerCase();
         let botao = criarElemento("button", "botao-secundario carta-acao", `+${PainelPersonagens.RECUPERACAO} de ${recurso}`);
         botao.type = "button";
         botao.setAttribute("aria-label", `Recuperar ${PainelPersonagens.RECUPERACAO} de ${recurso} de ${jogador.nome}`);
         if (vivo && jogador.energia >= PainelPersonagens.ESCALA_ENERGIA) {
             botao.disabled = true;
-            botao.title = `${rotuloDaEnergia(jogador)} já está cheia`;
+            botao.title = `${jogador.nomeEnergia()} já está cheia`;
         }
         botao.addEventListener("click", () => {
             if (this._aoRecuperarEnergia != null) {
@@ -154,7 +147,7 @@ export class PainelPersonagens {
         }
         let cabecalho = criarElemento("div", "habilidade-cabecalho");
         cabecalho.append(criarElemento("p", pronta ? "habilidade-estado pronta" : "habilidade-estado", estado));
-        let recurso = rotuloDaEnergia(jogador).toLowerCase();
+        let recurso = jogador.nomeEnergia().toLowerCase();
         cabecalho.append(criarElemento("p", "habilidade-custo", `${jogador.custoHabilidade()} de ${recurso}`));
         bloco.append(cabecalho);
         bloco.append(this.criarDescricao(jogador.descreverHabilidade()));

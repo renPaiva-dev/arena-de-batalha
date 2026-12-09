@@ -36,6 +36,12 @@ export class AtributoInvalidoError extends JogoError {
     }
 }
 
+export class HabilidadeSemEfeitoError extends JogoError {
+    constructor(nome: string) {
+        super(`${nome} não pode usar a habilidade agora: ela não teria efeito.`);
+    }
+}
+
 export class AlvoInvalidoError extends JogoError {
     constructor(nome: string) {
         super(`${nome} não tem alvos válidos para a habilidade.`);

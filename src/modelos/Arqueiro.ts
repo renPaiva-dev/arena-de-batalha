@@ -1,5 +1,6 @@
 import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
+import { AtributoExtra } from "./Detalhes.js";
 import { AtributoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Arqueiro extends Jogador {
@@ -19,6 +20,14 @@ export class Arqueiro extends Jogador {
 
     get chanceCritico() {
         return this._chanceCritico;
+    }
+
+    nomeClasse(): string {
+        return "Arqueiro";
+    }
+
+    atributosExtras(): AtributoExtra[] {
+        return [{ rotulo: "Chance de crítico", valor: `${Math.round(this._chanceCritico * 100)}%` }];
     }
 
     custoHabilidade(): number {

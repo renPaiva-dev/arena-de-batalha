@@ -1,7 +1,7 @@
 import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
-import { ModoBatalha } from "./ModoBatalha.js";
+import { ModoBatalha, PapelNaBatalha } from "./ModoBatalha.js";
 
 export class Equipes extends ModoBatalha {
     private _equipeA: Jogador[];
@@ -19,6 +19,29 @@ export class Equipes extends ModoBatalha {
 
     get equipeB(): Jogador[] {
         return this._equipeB.slice();
+    }
+
+    descreverEstado(): string {
+        return `${super.descreverEstado()} Equipe A: ${this.vivos(this._equipeA).length} de pé. `
+            + `Equipe B: ${this.vivos(this._equipeB).length} de pé.`;
+    }
+
+    papelDe(jogador: Jogador): PapelNaBatalha | null {
+        if (this._equipeA.indexOf(jogador) != -1) {
+            return { chave: "equipe-a", rotulo: "Equipe A" };
+        }
+        if (this._equipeB.indexOf(jogador) != -1) {
+            return { chave: "equipe-b", rotulo: "Equipe B" };
+        }
+        return null;
+    }
+
+    protected tituloResultado(vencedores: Jogador[]): string {
+        let papel = vencedores.length > 0 ? this.papelDe(vencedores[0]) : null;
+        if (papel != null) {
+            return `Vitória da ${papel.rotulo}`;
+        }
+        return super.tituloResultado(vencedores);
     }
 
     protected validar(): void {
@@ -110,6 +133,7 @@ export class Equipes extends ModoBatalha {
         let cura = maisFerido.recuperarVida(Math.round(maisFerido.vidaMaxima * 0.1));
         if (cura > 0) {
             acoes.push({
+                idAtor: maisFerido.id,
                 ator: maisFerido.nome,
                 alvo: maisFerido.nome,
                 tipo: "apoio",

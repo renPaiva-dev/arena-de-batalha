@@ -5,8 +5,16 @@ import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 export interface ResultadoBatalha {
     modo: string;
     vencedores: Jogador[];
+    titulo: string;
     turnos: number;
     registro: ResultadoAcao[];
+}
+
+// Papel de um jogador dentro da batalha (equipe, portador da coroa...), para quem
+// exibe a batalha destacá-lo. A chave é estável; o rótulo é o texto para mostrar.
+export interface PapelNaBatalha {
+    chave: string;
+    rotulo: string;
 }
 
 export abstract class ModoBatalha {
@@ -76,13 +84,34 @@ export abstract class ModoBatalha {
         return this.definirVencedores().length > 0 || this._turno >= this._limiteTurnos;
     }
 
+    descreverEstado(): string {
+        return `Turno ${this._turno} de ${this._limiteTurnos}.`;
+    }
+
+    papelDe(jogador: Jogador): PapelNaBatalha | null {
+        return null;
+    }
+
     resultado(): ResultadoBatalha {
+        let vencedores = this.definirVencedores();
         return {
             modo: this._nome,
-            vencedores: this.definirVencedores(),
+            vencedores: vencedores,
+            titulo: this.tituloResultado(vencedores),
             turnos: this._turno,
             registro: this._registro.slice()
         };
+    }
+
+    // Cada modo pode anunciar a vitória do seu jeito (a equipe, as ondas...).
+    protected tituloResultado(vencedores: Jogador[]): string {
+        if (vencedores.length == 0) {
+            return "Ninguém reivindicou a vitória";
+        }
+        if (vencedores.length == 1) {
+            return `Vitória de ${vencedores[0].nome}`;
+        }
+        return "Vitória compartilhada";
     }
 
     protected agir(ator: Jogador, adversarios: Jogador[]): ResultadoAcao | null {

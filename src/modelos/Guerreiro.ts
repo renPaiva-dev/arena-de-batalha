@@ -1,5 +1,6 @@
 import { Jogador } from "./Jogador.js";
 import { ResultadoAcao } from "./ResultadoAcao.js";
+import { AtributoExtra } from "./Detalhes.js";
 import { AtributoInvalidoError } from "../excecoes/ExcecoesDoJogo.js";
 
 export class Guerreiro extends Jogador {
@@ -23,6 +24,14 @@ export class Guerreiro extends Jogador {
         if (bonusAtaque >= 0) {
             this._bonusAtaque = bonusAtaque;
         }
+    }
+
+    nomeClasse(): string {
+        return "Guerreiro";
+    }
+
+    atributosExtras(): AtributoExtra[] {
+        return [{ rotulo: "Bônus de ataque", valor: String(this._bonusAtaque) }];
     }
 
     custoHabilidade(): number {

@@ -2,7 +2,6 @@ import { Jogo } from "../Jogo.js";
 import { ModoBatalha } from "../batalhas/ModoBatalha.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { identificarClasse } from "./DetalhesDaClasse.js";
-import { descreverEstado, equipeDe, portadorDe, tituloDoResultado } from "./DetalhesDoModo.js";
 import { compararInstantaneos, tirarInstantaneos } from "./Efeitos.js";
 import { PainelArena } from "./PainelArena.js";
 import { PainelErro } from "./PainelErro.js";
@@ -39,9 +38,9 @@ export class ControleBatalha {
         this._batalha = batalha;
         this._log.limpar();
         this._resultado.ocultar();
-        this._personagens.renderizar(this._jogo.listarJogadores(), { portador: portadorDe(batalha), equipe: (jogador) => equipeDe(batalha, jogador) });
+        this._personagens.renderizar(this._jogo.listarJogadores(), { papel: (jogador) => batalha.papelDe(jogador) });
         this._arena.definirEstado("parada");
-        this._arena.mostrarStatus(`Batalha pronta. ${descreverEstado(batalha)}`);
+        this._arena.mostrarStatus(`Batalha pronta. ${batalha.descreverEstado()}`);
         this.ambientar(false);
     }
 
@@ -52,7 +51,7 @@ export class ControleBatalha {
             this._personagens.renderizar(jogadores);
             return;
         }
-        this._personagens.renderizar(jogadores, { portador: portadorDe(batalha), equipe: (jogador) => equipeDe(batalha, jogador) });
+        this._personagens.renderizar(jogadores, { papel: (jogador) => batalha.papelDe(jogador) });
     }
 
     descartar(): void {
@@ -125,25 +124,25 @@ export class ControleBatalha {
                 ok = false;
                 break;
             }
-            this._log.adicionarTurno(batalha.turno, acoes, (nome) => this.classeDe(nome));
+            this._log.adicionarTurno(batalha.turno, acoes, (id) => this.classeDe(id));
             todas.push(...acoes);
             executados++;
         }
 
         if (executados > 0) {
             let efeitos = compararInstantaneos(antes, tirarInstantaneos(jogadores), todas);
-            this._personagens.renderizar(jogadores, { efeitos: efeitos, portador: portadorDe(batalha), equipe: (jogador) => equipeDe(batalha, jogador) });
+            this._personagens.renderizar(jogadores, { efeitos: efeitos, papel: (jogador) => batalha.papelDe(jogador) });
         }
 
         if (!ok) {
             this._arena.definirEstado("parada");
-            this._arena.mostrarStatus(descreverEstado(batalha));
+            this._arena.mostrarStatus(batalha.descreverEstado());
             return false;
         }
         if (batalha.terminou()) {
             this.finalizar(batalha);
         } else {
-            this._arena.mostrarStatus(descreverEstado(batalha));
+            this._arena.mostrarStatus(batalha.descreverEstado());
             this.ambientar(true);
         }
         return true;
@@ -155,8 +154,7 @@ export class ControleBatalha {
         this._arena.mostrarStatus(`Batalha encerrada no turno ${batalha.turno}.`);
         this.ambientar(false);
         this._erro.executarSeguro(() => {
-            let resultado = batalha.resultado();
-            this._resultado.mostrar(resultado, tituloDoResultado(batalha, resultado.vencedores));
+            this._resultado.mostrar(batalha.resultado());
         });
     }
 
@@ -168,14 +166,9 @@ export class ControleBatalha {
         this._executando = false;
     }
 
-    private classeDe(nome: string): string | null {
-        let jogadores = this._jogo.listarJogadores();
-        for (let i = 0; i < jogadores.length; i++) {
-            if (jogadores[i].nome == nome) {
-                return identificarClasse(jogadores[i]);
-            }
-        }
-        return null;
+    private classeDe(id: number): string | null {
+        let jogador = this._jogo.consultar(id);
+        return jogador == null ? null : identificarClasse(jogador);
     }
 
     private ambientar(emBatalha: boolean): void {

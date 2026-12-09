@@ -1,5 +1,4 @@
 import { Jogador } from "../modelos/Jogador.js";
-import { Necromante, Servo } from "../modelos/Necromante.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 
 export interface Instantaneo {
@@ -10,20 +9,16 @@ export interface Instantaneo {
 export type Instantaneos = Map<number, Instantaneo>;
 
 export interface EfeitosTurno {
-    atores: Set<string>;
+    atores: Set<number>;
     variacaoVida: Map<number, number>;
     servosNovos: Map<number, number>;
     variacaoServos: Map<number, number[]>;
 }
 
-export function servosDe(jogador: Jogador): Servo[] {
-    return jogador instanceof Necromante ? jogador.servos : [];
-}
-
 export function tirarInstantaneos(jogadores: Jogador[]): Instantaneos {
     let fotos: Instantaneos = new Map();
     for (let i = 0; i < jogadores.length; i++) {
-        let servos = servosDe(jogadores[i]).map(servo => servo.vida);
+        let servos = jogadores[i].servos.map(servo => servo.vida);
         fotos.set(jogadores[i].id, { vida: jogadores[i].vida, servos: servos });
     }
     return fotos;
@@ -31,13 +26,13 @@ export function tirarInstantaneos(jogadores: Jogador[]): Instantaneos {
 
 export function compararInstantaneos(antes: Instantaneos, depois: Instantaneos, acoes: ResultadoAcao[]): EfeitosTurno {
     let efeitos: EfeitosTurno = {
-        atores: new Set<string>(),
+        atores: new Set<number>(),
         variacaoVida: new Map(),
         servosNovos: new Map(),
         variacaoServos: new Map()
     };
     for (let i = 0; i < acoes.length; i++) {
-        efeitos.atores.add(acoes[i].ator);
+        efeitos.atores.add(acoes[i].idAtor);
     }
     depois.forEach((atual, id) => {
         let anterior = antes.get(id);

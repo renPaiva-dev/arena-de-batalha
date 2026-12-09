@@ -5,7 +5,8 @@ import { Duelo } from "../batalhas/Duelo.js";
 import { Sobrevivencia } from "../batalhas/Sobrevivencia.js";
 import { Coroa } from "../batalhas/Coroa.js";
 import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
-import { tituloDoResultado } from "../ui/DetalhesDoModo.js";
+import { Mago } from "../modelos/Mago.js";
+import { Necromante } from "../modelos/Necromante.js";
 
 describe("Modo Sobrevivência", () => {
     it("lança BatalhaInvalidaError sem adversários ou com o herói entre as ondas", () => {
@@ -44,7 +45,7 @@ describe("Modo Sobrevivência", () => {
 
         let resultado = modo.executar();
         assert.deepEqual(resultado.vencedores, [chefe]);
-        assert.equal(tituloDoResultado(modo, resultado.vencedores), "Herói caiu: vitória das ondas");
+        assert.equal(resultado.titulo, "Herói caiu: vitória das ondas");
     });
 });
 
@@ -82,6 +83,36 @@ describe("Modo A Coroa", () => {
         assert.equal(acoes[1].tipo, "coroa");
         assert.equal(acoes[1].valor, 15);
         assert.equal(rival.vida, 55);
+    });
+
+    it("o bônus da coroa vem só do dano no alvo, não do total da Explosão Arcana", () => {
+        let merlin = new Mago(1, "Merlin", 100, 20, 100);
+        let x = novoJogador(3, "X", 300, 1);
+        let y = novoJogador(4, "Y", 300, 1);
+        let modo = new Coroa([merlin, novoJogador(2, "Fraco", 10, 1), x, y]);
+        modo.executarTurno();
+        assert.equal(modo.portador, merlin);
+
+        let acoes = modo.executarTurno();
+        assert.equal(acoes[0].valor, 40);
+        assert.equal(acoes[1].tipo, "coroa");
+        assert.equal(acoes[1].valor, 10);
+        assert.equal(x.vida, 250);
+        assert.equal(y.vida, 260);
+    });
+
+    it("a cura do portador (dreno do Necromante) não vira dano bônus da coroa", () => {
+        let kel = new Necromante(1, "Kel", 100, 10);
+        let a = novoJogador(3, "A", 300, 1);
+        let modo = new Coroa([kel, novoJogador(2, "Fraco", 5, 1), a, novoJogador(4, "B", 300, 1)]);
+        modo.executarTurno();
+        assert.equal(modo.portador, kel);
+        kel.receberDano(40);
+
+        let acoes = modo.executarTurno();
+        assert.match(acoes[0].mensagem, /drenou/);
+        assert.equal(acoes.filter(acao => acao.tipo == "coroa").length, 0);
+        assert.equal(a.vida, 300);
     });
 
     it("no limite de turnos, vence quem está com a coroa", () => {
