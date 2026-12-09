@@ -65,9 +65,7 @@ painelCadastro.aoEnviar(() => {
 
 painelPersonagens.aoRemover((id: number) => {
     painelErro.executarSeguro(() => {
-        if (!jogo.excluir(id)) {
-            throw new Error(`Combatente ${id} não encontrado.`);
-        }
+        jogo.excluir(id);
         descartarBatalha();
         atualizarPersonagens();
     });

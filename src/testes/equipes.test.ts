@@ -1,30 +1,10 @@
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { Jogador } from "../modelos/Jogador.js";
-import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
+import { novoJogador } from "./apoio.js";
 import { Equipes } from "../batalhas/Equipes.js";
 import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
 import { tituloDoResultado } from "../ui/DetalhesDoModo.js";
-
-class JogadorTeste extends Jogador {
-    custoHabilidade(): number {
-        return 30;
-    }
-
-    descreverHabilidade(): string {
-        return "Habilidade de teste.";
-    }
-
-    protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
-        let dano = alvos[0].receberDano(this.forcaAtaque * 2);
-        return this.criarResultado(alvos[0].nome, "habilidade", dano, "Habilidade de teste.");
-    }
-}
-
-function novoJogador(id: number, nome: string, vida: number, forca: number): JogadorTeste {
-    return new JogadorTeste(id, nome, vida, forca, 0);
-}
 
 describe("Modo Equipes", () => {
     it("lança BatalhaInvalidaError com equipe vazia ou jogador repetido", () => {

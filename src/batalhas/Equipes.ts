@@ -9,16 +9,16 @@ export class Equipes extends ModoBatalha {
 
     constructor(equipeA: Jogador[], equipeB: Jogador[], limiteTurnos: number = 50) {
         super("Equipes", limiteTurnos);
-        this._equipeA = equipeA;
-        this._equipeB = equipeB;
+        this._equipeA = equipeA.slice();
+        this._equipeB = equipeB.slice();
     }
 
-    get equipeA() {
-        return this._equipeA;
+    get equipeA(): Jogador[] {
+        return this._equipeA.slice();
     }
 
-    get equipeB() {
-        return this._equipeB;
+    get equipeB(): Jogador[] {
+        return this._equipeB.slice();
     }
 
     protected validar(): void {

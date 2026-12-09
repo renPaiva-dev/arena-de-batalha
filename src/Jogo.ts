@@ -58,7 +58,7 @@ export class Jogo {
     }
 
     listarJogadores(): Jogador[] {
-        return this._jogadores;
+        return this._jogadores.slice();
     }
 
     listarJogadoresVivos(): Jogador[] {

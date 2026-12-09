@@ -14,11 +14,13 @@
 
 Jogo de batalha por turnos desenvolvido em TypeScript, HTML e CSS, inspirado na temática *World of Anterra* e construído a partir da base de Programação Orientada a Objetos da disciplina. O projeto separa estritamente as regras de domínio e modos de batalha da interface web, permitindo cadastrar combatentes, configurar partidas, acompanhar cada turno no grimório, visualizar o desfecho e lidar com erros de forma amigável.
 
+O diagrama de classes, com as decisões de modelagem, está em [docs/diagrama-de-classes.md](docs/diagrama-de-classes.md).
+
 ## Funcionalidades
 
 ### Personagens
 
-- **Jogador (base):** Define atributos essenciais (vida, força de ataque, energia e estado de atividade) e operações comuns de combate e recuperação.
+- **Jogador (base):** Define os atributos essenciais (id, nome, vida, força de ataque e energia, todos privados) e as operações comuns de combate e recuperação. Se o personagem está ativo ou derrotado vem da vida (`estaVivo()`), sem atributo separado.
 - **Guerreiro:** Soma um bônus fixo ao dano de cada ataque. Habilidade *Golpe Furioso* (30 de energia): aumenta o bônus em 3 de forma permanente e ataca em seguida.
 - **Mago:** Usa mana e recupera 15 a cada ataque básico. Habilidade *Explosão Arcana* (30 de mana): atinge todos os inimigos vivos, ou causa o dobro de dano se houver só um.
 - **Arqueiro:** Tem uma chance de acerto crítico (dano x2) em cada ataque básico. Habilidade *Tiro Certeiro* (25 de energia): crítico garantido.
@@ -64,9 +66,9 @@ Todos os modos herdam de `ModoBatalha`, que controla os turnos, o registro e o l
 
 | Integrante | GitHub | Responsabilidade | Principais contribuições |
 |---|---|---|---|
-| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, classe base `Jogador` com o Template Method da habilidade, personagens Guerreiro, Mago, Arqueiro, Paladino e Cronomante, base `ModoBatalha` com Duelo, Sobrevivência e A Coroa, balanceamento, modo Equipes na interface, pixel art das classes e publicação no GitHub Pages. |
+| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, classe base `Jogador` com o Template Method da habilidade, personagens Guerreiro, Mago, Arqueiro, Paladino e Cronomante, base `ModoBatalha` com Duelo, Sobrevivência e A Coroa, balanceamento, modo Equipes na interface, pixel art das classes, publicação no GitHub Pages, testes de personagens, modos e exceções (de 12 para 41 casos) e getters que devolvem cópias das listas internas. |
 | Alisson Gabriel | alissong099 | Interface web | Montagem dos painéis da UI, integração no `main.ts` com `ControleBatalha`, grimório, desfecho, tratamento de erros via `try/catch` e implementação da classe `Necromante`. |
-| Samuel Alves | SamuelFront | Qualidade e integração | exceções personalizadas (JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError, EnergiaInsuficienteError, BatalhaInvalidaError) e lançamento no Jogo, executor npm test com testes, integração e conferência de erros na interface, além do seu modo de batalha novo |
+| Samuel Alves | SamuelFront | Qualidade e integração | exceções personalizadas (JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError, EnergiaInsuficienteError, BatalhaInvalidaError) e lançamento no Jogo, executor npm test com testes, integração e conferência de erros na interface, além do modo de batalha Equipes e seus testes. |
 
 ## Utilização de IA
 
@@ -107,22 +109,65 @@ npm test
 
 ## Testes
 
-O `npm test` compila os testes e roda 12 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 12` e `fail 0` no resumo final.
+O `npm test` compila os testes e roda 41 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 41` e `fail 0` no resumo final.
 
-| Arquivo | Caso testado | Resultado esperado |
-|---|---|---|
-| `arena.test.ts` | Incluir um jogador com id repetido | Lança `JogadorDuplicadoError` |
-| `arena.test.ts` | Excluir um id que não existe | Lança `JogadorNaoEncontradoError` |
-| `arena.test.ts` | Recuperar energia de um jogador vivo e depois de derrotado | Recupera 30 e, derrotado, lança `JogadorDerrotadoError` |
-| `arena.test.ts` | Dano maior que a vida | A vida fica em 0 e o personagem é derrotado |
-| `arena.test.ts` | Duelo entre dois jogadores | Vence quem derrota o adversário primeiro |
-| `arena.test.ts` | Personagem duelando contra ele mesmo | Lança `BatalhaInvalidaError` |
-| `equipes.test.ts` | Equipe vazia ou jogador repetido | Lança `BatalhaInvalidaError` |
-| `equipes.test.ts` | Escolha do alvo | Todos atacam o adversário mais forte |
-| `equipes.test.ts` | Iniciativa | A equipe A age primeiro nos turnos ímpares e a B nos pares |
-| `equipes.test.ts` | Apoio no fim do turno | O aliado mais ferido recupera 10% da vida máxima |
-| `equipes.test.ts` | Fim da batalha | Vence a equipe que derrota todos os adversários |
-| `equipes.test.ts` | Título do desfecho | Com vários sobreviventes, o título é "Vitória da Equipe A" |
+Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sorteio que sempre dá (ou nunca dá) crítico, e o `JogadorTeste` de [src/testes/apoio.ts](src/testes/apoio.ts) começa sem energia para só usar o ataque básico.
+
+**Exceções e classe `Jogo`** (`arena.test.ts`)
+
+| Caso testado | Resultado esperado |
+|---|---|
+| Incluir um jogador com id repetido | Lança `JogadorDuplicadoError` |
+| Excluir um id que não existe | Lança `JogadorNaoEncontradoError` |
+| Recuperar energia de um id que não existe | Lança `JogadorNaoEncontradoError` |
+| Recuperar energia de um jogador vivo e depois de derrotado | Recupera 30 e, derrotado, lança `JogadorDerrotadoError` |
+| Derrotado tenta atacar ou usar a habilidade | Lança `JogadorDerrotadoError` com a mensagem "Ana foi derrotado e não pode agir." |
+| Atacar um alvo já derrotado | Lança `JogadorDerrotadoError` com a mensagem "Bia foi derrotado e não pode ser atacado." |
+| Mago com 20 de energia usa a habilidade (custo 30) | Lança `EnergiaInsuficienteError` e não gasta energia nem causa dano |
+| Hierarquia das exceções | As 5 exceções herdam de `JogoError` e de `Error` |
+| Alterar as listas devolvidas por `listarJogadores`, `equipeA`, `participantes`, `registro` e `historicoVida` | O estado interno não muda (os getters devolvem cópias) |
+| Listar e contar vivos, consultar o mais forte | Derrotados ficam de fora das três consultas |
+| Dano maior que a vida | A vida fica em 0 e o personagem é derrotado |
+| Duelo entre dois jogadores | Vence quem derrota o adversário primeiro |
+| Personagem duelando contra ele mesmo | Lança `BatalhaInvalidaError` |
+
+**Personagens** (`personagens.test.ts`)
+
+| Caso testado | Resultado esperado |
+|---|---|
+| Guerreiro (força 20, bônus 5) ataca e usa Golpe Furioso | Causa 25, depois 28; bônus vai a 8 e energia a 70 |
+| Mago ataca com 20 de energia | Causa 15 e a energia sobe para 35 |
+| Explosão Arcana contra um alvo e contra dois | Um alvo: 30 de dano; dois alvos: 15 em cada |
+| Arqueiro com e sem crítico | Crítico: 20 de dano e "Acerto crítico!" na mensagem; sem crítico: 10 |
+| Tiro Certeiro com sorteio desfavorável | Ainda causa dano crítico (20) |
+| Paladino (redução 30%) recebe 100 de dano | Perde 70 de vida e ganha 8 de fé |
+| Luz Sagrada com 8 de fé | Fé zera, cura 12 (vida 30 → 42) e causa 10 de dano |
+| Necromante invoca um servo e recebe 20 de dano | Ataque causa 15; o servo absorve 10 e o Necromante perde 10 |
+| Necromante ferido usa a habilidade de novo | Drena 15 do servo e recupera 10 (até a vida máxima) |
+| Alterar a lista de servos de fora | Os servos reais não mudam (o getter devolve cópia) |
+| Cronomante recebe 3 golpes (100 → 80 → 50 → 40) e usa Rebobinar | Volta para 80, causa 30 de dano e o histórico zera |
+
+**Modos de batalha** (`equipes.test.ts` e `modos.test.ts`)
+
+| Caso testado | Resultado esperado |
+|---|---|
+| Equipes: equipe vazia ou jogador repetido | Lança `BatalhaInvalidaError` |
+| Equipes: escolha do alvo | Todos atacam o adversário mais forte |
+| Equipes: iniciativa | A equipe A age primeiro nos turnos ímpares e a B nos pares |
+| Equipes: apoio no fim do turno | O aliado mais ferido recupera 10% da vida máxima |
+| Equipes: fim da batalha | Vence a equipe que derrota todos os adversários |
+| Equipes: título do desfecho | Com vários sobreviventes, o título é "Vitória da Equipe A" |
+| Sobrevivência sem adversários ou com o herói entre as ondas | Lança `BatalhaInvalidaError` |
+| Sobrevivência: herói vence uma onda com 50 de vida | Descansa, recupera 20 e vai para a onda seguinte |
+| Sobrevivência: herói derrota todas as ondas | O herói vence |
+| Sobrevivência: herói cai | Vencem as ondas e o título é "Herói caiu: vitória das ondas" |
+| A Coroa com 2 participantes | Lança `BatalhaInvalidaError` |
+| A Coroa: primeira vitória | Quem derrota pega a coroa, cura 40% e vira o alvo dos outros |
+| A Coroa: portador ataca | Causa 50% de dano extra |
+| A Coroa: limite de turnos | Vence quem está com a coroa |
+| Limite de turnos igual a zero | Lança `BatalhaInvalidaError` |
+| Jogar um turno depois do fim da batalha | Lança `BatalhaInvalidaError` |
+| Ninguém consegue vencer | A batalha para no limite de turnos, sem vencedor |
 
 O script antigo de revisão da disciplina continua disponível com `npm run test:revisao`.
 

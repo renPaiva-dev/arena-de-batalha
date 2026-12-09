@@ -184,6 +184,7 @@ classDiagram
   - `ajustarDanoRecebido`: quanto o personagem sofre (Paladino reduz).
 
   `atacar` e `receberDano` ficam na base e chamam esses ganchos. As subclasses mudam só o que é delas, sem repetir a lógica de vida.
+- **Listas internas nunca saem do objeto.** Os getters de lista (`Jogo.listarJogadores`, `ModoBatalha.registro`, `Equipes.equipeA`/`equipeB`, `Coroa.participantes`, `Cronomante.historicoVida`, `Necromante.servos`) devolvem cópias, e os modos copiam as listas recebidas no construtor. Quem está de fora consegue ler, mas não consegue incluir ou tirar participantes no meio da batalha.
 - **A validação dos atributos comuns fica só no construtor de `Jogador`.** As subclasses chamam `super(...)` e validam apenas o atributo novo.
 - **O Paladino tem um recurso próprio, a Fé.** Um quarto do dano bloqueado pelo escudo vira fé (até 100); a fé soma até +10% à redução de dano (teto de 60%) e é consumida pela Luz Sagrada, que cura 10% da vida máxima mais 20% da fé gasta.
 - **O Cronomante guarda a vida que tinha antes dos dois últimos golpes**, sobrescrevendo `receberDano` com `super`. A habilidade Rebobinar volta a vida para como estava dois golpes atrás e causa no alvo dano igual a 75% da vida recuperada; `podeUsarHabilidade` é sobrescrito para ele só rebobinar quando já perdeu vida.

@@ -11,7 +11,7 @@ export class Sobrevivencia extends ModoBatalha {
     constructor(heroi: Jogador, ondas: Jogador[], limiteTurnos?: number) {
         super("Sobrevivência", limiteTurnos);
         this._heroi = heroi;
-        this._ondas = ondas;
+        this._ondas = ondas.slice();
     }
 
     get heroi() {

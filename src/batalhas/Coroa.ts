@@ -9,11 +9,11 @@ export class Coroa extends ModoBatalha {
 
     constructor(participantes: Jogador[], limiteTurnos: number = 30) {
         super("A Coroa", limiteTurnos);
-        this._participantes = participantes;
+        this._participantes = participantes.slice();
     }
 
-    get participantes() {
-        return this._participantes;
+    get participantes(): Jogador[] {
+        return this._participantes.slice();
     }
 
     get portador() {

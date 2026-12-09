@@ -35,8 +35,8 @@ export abstract class ModoBatalha {
         return this._limiteTurnos;
     }
 
-    get registro() {
-        return this._registro;
+    get registro(): ResultadoAcao[] {
+        return this._registro.slice();
     }
 
     protected abstract validar(): void;
@@ -81,7 +81,7 @@ export abstract class ModoBatalha {
             modo: this._nome,
             vencedores: this.definirVencedores(),
             turnos: this._turno,
-            registro: this._registro
+            registro: this._registro.slice()
         };
     }
 

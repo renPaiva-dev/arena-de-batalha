@@ -8,8 +8,8 @@ export class Cronomante extends Jogador {
         super(id, nome, vida, forcaAtaque);
     }
 
-    get historicoVida() {
-        return this._historicoVida;
+    get historicoVida(): number[] {
+        return this._historicoVida.slice();
     }
 
     custoHabilidade(): number {

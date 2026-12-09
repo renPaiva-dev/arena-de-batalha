@@ -61,7 +61,7 @@ export abstract class Jogador {
     atacar(adversario: Jogador): ResultadoAcao {
         this.verificarSePodeAgir();
         if (!adversario.estaVivo()) {
-            throw new Error(`${adversario.nome} já foi derrotado e não pode ser atacado.`);
+            throw new JogadorDerrotadoError(adversario.nome, "ser atacado");
         }
         let dano = adversario.receberDano(this.calcularDano(adversario));
         return this.criarResultado(adversario.nome, "ataque", dano,
