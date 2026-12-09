@@ -41,7 +41,7 @@ export class Jogo {
             throw new JogadorNaoEncontradoError(id);
         }
         if (!jogador.estaVivo()) {
-            throw new JogadorDerrotadoError(jogador.nome);
+            throw new JogadorDerrotadoError(jogador.nome, "recuperar energia");
         }
         return jogador.recuperarEnergia(valor);
     }

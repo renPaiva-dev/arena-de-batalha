@@ -4,6 +4,7 @@ import { buscar, criarElemento, limpar } from "./Tela.js";
 export class PainelCadastro {
     private _form: HTMLFormElement;
     private _classe: HTMLSelectElement;
+    private _id: HTMLInputElement;
     private _nome: HTMLInputElement;
     private _vida: HTMLInputElement;
     private _forca: HTMLInputElement;
@@ -13,6 +14,7 @@ export class PainelCadastro {
     constructor(idForm: string) {
         this._form = buscar<HTMLFormElement>(idForm);
         this._classe = buscar<HTMLSelectElement>("classe-personagem");
+        this._id = buscar<HTMLInputElement>("id-personagem");
         this._nome = buscar<HTMLInputElement>("nome-personagem");
         this._vida = buscar<HTMLInputElement>("vida-personagem");
         this._forca = buscar<HTMLInputElement>("ataque-personagem");
@@ -52,7 +54,20 @@ export class PainelCadastro {
         };
     }
 
+    // Vazio = o main.ts gera o próximo ID. Preenchido, o Jogo recusa um ID repetido com JogadorDuplicadoError.
+    lerId(): number | null {
+        if (this._id.value.trim() == "") {
+            return null;
+        }
+        let id = this.lerNumero(this._id, "ID");
+        if (!Number.isInteger(id) || id <= 0) {
+            throw new Error("O ID deve ser um número inteiro maior que zero.");
+        }
+        return id;
+    }
+
     limpar(): void {
+        this._id.value = "";
         this._nome.value = "";
         this._vida.value = "";
         this._forca.value = "";

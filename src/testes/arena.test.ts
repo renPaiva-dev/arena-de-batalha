@@ -8,6 +8,7 @@ import { Duelo } from "../batalhas/Duelo.js";
 import {
     JogadorDuplicadoError,
     JogadorNaoEncontradoError,
+    JogadorDerrotadoError,
     BatalhaInvalidaError
 } from "../excecoes/ExcecoesDoJogo.js";
 
@@ -40,6 +41,15 @@ describe("Arena de Batalha", () => {
     it("Jogo lança JogadorNaoEncontradoError ao excluir um id que não existe", () => {
         let jogo = new Jogo();
         assert.throws(() => jogo.excluir(99), JogadorNaoEncontradoError);
+    });
+
+    it("Jogo lança JogadorDerrotadoError ao recuperar energia de um derrotado", () => {
+        let jogo = new Jogo();
+        let ana = novoJogador(1, "Ana", 50, 10);
+        jogo.incluir(ana);
+        assert.equal(jogo.recuperarEnergia(1, 30), 30);
+        ana.receberDano(50);
+        assert.throws(() => jogo.recuperarEnergia(1, 30), JogadorDerrotadoError);
     });
 
     it("personagem que recebe dano maior que a vida fica com vida 0 e é derrotado", () => {

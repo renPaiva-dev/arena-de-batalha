@@ -5,6 +5,7 @@ import { Jogador } from "../modelos/Jogador.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { Equipes } from "../batalhas/Equipes.js";
 import { BatalhaInvalidaError } from "../excecoes/ExcecoesDoJogo.js";
+import { tituloDoResultado } from "../ui/DetalhesDoModo.js";
 
 class JogadorTeste extends Jogador {
     custoHabilidade(): number {
@@ -73,5 +74,15 @@ describe("Modo Equipes", () => {
         assert.equal(resultado.vencedores.length, 1);
         assert.equal(resultado.vencedores[0], a1);
         assert.equal(resultado.turnos, 1);
+    });
+
+    it("o título do desfecho nomeia a equipe vencedora, mesmo com vários sobreviventes", () => {
+        let a1 = novoJogador(1, "A1", 100, 30);
+        let a2 = novoJogador(2, "A2", 100, 30);
+        let b1 = novoJogador(3, "B1", 20, 5);
+        let batalha = new Equipes([a1, a2], [b1]);
+        let resultado = batalha.executar();
+        assert.deepEqual(resultado.vencedores, [a1, a2]);
+        assert.equal(tituloDoResultado(batalha, resultado.vencedores), "Vitória da Equipe A");
     });
 });

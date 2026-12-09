@@ -33,6 +33,27 @@ export function equipeDe(batalha: ModoBatalha, jogador: Jogador): string | null 
     return null;
 }
 
+// Título do desfecho: cada modo diz quem venceu do seu jeito. Sem isso, a equipe
+// vencedora (ou as ondas que derrubaram o herói) aparecia como "Vitória compartilhada".
+export function tituloDoResultado(batalha: ModoBatalha, vencedores: Jogador[]): string {
+    if (vencedores.length == 0) {
+        return "Ninguém reivindicou a vitória";
+    }
+    if (batalha instanceof Equipes) {
+        let equipe = equipeDe(batalha, vencedores[0]);
+        if (equipe != null) {
+            return `Vitória da ${equipe}`;
+        }
+    }
+    if (batalha instanceof Sobrevivencia && vencedores.indexOf(batalha.heroi) == -1) {
+        return `${batalha.heroi.nome} caiu: vitória das ondas`;
+    }
+    if (vencedores.length == 1) {
+        return `Vitória de ${vencedores[0].nome}`;
+    }
+    return "Vitória compartilhada";
+}
+
 export function portadorDe(batalha: ModoBatalha): Jogador | null {
     return batalha instanceof Coroa ? batalha.portador : null;
 }

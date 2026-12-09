@@ -10,19 +10,13 @@ export class PainelResultado {
         this._conteudo = buscar<HTMLElement>("resultado-conteudo");
     }
 
-    mostrar(resultado: ResultadoBatalha): void {
+    mostrar(resultado: ResultadoBatalha, tituloTexto: string): void {
         limpar(this._conteudo);
         let vencedores = resultado.vencedores;
 
         let titulo = criarElemento("h3", "resultado-titulo");
         titulo.tabIndex = -1;
-        if (vencedores.length == 0) {
-            titulo.textContent = "Ninguém reivindicou a vitória";
-        } else if (vencedores.length == 1) {
-            titulo.textContent = `Vitória de ${vencedores[0].nome}`;
-        } else {
-            titulo.textContent = "Vitória compartilhada";
-        }
+        titulo.textContent = tituloTexto;
         this._conteudo.append(titulo);
 
         if (vencedores.length == 0) {

@@ -262,7 +262,7 @@ fieldset:disabled select {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1rem;
-    align-items: start;
+    align-items: stretch;
 }
 
 .participantes {
@@ -342,12 +342,16 @@ fieldset:disabled select {
     --realce: var(--ouro);
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1rem;
+    gap: 0.55rem;
+    padding: 1rem 1rem 0;
     background-color: var(--madeira);
-    border: 1px solid var(--bronze);
-    border-top: 4px solid var(--realce);
-    border-radius: 2px;
+    background-image: linear-gradient(to bottom,
+        color-mix(in srgb, var(--realce) 14%, transparent),
+        transparent 7.5rem);
+    border: 1px solid rgba(166, 140, 105, 0.55);
+    border-top: 3px solid var(--realce);
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .carta[data-classe="necromante"],
@@ -367,6 +371,7 @@ fieldset:disabled select {
     display: flex;
     gap: 0.8rem;
     align-items: center;
+    margin-bottom: 0.25rem;
 }
 
 .identificacao {
@@ -426,7 +431,10 @@ fieldset:disabled select {
 
 .carta-classe {
     margin: 0;
-    font-style: italic;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--realce);
 }
 
@@ -439,8 +447,14 @@ fieldset:disabled select {
 .medidor-rotulo {
     display: flex;
     justify-content: space-between;
-    font-size: 0.95rem;
+    margin-bottom: 0.15rem;
+    font-size: 0.85rem;
     color: var(--pergaminho-fosco);
+}
+
+.medidor-rotulo span:last-child {
+    font-variant-numeric: tabular-nums;
+    color: var(--pergaminho);
 }
 
 .medidor-trilho {
@@ -467,47 +481,80 @@ fieldset:disabled select {
 
 /* Atributos */
 .atributos {
-    margin: 0;
+    margin: 0.2rem 0 0;
     display: grid;
-    gap: 0.15rem;
+    font-size: 0.9rem;
 }
 
 .atributo {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 0.75rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px dotted rgba(166, 140, 105, 0.35);
 }
 
 .atributo dt { color: var(--pergaminho-fosco); }
-.atributo dd { margin: 0; text-align: right; }
+.atributo dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Habilidade */
 .habilidade {
-    padding: 0.6rem 0.75rem;
-    background-color: var(--madeira-funda);
-    border-left: 3px solid var(--bronze);
+    margin-top: 0.2rem;
+    padding: 0.6rem 0.75rem 0.7rem;
+    background-color: rgba(18, 13, 10, 0.6);
+    border: 1px solid rgba(166, 140, 105, 0.25);
+    border-left: 3px solid var(--realce);
+    border-radius: 2px;
 }
 
 .habilidade p { margin: 0; }
 
+.habilidade-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
 .habilidade-estado {
     font-family: var(--fonte-texto);
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
     color: var(--pergaminho-fosco);
 }
 
+.habilidade-estado {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
 .habilidade-estado.pronta { color: var(--espectral); }
+.habilidade-estado.pronta::before { content: "● "; }
+
+.habilidade-nome {
+    display: block;
+    font-weight: 600;
+    color: var(--pergaminho);
+}
 
 .habilidade-custo {
-    font-size: 0.95rem;
-    color: var(--bronze);
+    flex-shrink: 0;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--pergaminho-fosco);
+    border: 1px solid rgba(166, 140, 105, 0.5);
+    border-radius: 999px;
 }
 
 .habilidade-descricao {
-    margin-top: 0.35rem;
-    font-size: 1rem;
-    line-height: 1.45;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--pergaminho-fosco);
 }
 
 /* Servos do Necromante */
@@ -532,9 +579,34 @@ fieldset:disabled select {
     text-decoration: line-through;
 }
 
+/* Rodapé fixo no fim do card: todos os "Remover" da linha ficam alinhados */
+.carta-rodape {
+    margin: auto -1rem 0;
+    padding: 0.35rem 0.5rem;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid rgba(166, 140, 105, 0.3);
+}
+
+.carta-rodape { gap: 0.25rem; }
+
+.carta-acao,
 .carta-remover {
-    align-self: flex-start;
-    margin-top: auto;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--pergaminho-fosco);
+    border-color: transparent;
+}
+
+.carta-acao:hover:not(:disabled) {
+    color: var(--espectral);
+    background-color: rgba(127, 212, 168, 0.1);
+}
+
+.carta-remover:hover:not(:disabled) {
+    color: var(--sangue);
+    background-color: rgba(224, 103, 95, 0.1);
 }
 
 body > header,

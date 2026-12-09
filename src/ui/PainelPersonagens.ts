@@ -14,8 +14,10 @@ export interface OpcoesCartas {
 export class PainelPersonagens {
     private _raiz: HTMLElement;
     private _aoRemover: ((id: number) => void) | null = null;
+    private _aoRecuperarEnergia: ((id: number) => void) | null = null;
 
     private static readonly ESCALA_ENERGIA = 100;
+    static readonly RECUPERACAO = 30;
 
     constructor(idRaiz: string) {
         this._raiz = buscar<HTMLElement>(idRaiz);
@@ -23,6 +25,10 @@ export class PainelPersonagens {
 
     aoRemover(acao: (id: number) => void): void {
         this._aoRemover = acao;
+    }
+
+    aoRecuperarEnergia(acao: (id: number) => void): void {
+        this._aoRecuperarEnergia = acao;
     }
 
     renderizar(jogadores: Jogador[], opcoes: OpcoesCartas = {}): void {
@@ -110,7 +116,9 @@ export class PainelPersonagens {
                 this._aoRemover(jogador.id);
             }
         });
-        carta.append(remover);
+        let rodape = criarElemento("footer", "carta-rodape");
+        rodape.append(this.criarBotaoRecuperar(jogador, vivo), remover);
+        carta.append(rodape);
 
         if (variacao != 0) {
             carta.append(criarFlutuante(variacao));
@@ -118,16 +126,52 @@ export class PainelPersonagens {
         return carta;
     }
 
+    // Fica habilitado no personagem derrotado de propósito: quem recusa é o Jogo,
+    // com JogadorDerrotadoError, e a mensagem aparece no banner de erro.
+    private criarBotaoRecuperar(jogador: Jogador, vivo: boolean): HTMLButtonElement {
+        let recurso = rotuloDaEnergia(jogador).toLowerCase();
+        let botao = criarElemento("button", "botao-secundario carta-acao", `+${PainelPersonagens.RECUPERACAO} de ${recurso}`);
+        botao.type = "button";
+        botao.setAttribute("aria-label", `Recuperar ${PainelPersonagens.RECUPERACAO} de ${recurso} de ${jogador.nome}`);
+        if (vivo && jogador.energia >= PainelPersonagens.ESCALA_ENERGIA) {
+            botao.disabled = true;
+            botao.title = `${rotuloDaEnergia(jogador)} já está cheia`;
+        }
+        botao.addEventListener("click", () => {
+            if (this._aoRecuperarEnergia != null) {
+                this._aoRecuperarEnergia(jogador.id);
+            }
+        });
+        return botao;
+    }
+
     private criarHabilidade(jogador: Jogador, vivo: boolean): HTMLElement {
         let bloco = criarElemento("div", "habilidade");
         let pronta = vivo && jogador.podeUsarHabilidade();
         let estado = "Derrotado";
         if (vivo) {
-            estado = pronta ? "Habilidade pronta" : "Habilidade indisponível agora";
+            estado = pronta ? "Pronta" : "Indisponível";
         }
-        bloco.append(criarElemento("p", pronta ? "habilidade-estado pronta" : "habilidade-estado", estado));
-        bloco.append(criarElemento("p", "habilidade-custo", `Custo: ${jogador.custoHabilidade()} de energia`));
-        bloco.append(criarElemento("p", "habilidade-descricao", jogador.descreverHabilidade()));
+        let cabecalho = criarElemento("div", "habilidade-cabecalho");
+        cabecalho.append(criarElemento("p", pronta ? "habilidade-estado pronta" : "habilidade-estado", estado));
+        let recurso = rotuloDaEnergia(jogador).toLowerCase();
+        cabecalho.append(criarElemento("p", "habilidade-custo", `${jogador.custoHabilidade()} de ${recurso}`));
+        bloco.append(cabecalho);
+        bloco.append(this.criarDescricao(jogador.descreverHabilidade()));
         return bloco;
+    }
+
+    // "Golpe Furioso: aumenta..." vira o nome em negrito seguido da descrição.
+    private criarDescricao(texto: string): HTMLElement {
+        let paragrafo = criarElemento("p", "habilidade-descricao");
+        let separador = texto.indexOf(": ");
+        if (separador < 0) {
+            paragrafo.textContent = texto;
+            return paragrafo;
+        }
+        paragrafo.append(criarElemento("strong", "habilidade-nome", texto.slice(0, separador)));
+        let resto = texto.slice(separador + 2);
+        paragrafo.append(resto.charAt(0).toUpperCase() + resto.slice(1));
+        return paragrafo;
     }
 }

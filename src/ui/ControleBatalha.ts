@@ -2,7 +2,7 @@ import { Jogo } from "../Jogo.js";
 import { ModoBatalha } from "../batalhas/ModoBatalha.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { identificarClasse } from "./DetalhesDaClasse.js";
-import { descreverEstado, equipeDe, portadorDe } from "./DetalhesDoModo.js";
+import { descreverEstado, equipeDe, portadorDe, tituloDoResultado } from "./DetalhesDoModo.js";
 import { compararInstantaneos, tirarInstantaneos } from "./Efeitos.js";
 import { PainelArena } from "./PainelArena.js";
 import { PainelErro } from "./PainelErro.js";
@@ -43,6 +43,16 @@ export class ControleBatalha {
         this._arena.definirEstado("parada");
         this._arena.mostrarStatus(`Batalha pronta. ${descreverEstado(batalha)}`);
         this.ambientar(false);
+    }
+
+    atualizarCartas(): void {
+        const batalha = this._batalha;
+        let jogadores = this._jogo.listarJogadores();
+        if (batalha == null) {
+            this._personagens.renderizar(jogadores);
+            return;
+        }
+        this._personagens.renderizar(jogadores, { portador: portadorDe(batalha), equipe: (jogador) => equipeDe(batalha, jogador) });
     }
 
     descartar(): void {
@@ -144,7 +154,10 @@ export class ControleBatalha {
         this._arena.definirEstado("encerrada");
         this._arena.mostrarStatus(`Batalha encerrada no turno ${batalha.turno}.`);
         this.ambientar(false);
-        this._erro.executarSeguro(() => this._resultado.mostrar(batalha.resultado()));
+        this._erro.executarSeguro(() => {
+            let resultado = batalha.resultado();
+            this._resultado.mostrar(resultado, tituloDoResultado(batalha, resultado.vencedores));
+        });
     }
 
     private interromper(): void {

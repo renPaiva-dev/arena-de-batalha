@@ -51,11 +51,12 @@ function descartarBatalha(): void {
 painelCadastro.aoEnviar(() => {
     painelErro.executarSeguro(() => {
         let ficha = painelCadastro.lerFicha();
-        let jogador = FabricaPersonagens.criar(ficha, proximoId);
-        if (!jogo.incluir(jogador)) {
-            throw new Error(`Já existe um combatente com o id ${jogador.id}.`);
+        let id = painelCadastro.lerId() ?? proximoId;
+        let jogador = FabricaPersonagens.criar(ficha, id);
+        jogo.incluir(jogador);
+        if (id >= proximoId) {
+            proximoId = id + 1;
         }
-        proximoId++;
         painelCadastro.limpar();
         descartarBatalha();
         atualizarPersonagens();
@@ -69,6 +70,13 @@ painelPersonagens.aoRemover((id: number) => {
         }
         descartarBatalha();
         atualizarPersonagens();
+    });
+});
+
+painelPersonagens.aoRecuperarEnergia((id: number) => {
+    painelErro.executarSeguro(() => {
+        jogo.recuperarEnergia(id, PainelPersonagens.RECUPERACAO);
+        controleBatalha.atualizarCartas();
     });
 });
 

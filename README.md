@@ -37,11 +37,15 @@ Todos os modos herdam de `ModoBatalha`, que controla os turnos, o registro e o l
 
 ### Outros recursos
 
-- Cadastro e remoção de combatentes na interface com geração de ID e atualização automática da seleção de participantes.
+- Cadastro e remoção de combatentes na interface, com ID gerado automaticamente ou informado no campo *ID (opcional)*, e atualização automática da seleção de participantes.
+- Botão **+30 de energia** (ou mana/essência) em cada card, que usa `Jogo.recuperarEnergia`.
 - Configuração de modo e limite de turnos antes do início da partida.
 - Controle de execução com avanço turno a turno, execução automática/pausa/pular e reinício de batalha.
 - Registro de ações organizado por turno no **Grimório de Batalha** e painel de **Desfecho da Batalha**.
-- Tratamento centralizado de erros na interface com `try/catch` exibindo mensagens claras ao usuário sem expor lógica de domínio no DOM.
+- Tratamento centralizado de erros na interface com `try/catch` exibindo mensagens claras ao usuário sem expor lógica de domínio no DOM. Para ver as exceções na tela:
+  - `JogadorDuplicadoError`: cadastrar um combatente com um ID que já existe.
+  - `JogadorDerrotadoError`: clicar em **+30 de energia** no card de um combatente derrotado.
+  - `BatalhaInvalidaError`: preparar um Duelo com o mesmo combatente dos dois lados, uma equipe vazia ou A Coroa com menos de 3 participantes.
 
 ## Diferenciais criativos
 
@@ -103,12 +107,13 @@ npm test
 
 ## Testes
 
-O `npm test` compila os testes e roda 10 casos com o executor nativo do Node (`node --test`). O resultado esperado é `# pass 10` e `# fail 0`.
+O `npm test` compila os testes e roda 12 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 12` e `fail 0` no resumo final.
 
 | Arquivo | Caso testado | Resultado esperado |
 |---|---|---|
 | `arena.test.ts` | Incluir um jogador com id repetido | Lança `JogadorDuplicadoError` |
 | `arena.test.ts` | Excluir um id que não existe | Lança `JogadorNaoEncontradoError` |
+| `arena.test.ts` | Recuperar energia de um jogador vivo e depois de derrotado | Recupera 30 e, derrotado, lança `JogadorDerrotadoError` |
 | `arena.test.ts` | Dano maior que a vida | A vida fica em 0 e o personagem é derrotado |
 | `arena.test.ts` | Duelo entre dois jogadores | Vence quem derrota o adversário primeiro |
 | `arena.test.ts` | Personagem duelando contra ele mesmo | Lança `BatalhaInvalidaError` |
@@ -117,6 +122,7 @@ O `npm test` compila os testes e roda 10 casos com o executor nativo do Node (`n
 | `equipes.test.ts` | Iniciativa | A equipe A age primeiro nos turnos ímpares e a B nos pares |
 | `equipes.test.ts` | Apoio no fim do turno | O aliado mais ferido recupera 10% da vida máxima |
 | `equipes.test.ts` | Fim da batalha | Vence a equipe que derrota todos os adversários |
+| `equipes.test.ts` | Título do desfecho | Com vários sobreviventes, o título é "Vitória da Equipe A" |
 
 O script antigo de revisão da disciplina continua disponível com `npm run test:revisao`.
 
