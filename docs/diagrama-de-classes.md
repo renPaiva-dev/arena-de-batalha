@@ -63,6 +63,20 @@ classDiagram
         + receberDano()
         # executarHabilidade()
     }
+    class Necromante {
+        - _servos: Servo[]
+        - _proximoServo: number
+        # calcularDano()
+        # ajustarDanoRecebido()
+        # executarHabilidade()
+        - servosVivos()
+        - invocarServo()
+        - drenarServo()
+    }
+    class Servo {
+        <<interface>>
+        + nome, vida, vidaMaxima
+    }
     class Jogo {
         - _jogadores: Jogador[]
         + incluir(), consultar(), excluir()
@@ -104,6 +118,14 @@ classDiagram
         - adversariosDe()
         - passarCoroa()
     }
+    class Equipes {
+        - _equipeA: Jogador[]
+        - _equipeB: Jogador[]
+        # escolherAlvo()
+        - jogarEquipe()
+        - aplicarApoio()
+        - somarVida()
+    }
     class ResultadoAcao {
         <<interface>>
         + ator, alvo, tipo
@@ -114,6 +136,7 @@ classDiagram
         + modo, vencedores
         + turnos, registro
     }
+    class Error
     class JogoError {
         <<abstract>>
     }
@@ -130,14 +153,21 @@ classDiagram
     Jogador <|-- Arqueiro
     Jogador <|-- Paladino
     Jogador <|-- Cronomante
+    Jogador <|-- Necromante
+    Necromante "1" *-- "0..*" Servo
     Jogo "1" o-- "0..*" Jogador
     ModoBatalha <|-- Duelo
     ModoBatalha <|-- Sobrevivencia
     ModoBatalha <|-- Coroa
+    ModoBatalha <|-- Equipes
     ModoBatalha "1" o-- "2..*" Jogador : participantes
     ModoBatalha ..> ResultadoBatalha : retorna
     Jogador ..> ResultadoAcao : gera
+    Error <|-- JogoError
     JogoError <|-- ExcecoesDoJogo
+    Jogo ..> ExcecoesDoJogo : lança
+    Jogador ..> ExcecoesDoJogo : lança
+    ModoBatalha ..> ExcecoesDoJogo : lança
 ```
 
 > A caixa **ExcecoesDoJogo** agrupa as cinco subclasses de `JogoError` para o diagrama não ficar largo demais; no código cada uma é uma classe própria.
@@ -156,6 +186,7 @@ classDiagram
 - **A validação dos atributos comuns fica só no construtor de `Jogador`.** As subclasses chamam `super(...)` e validam apenas o atributo novo.
 - **O Paladino tem um recurso próprio, a Fé.** Um quarto do dano bloqueado pelo escudo vira fé (até 100); a fé soma até +10% à redução de dano (teto de 60%) e é consumida pela Luz Sagrada, que cura 10% da vida máxima mais 20% da fé gasta.
 - **O Cronomante guarda a vida que tinha antes dos dois últimos golpes**, sobrescrevendo `receberDano` com `super`. A habilidade Rebobinar volta a vida para como estava dois golpes atrás e causa no alvo dano igual a 75% da vida recuperada; `podeUsarHabilidade` é sobrescrito para ele só rebobinar quando já perdeu vida.
+- **O Necromante invoca servos** (até 2 vivos, 30 de vida cada). A habilidade Erga-se invoca um servo e ataca no mesmo turno; com 2 servos vivos, ou ferido, ela drena 15 de vida de um servo para curar o Necromante. Cada servo vivo soma 5 ao dano (`calcularDano`) e o primeiro servo absorve metade do dano recebido (`ajustarDanoRecebido`). Os servos não são `Jogador`: são só dados (`Servo`) que pertencem ao Necromante, por isso a relação é de composição.
 - **O Arqueiro recebe a função de sorteio no construtor** (por padrão `Math.random`). Assim os testes conseguem forçar um crítico.
 
 ### Jogo
@@ -166,14 +197,12 @@ classDiagram
 - **As ações são automáticas:** `agir` usa a habilidade quando há energia e, se não houver, ataca o adversário vivo com menos vida (`escolherAlvo`).
 - **`executarTurno()` roda um turno por vez.** A interface pode chamar esse método a cada clique para mostrar a batalha acontecendo; `executar()` roda até o fim.
 - **A Coroa** é um todos contra todos (3 ou mais). Quem derrota alguém primeiro conquista a coroa, e quem derrota o portador a toma; ao conquistá-la, recupera 40% da vida máxima. O portador causa 50% de dano extra, mas `escolherAlvo` é sobrescrito para que todos ataquem ele. Vence o último vivo ou quem estiver com a coroa quando os turnos acabarem.
+- **Equipes** coloca duas equipes uma contra a outra. Todos atacam o adversário com maior força (`escolherAlvo` sobrescrito), a iniciativa alterna a cada turno e, no fim de cada turno, o aliado mais ferido de cada equipe recupera 10% da vida máxima. Se os turnos acabarem, vence a equipe com mais vida total.
 - **O limite de turnos evita batalhas infinitas** (o antigo `duelar` podia entrar em loop).
 
 ### Separação entre regras e interface
 - **As classes de jogo não acessam o DOM.** Toda ação devolve um `ResultadoAcao`, com uma mensagem pronta e os valores. A interface só lê esses resultados.
 
 ### Exceções
-- **As exceções personalizadas são parte do Samuel.** Enquanto não existem, o código lança `Error` com mensagem clara nos pontos onde cada exceção deve entrar.
-
-## Próximos passos
-- **Necromante:** invoca servos que lutam por ele. Será o quarto personagem novo.
-- **Modo do Samuel** (por exemplo, Equipes), herdando de `ModoBatalha`.
+- **Todas as exceções do jogo herdam de `JogoError`**, que herda de `Error`. Assim a interface pode tratar qualquer erro do jogo com um único `catch` e mostrar a mensagem no banner.
+- `JogadorDuplicadoError` e `JogadorNaoEncontradoError` são lançadas pelo `Jogo`; `JogadorDerrotadoError` e `EnergiaInsuficienteError`, pelo `Jogador`; `BatalhaInvalidaError`, pelos modos de batalha, quando os participantes não servem para o modo ou a batalha já terminou.
