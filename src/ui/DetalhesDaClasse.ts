@@ -33,6 +33,20 @@ export function rotuloDaClasse(jogador: Jogador): string {
     return classe == null ? "Combatente" : ROTULOS[classe];
 }
 
+export function rotuloDaEnergia(jogador: Jogador): string {
+    if (jogador instanceof Mago) return "Mana";
+    if (jogador instanceof Necromante) return "Essência";
+    return "Energia";
+}
+
+export function criarMedidoresExtras(jogador: Jogador): HTMLElement[] {
+    let medidores: HTMLElement[] = [];
+    if (jogador instanceof Paladino) {
+        medidores.push(criarMedidor("Fé", jogador.fe, 100, "medidor-fe"));
+    }
+    return medidores;
+}
+
 export function criarAtributosExtras(jogador: Jogador): HTMLElement[] {
     let linhas: HTMLElement[] = [];
     if (jogador instanceof Guerreiro) {
@@ -42,7 +56,6 @@ export function criarAtributosExtras(jogador: Jogador): HTMLElement[] {
         linhas.push(criarLinhaAtributo("Chance de crítico", `${Math.round(jogador.chanceCritico * 100)}%`));
     }
     if (jogador instanceof Paladino) {
-        linhas.push(criarLinhaAtributo("Fé", String(jogador.fe)));
         linhas.push(criarLinhaAtributo("Redução de dano atual", `${Math.round(jogador.reducaoAtual * 100)}%`));
     }
     if (jogador instanceof Cronomante) {

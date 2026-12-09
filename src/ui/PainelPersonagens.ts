@@ -1,5 +1,6 @@
 import { Jogador } from "../modelos/Jogador.js";
-import { criarAtributosExtras, criarBlocoEspecial, identificarClasse, rotuloDaClasse } from "./DetalhesDaClasse.js";
+import { criarAtributosExtras, criarBlocoEspecial, criarMedidoresExtras, identificarClasse, rotuloDaClasse, rotuloDaEnergia } from "./DetalhesDaClasse.js";
+import { criarSprite } from "./Sprites.js";
 import { EfeitosTurno } from "./Efeitos.js";
 import { buscar, criarElemento, criarFlutuante, criarLinhaAtributo, criarMedidor, limpar } from "./Tela.js";
 import { vidaBaixa } from "./Visual.js";
@@ -51,22 +52,32 @@ export class PainelPersonagens {
         if (portador) classes += " portador";
 
         let carta = criarElemento("article", classes);
-        carta.dataset.classe = identificarClasse(jogador) ?? "desconhecida";
+        let classe = identificarClasse(jogador);
+        carta.dataset.classe = classe ?? "desconhecida";
         carta.dataset.id = String(jogador.id);
 
         let topo = criarElemento("header", "carta-topo");
-        topo.append(criarElemento("h3", undefined, vivo ? jogador.nome : `${jogador.nome} †`));
-        topo.append(criarElemento("p", "carta-classe", rotuloDaClasse(jogador)));
+        let retrato = criarElemento("div", "retrato");
+        retrato.append(criarSprite(classe));
+        topo.append(retrato);
+        let identificacao = criarElemento("div", "identificacao");
+        identificacao.append(criarElemento("h3", undefined, vivo ? jogador.nome : `${jogador.nome} †`));
+        identificacao.append(criarElemento("p", "carta-classe", rotuloDaClasse(jogador)));
         if (portador) {
-            topo.append(criarElemento("p", "selo selo-coroa", "♛ Portador da coroa"));
+            identificacao.append(criarElemento("p", "selo selo-coroa", "♛ Portador da coroa"));
         }
         if (baixa) {
-            topo.append(criarElemento("p", "selo selo-alerta", "Vida baixa"));
+            identificacao.append(criarElemento("p", "selo selo-alerta", "Vida baixa"));
         }
+        topo.append(identificacao);
         carta.append(topo);
 
         carta.append(criarMedidor("Vida", jogador.vida, jogador.vidaMaxima, "medidor-vida"));
-        carta.append(criarMedidor("Energia", jogador.energia, PainelPersonagens.ESCALA_ENERGIA, "medidor-energia"));
+        carta.append(criarMedidor(rotuloDaEnergia(jogador), jogador.energia, PainelPersonagens.ESCALA_ENERGIA, "medidor-energia"));
+        let medidoresExtras = criarMedidoresExtras(jogador);
+        for (let i = 0; i < medidoresExtras.length; i++) {
+            carta.append(medidoresExtras[i]);
+        }
 
         let atributos = criarElemento("dl", "atributos");
         atributos.append(criarLinhaAtributo("Força de ataque", String(jogador.forcaAtaque)));

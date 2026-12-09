@@ -312,6 +312,58 @@ fieldset:disabled select {
 .carta[data-classe="guerreiro"],
 .entrada[data-classe="guerreiro"] { --realce: #d98f5f; }
 
+.carta-topo {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.identificacao {
+    min-width: 0;
+}
+
+.retrato {
+    flex: 0 0 auto;
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background-color: var(--madeira-funda);
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0 14%, transparent 14%);
+    border: 2px solid var(--realce);
+    box-shadow: inset 0 0 0 2px #000;
+    overflow: hidden;
+}
+
+.sprite {
+    width: 64px;
+    height: 64px;
+    animation: respirar 1.6s steps(2) infinite;
+}
+
+.carta.atingida .sprite { animation: tremer 0.35s steps(4); }
+.carta.curada .sprite { filter: drop-shadow(0 0 4px #7ddf8a); }
+.carta.ator .sprite { animation: avancar 0.5s steps(3); }
+
+.carta.derrotado .sprite {
+    animation: none;
+    transform: rotate(90deg) translateX(8px);
+}
+
+@keyframes respirar {
+    50% { transform: translateY(-2px); }
+}
+
+@keyframes tremer {
+    25% { transform: translateX(-3px); filter: brightness(2) sepia(1) hue-rotate(-40deg) saturate(5); }
+    75% { transform: translateX(3px); }
+}
+
+@keyframes avancar {
+    50% { transform: translateX(6px); }
+}
+
 .carta-topo h3 {
     margin: 0;
     font-family: var(--fonte-titulo);
@@ -340,19 +392,25 @@ fieldset:disabled select {
 }
 
 .medidor-trilho {
-    height: 8px;
-    background-color: var(--madeira-funda);
-    border: 1px solid var(--bronze);
-    border-radius: 1px;
+    height: 12px;
+    background-color: #120d0a;
+    border: 2px solid #000;
+    box-shadow: 0 0 0 1px var(--bronze);
     overflow: hidden;
 }
 
 .medidor-preenchimento {
     height: 100%;
-    background-color: var(--sangue);
+    background-color: #c8423a;
+    background-image:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 0 30%, transparent 30% 70%, rgba(0, 0, 0, 0.3) 70%),
+        repeating-linear-gradient(to right, transparent 0 9px, rgba(0, 0, 0, 0.35) 9px 10px);
+    transition: width 0.4s steps(6);
 }
 
-.medidor-energia .medidor-preenchimento { background-color: #6fa3d1; }
+.medidor-energia .medidor-preenchimento { background-color: #3f7fd1; }
+.carta[data-classe="necromante"] .medidor-energia .medidor-preenchimento { background-color: #3fbf86; }
+.medidor-fe .medidor-preenchimento { background-color: #e0c060; }
 .medidor-servo .medidor-preenchimento { background-color: var(--espectral); }
 
 /* Atributos */
