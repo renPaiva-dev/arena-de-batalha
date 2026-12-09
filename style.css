@@ -14,7 +14,7 @@
     --sangue-fundo: #3a1b19;
 
     --fonte-titulo: "Cinzel", "Trajan Pro", Georgia, serif;
-    --fonte-texto: "IM Fell English", Georgia, "Times New Roman", serif;
+    --fonte-texto: "Crimson Pro", Georgia, "Times New Roman", serif;
 }
 
 * {
@@ -28,6 +28,8 @@ body {
     background-image: radial-gradient(ellipse at top, var(--couro) 0%, var(--madeira) 55%, var(--madeira-funda) 100%);
     color: var(--pergaminho);
     font-family: var(--fonte-texto);
+    font-variant-numeric: lining-nums;
+    color-scheme: dark;
     font-size: 1.125rem;
     line-height: 1.6;
 }
@@ -120,13 +122,26 @@ label {
 
 input,
 select {
+    box-sizing: border-box;
     width: 100%;
-    padding: 0.5rem 0.65rem;
+    height: 2.6rem;
+    padding: 0 0.65rem;
     font: inherit;
     color: var(--pergaminho);
     background-color: var(--madeira-funda);
     border: 1px solid var(--bronze);
     border-radius: 2px;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 input::placeholder {
@@ -497,6 +512,7 @@ body.em-batalha .lateral .brilho { opacity: 1; }
 
 input[type="checkbox"] {
     width: auto;
+    height: auto;
     accent-color: var(--ouro);
 }
 
@@ -662,13 +678,6 @@ input[type="checkbox"] {
 @keyframes surgir {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: none; }
-}
-
-/* Arena: a barra de controles acompanha a tela enquanto se olha os cards */
-#arena {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
 }
 
 .estado-batalha {
