@@ -2,6 +2,7 @@ import { Jogador } from "../modelos/Jogador.js";
 import { Guerreiro } from "../modelos/Guerreiro.js";
 import { Mago } from "../modelos/Mago.js";
 import { Jogo } from "../Jogo.js";
+import { JogadorDuplicadoError } from "../excecoes/ExcecoesDoJogo.js";
 
 let jogo: Jogo = new Jogo();
 
@@ -30,4 +31,12 @@ console.log(jogo.listarJogadoresVivos())
 jogadorMerlin.recuperarEnergia(30);
 console.log(jogo.consultarMaisForte());
 let jogadorInvalido: Jogador = new Guerreiro(2, "Invalido", 100, 15, 0)
-console.log(jogo.incluir(jogadorInvalido))
+try {
+    jogo.incluir(jogadorInvalido);
+} catch (erro) {
+    if (erro instanceof JogadorDuplicadoError) {
+        console.log(erro.message);
+    } else {
+        throw erro;
+    }
+}
