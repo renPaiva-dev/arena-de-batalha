@@ -25,23 +25,39 @@ export class Necromante extends Jogador {
     }
 
     custoHabilidade(): number {
-        return 40;
+        return 30;
     }
 
     descreverHabilidade(): string {
-        return "Erga-se: invoca até 2 servos que fortalecem o dano ou drena vida de um servo para se curar.";
+        return "Erga-se: invoca um servo e ataca (até 2 servos vivos), ou drena 15 de vida de um servo para se curar. "
+            + "Cada servo vivo soma 5 ao dano, e o primeiro servo absorve metade do dano recebido.";
     }
 
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
         let servosVivos = this.servosVivos();
         if (servosVivos.length < 2 && (servosVivos.length == 0 || this.vida == this.vidaMaxima)) {
-            return this.invocarServo();
+            return this.invocarServo(alvos[0]);
         }
         return this.drenarServo(servosVivos[0]);
     }
 
     protected calcularDano(alvo: Jogador): number {
-        return super.calcularDano(alvo) + this.servosVivos().length * 10;
+        return super.calcularDano(alvo) + this.servosVivos().length * 5;
+    }
+
+    protected ajustarDanoRecebido(valor: number): number {
+        let dano = super.ajustarDanoRecebido(valor);
+        let servosVivos = this.servosVivos();
+        if (servosVivos.length == 0) {
+            return dano;
+        }
+        let servo = servosVivos[0];
+        let absorvido = Math.round(dano * 0.5);
+        if (absorvido > servo.vida) {
+            absorvido = servo.vida;
+        }
+        servo.vida -= absorvido;
+        return dano - absorvido;
     }
 
     private servosVivos(): Servo[] {
@@ -54,11 +70,14 @@ export class Necromante extends Jogador {
         return vivos;
     }
 
-    private invocarServo(): ResultadoAcao {
-        let servo: Servo = { nome: `Esqueleto ${this._proximoServo}`, vida: 30, vidaMaxima: 30 };
+    private invocarServo(alvo: Jogador): ResultadoAcao {
+        let vidaServo = 30;
+        let servo: Servo = { nome: `Esqueleto ${this._proximoServo}`, vida: vidaServo, vidaMaxima: vidaServo };
         this._proximoServo++;
         this._servos.push(servo);
-        return this.criarResultado(this.nome, "habilidade", servo.vida, `${this.nome} invocou ${servo.nome}.`);
+        let ataque = this.atacar(alvo);
+        return this.criarResultado(ataque.alvo, "habilidade", ataque.valor,
+            `${this.nome} invocou ${servo.nome} e causou ${ataque.valor} de dano em ${ataque.alvo}.`);
     }
 
     private drenarServo(servo: Servo): ResultadoAcao {

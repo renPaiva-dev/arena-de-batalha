@@ -21,7 +21,7 @@ Jogo de batalha por turnos desenvolvido em TypeScript, HTML e CSS, inspirado na 
 - **Jogador (base):** Define atributos essenciais (vida, força de ataque, energia e estado de atividade) e operações comuns de combate e recuperação.
 - **Guerreiro:** Combina ataque físico com bônus de ataque e mecânica própria de combate.
 - **Mago:** Utiliza energia/mana para potencializar ataques e ações mágicas.
-- **Necromante:** Invoca servos auxiliares (como esqueletos) que fortalecem o dano do conjurador e podem ser drenados para recuperar vida.
+- **Necromante:** Invoca servos auxiliares (como esqueletos) que fortalecem o dano do conjurador, absorvem metade do dano que ele recebe e podem ser drenados para recuperar vida.
 - **Demais classes da equipe:** Outros personagens implementados pela equipe com habilidades e comportamentos distintos.
 
 ### Modos de batalha
