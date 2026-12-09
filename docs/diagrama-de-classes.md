@@ -1,241 +1,28 @@
 # Diagrama de classes
 
-Arquitetura da Arena de Batalha 2.0, dividida em quatro diagramas para ficar legível: primeiro a visão geral e depois cada parte em detalhe. O GitHub desenha os diagramas automaticamente; no VS Code, use a extensão *Markdown Preview Mermaid Support*.
+Arquitetura da Arena de Batalha 2.0, dividida em quatro diagramas para ficar legível: primeiro a visão geral e depois cada parte em detalhe. As imagens ficam em [diagramas/](diagramas/) e são geradas pelo script `diagramas/gerar.py` (`python3 docs/diagramas/gerar.py`).
 
-Legenda: `-` privado · `#` protegido · `+` público · *itálico* = abstrato (cada subclasse implementa o seu). Os `get`/`set` comuns foram omitidos.
+Legenda: `-` privado · `#` protegido · `+` público · *itálico* = abstrato (cada subclasse implementa o seu). Os `get`/`set` comuns foram omitidos. A mesma legenda, com os tipos de seta e as multiplicidades, está no rodapé do primeiro diagrama.
 
 ## 1. Visão geral
 
 Como as partes se ligam. Os membros de cada classe aparecem nos diagramas seguintes.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
-classDiagram
-    direction LR
-    class Jogo
-    class Jogador {
-        <<abstract>>
-    }
-    class ModoBatalha {
-        <<abstract>>
-    }
-    class ResultadoAcao {
-        <<interface>>
-    }
-    class ResultadoBatalha {
-        <<interface>>
-    }
-    class JogoError {
-        <<abstract>>
-    }
-    Jogo "1" o-- "0..*" Jogador : cadastra
-    ModoBatalha "1" o-- "2..*" Jogador : participantes
-    Jogador ..> ResultadoAcao : gera
-    ModoBatalha ..> ResultadoBatalha : retorna
-    Jogo ..> JogoError : lança
-    Jogador ..> JogoError : lança
-    ModoBatalha ..> JogoError : lança
-```
+![Visão geral das classes](diagramas/visao-geral.svg)
 
 ## 2. Personagens
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
-classDiagram
-    class Jogador {
-        <<abstract>>
-        - _id: number
-        - _nome: string
-        - _vida: number
-        - _vidaMaxima: number
-        - _forcaAtaque: number
-        - _energia: number
-        - _energiaInicial: number
-        + atacar()
-        + usarHabilidade()
-        + podeUsarHabilidade()
-        + receberDano()
-        + recuperarVida()
-        + recuperarEnergia()
-        + estaVivo()
-        + restaurar()
-        + custoHabilidade()*
-        + descreverHabilidade()*
-        # executarHabilidade()*
-        # calcularDano()
-        # ajustarDanoRecebido()
-        # gastarEnergia()
-        # verificarSePodeAgir()
-        # criarResultado()
-    }
-    class Guerreiro {
-        - _bonusAtaque: number
-        - _bonusInicial: number
-        + restaurar()
-        # calcularDano()
-        # executarHabilidade()
-    }
-    class Mago {
-        + atacar()
-        # executarHabilidade()
-    }
-    class Arqueiro {
-        - _chanceCritico: number
-        - _sortear: Function
-        - _ultimoFoiCritico: boolean
-        + atacar()
-        + restaurar()
-        # calcularDano()
-        # executarHabilidade()
-        - danoComCritico()
-    }
-    class Paladino {
-        - _reducaoDano: number
-        - _fe: number
-        + reducaoAtual()
-        + restaurar()
-        # ajustarDanoRecebido()
-        # executarHabilidade()
-        - ganharFe()
-    }
-    class Cronomante {
-        - _historicoVida: number[]
-        + podeUsarHabilidade()
-        + receberDano()
-        + restaurar()
-        # executarHabilidade()
-    }
-    class Necromante {
-        - _servos: Servo[]
-        - _proximoServo: number
-        + restaurar()
-        # calcularDano()
-        # ajustarDanoRecebido()
-        # executarHabilidade()
-        - servosVivos()
-        - invocarServo()
-        - drenarServo()
-    }
-    class Servo {
-        <<interface>>
-        + nome: string
-        + vida: number
-        + vidaMaxima: number
-    }
-    Jogador <|-- Guerreiro
-    Jogador <|-- Mago
-    Jogador <|-- Arqueiro
-    Jogador <|-- Paladino
-    Jogador <|-- Cronomante
-    Jogador <|-- Necromante
-    Necromante "1" *-- "0..*" Servo
-```
+![Hierarquia dos personagens](diagramas/personagens.svg)
 
 ## 3. Jogo e modos de batalha
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
-classDiagram
-    class Jogo {
-        - _jogadores: Jogador[]
-        + incluir()
-        + consultar()
-        + excluir()
-        + listarJogadores()
-        + listarJogadoresVivos()
-        + contarJogadoresVivos()
-        + consultarMaisForte()
-        + recuperarEnergia()
-    }
-    class ModoBatalha {
-        <<abstract>>
-        - _nome: string
-        - _turno: number
-        - _limiteTurnos: number
-        - _registro: ResultadoAcao[]
-        + verificar()
-        + executarTurno()
-        + executar()
-        + terminou()
-        + resultado()
-        # validar()*
-        # jogarTurno()*
-        # definirVencedores()*
-        # agir()
-        # escolherAlvo()
-        # vivos()
-    }
-    class Duelo {
-        - _jogador1: Jogador
-        - _jogador2: Jogador
-    }
-    class Sobrevivencia {
-        - _heroi: Jogador
-        - _ondas: Jogador[]
-        - _ondaAtual: number
-        - descansar()
-    }
-    class Coroa {
-        - _participantes: Jogador[]
-        - _portador: Jogador
-        # escolherAlvo()
-        - adversariosDe()
-        - passarCoroa()
-    }
-    class Equipes {
-        - _equipeA: Jogador[]
-        - _equipeB: Jogador[]
-        # escolherAlvo()
-        - jogarEquipe()
-        - aplicarApoio()
-        - somarVida()
-    }
-    class ResultadoBatalha {
-        <<interface>>
-        + modo: string
-        + vencedores: Jogador[]
-        + turnos: number
-        + registro: ResultadoAcao[]
-    }
-    class ResultadoAcao {
-        <<interface>>
-        + ator: string
-        + alvo: string
-        + tipo: string
-        + valor: number
-        + mensagem: string
-    }
-    ModoBatalha <|-- Duelo
-    ModoBatalha <|-- Sobrevivencia
-    ModoBatalha <|-- Coroa
-    ModoBatalha <|-- Equipes
-    ModoBatalha ..> ResultadoBatalha : retorna
-    ResultadoBatalha "1" o-- "0..*" ResultadoAcao : registro
-```
+![Jogo e modos de batalha](diagramas/modos-de-batalha.svg)
 
 O `Jogo` não conhece os modos: a interface pega os participantes no `Jogo` e entrega a lista para o modo escolhido.
 
 ## 4. Exceções
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef5ec','primaryBorderColor':'#4a7a5a','primaryTextColor':'#111','lineColor':'#222','fontFamily':'DejaVu Sans, Verdana, sans-serif'},'class':{'hideEmptyMembersBox':true}}}%%
-classDiagram
-    class Error
-    class JogoError {
-        <<abstract>>
-    }
-    class JogadorDuplicadoError
-    class JogadorNaoEncontradoError
-    class JogadorDerrotadoError
-    class EnergiaInsuficienteError
-    class BatalhaInvalidaError
-    Error <|-- JogoError
-    JogoError <|-- JogadorDuplicadoError
-    JogoError <|-- JogadorNaoEncontradoError
-    JogoError <|-- JogadorDerrotadoError
-    JogoError <|-- EnergiaInsuficienteError
-    JogoError <|-- BatalhaInvalidaError
-```
+![Hierarquia das exceções](diagramas/excecoes.svg)
 
 ## Decisões principais
 
