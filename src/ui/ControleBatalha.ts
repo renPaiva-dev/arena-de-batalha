@@ -2,7 +2,7 @@ import { Jogo } from "../Jogo.js";
 import { ModoBatalha } from "../batalhas/ModoBatalha.js";
 import { ResultadoAcao } from "../modelos/ResultadoAcao.js";
 import { identificarClasse } from "./DetalhesDaClasse.js";
-import { descreverEstado, portadorDe } from "./DetalhesDoModo.js";
+import { descreverEstado, equipeDe, portadorDe } from "./DetalhesDoModo.js";
 import { compararInstantaneos, tirarInstantaneos } from "./Efeitos.js";
 import { PainelArena } from "./PainelArena.js";
 import { PainelErro } from "./PainelErro.js";
@@ -39,7 +39,7 @@ export class ControleBatalha {
         this._batalha = batalha;
         this._log.limpar();
         this._resultado.ocultar();
-        this._personagens.renderizar(this._jogo.listarJogadores(), { portador: portadorDe(batalha) });
+        this._personagens.renderizar(this._jogo.listarJogadores(), { portador: portadorDe(batalha), equipe: (jogador) => equipeDe(batalha, jogador) });
         this._arena.definirEstado("parada");
         this._arena.mostrarStatus(`Batalha pronta. ${descreverEstado(batalha)}`);
         this.ambientar(false);
@@ -122,7 +122,7 @@ export class ControleBatalha {
 
         if (executados > 0) {
             let efeitos = compararInstantaneos(antes, tirarInstantaneos(jogadores), todas);
-            this._personagens.renderizar(jogadores, { efeitos: efeitos, portador: portadorDe(batalha) });
+            this._personagens.renderizar(jogadores, { efeitos: efeitos, portador: portadorDe(batalha), equipe: (jogador) => equipeDe(batalha, jogador) });
         }
 
         if (!ok) {

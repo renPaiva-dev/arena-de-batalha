@@ -8,6 +8,7 @@ import { vidaBaixa } from "./Visual.js";
 export interface OpcoesCartas {
     efeitos?: EfeitosTurno | null;
     portador?: Jogador | null;
+    equipe?: (jogador: Jogador) => string | null;
 }
 
 export class PainelPersonagens {
@@ -65,6 +66,13 @@ export class PainelPersonagens {
         identificacao.append(criarElemento("p", "carta-classe", rotuloDaClasse(jogador)));
         if (portador) {
             identificacao.append(criarElemento("p", "selo selo-coroa", "♛ Portador da coroa"));
+        }
+        if (opcoes.equipe != undefined) {
+            let equipe = opcoes.equipe(jogador);
+            if (equipe != null) {
+                let tipo = equipe == "Equipe A" ? "selo-equipe-a" : "selo-equipe-b";
+                identificacao.append(criarElemento("p", "selo " + tipo, equipe));
+            }
         }
         if (baixa) {
             identificacao.append(criarElemento("p", "selo selo-alerta", "Vida baixa"));

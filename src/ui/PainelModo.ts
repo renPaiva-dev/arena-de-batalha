@@ -7,7 +7,8 @@ import { buscar, criarElemento, limpar } from "./Tela.js";
 const DESCRICOES: Record<ModoId, string> = {
     duelo: "Dois combatentes se enfrentam, turno a turno, até um deles cair.",
     sobrevivencia: "Um herói enfrenta os adversários um de cada vez, em ondas, e descansa entre elas.",
-    coroa: "Todos contra todos: quem derrota alguém primeiro conquista a coroa, e a coroa vira alvo de todos."
+    coroa: "Todos contra todos: quem derrota alguém primeiro conquista a coroa, e a coroa vira alvo de todos.",
+    equipes: "Duas equipes se enfrentam: cada uma ataca o adversário mais forte e, ao fim do turno, apoia o aliado mais ferido."
 };
 
 export class PainelModo {
@@ -61,6 +62,13 @@ export class PainelModo {
                     ondas: this.jogadoresMarcados("ondas"),
                     limiteTurnos: limite
                 };
+            case "equipes":
+                return {
+                    modo: "equipes",
+                    equipeA: this.jogadoresMarcados("equipeA"),
+                    equipeB: this.jogadoresMarcados("equipeB"),
+                    limiteTurnos: limite
+                };
             default:
                 return { modo: "coroa", participantes: this.jogadoresMarcados("participantes"), limiteTurnos: limite };
         }
@@ -72,6 +80,8 @@ export class PainelModo {
             texto = `${config.jogador1.nome} contra ${config.jogador2.nome}.`;
         } else if (config.modo == "sobrevivencia") {
             texto = `${config.heroi.nome} enfrentará ${config.ondas.length} adversário(s), na ordem de cadastro.`;
+        } else if (config.modo == "equipes") {
+            texto = `Equipe A com ${config.equipeA.length} combatente(s) contra Equipe B com ${config.equipeB.length}.`;
         } else {
             texto = `${config.participantes.length} participantes disputam a coroa.`;
         }
@@ -86,7 +96,7 @@ export class PainelModo {
 
     private lerModo(): ModoId {
         let valor = this._modo.value;
-        if (valor != "duelo" && valor != "sobrevivencia" && valor != "coroa") {
+        if (valor != "duelo" && valor != "sobrevivencia" && valor != "coroa" && valor != "equipes") {
             throw new Error("Escolha um modo de batalha válido.");
         }
         return valor;
@@ -115,6 +125,9 @@ export class PainelModo {
         } else if (modo == "sobrevivencia") {
             this._participantes.append(this.criarSelect("heroi", "Herói", escolhas, 0));
             this._participantes.append(this.criarOpcoes("ondas", "Adversários, na ordem de cadastro", escolhas));
+        } else if (modo == "equipes") {
+            this._participantes.append(this.criarOpcoes("equipeA", "Equipe A", escolhas));
+            this._participantes.append(this.criarOpcoes("equipeB", "Equipe B", escolhas));
         } else {
             this._participantes.append(this.criarOpcoes("participantes", "Participantes", escolhas));
         }

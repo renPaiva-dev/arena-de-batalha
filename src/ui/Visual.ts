@@ -3,7 +3,8 @@ const GLIFOS = new Map<string, string>([
     ["ataque", "\u2694\uFE0E"],
     ["habilidade", "\u2726"],
     ["descanso", "\u263E"],
-    ["coroa", "\u265B"]
+    ["coroa", "\u265B"],
+    ["apoio", "\u271A"]
 ]);
 
 export function glifoDoTipo(tipo: string): string {
