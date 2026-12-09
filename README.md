@@ -8,7 +8,7 @@
 |---|---|
 | Renato de Paiva | [renPaiva-dev](https://github.com/renPaiva-dev) |
 | Alisson Gabriel | [alissong099](https://github.com/alissong099) |
-| Samuel Alves | _a definir_ |
+| Samuel Alves | [SamuelFront](https://github.com/Samuelfront) |
 
 ## Descrição
 
@@ -49,20 +49,20 @@ Jogo de batalha por turnos desenvolvido em TypeScript, HTML e CSS, inspirado na 
 
 | Integrante | GitHub | Responsabilidade | Principais contribuições |
 |---|---|---|---|
-| Renato de Paiva | renPaiva-dev | _a definir_ | _a definir_ |
+| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, hierarquia da classe base, personagens, base dos modos de batalha, modo de batalha adicional e mecânicas do jogo. |
 | Alisson Gabriel | alissong099 | Interface web | Montagem dos painéis da UI, integração no `main.ts` com `ControleBatalha`, grimório, desfecho, tratamento de erros via `try/catch` e implementação da classe `Necromante`. |
-| Samuel Alves | _a definir_ | _a definir_ | _a definir_ |
+| Samuel Alves | SamuelFront | Qualidade e integração | exceções personalizadas (JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError, EnergiaInsuficienteError, BatalhaInvalidaError) e lançamento no Jogo, executor npm test com testes, integração e conferência de erros na interface, além do seu modo de batalha novo |
 
 ## Utilização de IA
 
 | Integrante | Prompt utilizado | Resultado e validação |
 |---|---|---|
-| Renato de Paiva | _a definir_ | _a definir_ |
-| Renato de Paiva | _a definir_ | _a definir_ |
+| Renato de Paiva | Estruturação da hierarquia de classes, personagens e base polimórfica dos modos de batalha seguindo o diagrama de classes. | Gerou a base da arquitetura e das subclasses; conferido e ajustado para manter as regras no domínio e evitar duplicação de código. |
+| Renato de Paiva | Implementação de modo de batalha e mecânicas de combate/efeitos sem acoplamento à interface web. | Gerou a estrutura da mecânica e regras do modo; validado em execução para manter coerência com a base dos modos e resultados das ações.|
 | Alisson Gabriel | Como conectar `ControleBatalha`, `PainelArena`, `PainelLog` e `PainelResultado` no `main.ts` mantendo a separação entre interface e domínio? | Gerou a ligação dos eventos da arena e do preparo da batalha; validado no navegador após corrigir `new PainelResultado()` sem argumentos e passar o ID correto do grimório. |
 | Alisson Gabriel | Revise a classe `Necromante` herdando de `Jogador` e retornando `ResultadoAcao` sem lógica de batalha na UI. | Ajustada a numeração de servos e validado o reaproveitamento de `super.calcularDano(alvo)` e `ResultadoAcao` na execução dos turnos. |
-| Samuel Alves | _a definir_ | _a definir_ |
-| Samuel Alves | _a definir_ | _a definir_ |
+| Samuel Alves |Criação das exceções personalizadas (`JogadorDuplicadoError`, `JogadorNaoEncontradoError`, `JogadorDerrotadoError`, `EnergiaInsuficienteError`, `BatalhaInvalidaError`) e lançamentos no `Jogo`.| Gerou as classes de exceção e validações no domínio; conferido o lançamento nos fluxos do jogo e removidos comentários redundantes. |
+| Samuel Alves | Configuração do executor `npm test`, implementação de modo de batalha com herança e testes cobrindo personagens, modos e exceções.| Gerou o executor de testes e casos de verificação; revisado após rodar `npm test` e conferir a exibição de erros na interface. |
 
 ## Execução
 
