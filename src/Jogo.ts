@@ -5,8 +5,9 @@ export class Jogo {
     private _jogadores: Jogador[] = [];
 
     incluir(jogador: Jogador): boolean {
-        if (this.consultar(jogador.id) != null) {
-            throw new JogadorDuplicadoError(jogador.nome, jogador.id);
+        let existente = this.consultar(jogador.id);
+        if (existente != null) {
+            throw new JogadorDuplicadoError(existente.nome, jogador.id);
         }
         this._jogadores.push(jogador);
         return true;

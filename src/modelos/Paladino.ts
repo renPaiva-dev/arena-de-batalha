@@ -38,6 +38,11 @@ export class Paladino extends Jogador {
             + "Um quarto do dano bloqueado vira fé, e a fé reforça o escudo (até +10% de redução).";
     }
 
+    restaurar(): void {
+        super.restaurar();
+        this._fe = 0;
+    }
+
     protected ajustarDanoRecebido(valor: number): number {
         let danoBase = super.ajustarDanoRecebido(valor);
         let danoFinal = danoBase * (1 - this.reducaoAtual);

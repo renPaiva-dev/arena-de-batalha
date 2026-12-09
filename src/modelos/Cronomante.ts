@@ -38,6 +38,11 @@ export class Cronomante extends Jogador {
         return dano;
     }
 
+    restaurar(): void {
+        super.restaurar();
+        this._historicoVida = [];
+    }
+
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
         let alvo = alvos[0];
         let recuperado = 0;

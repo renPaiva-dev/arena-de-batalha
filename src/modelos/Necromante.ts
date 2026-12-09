@@ -33,6 +33,12 @@ export class Necromante extends Jogador {
             + "Cada servo vivo soma 5 ao dano, e o primeiro servo absorve metade do dano recebido.";
     }
 
+    restaurar(): void {
+        super.restaurar();
+        this._servos = [];
+        this._proximoServo = 1;
+    }
+
     protected executarHabilidade(alvos: Jogador[]): ResultadoAcao {
         let servosVivos = this.servosVivos();
         if (servosVivos.length < 2 && (servosVivos.length == 0 || this.vida == this.vidaMaxima)) {

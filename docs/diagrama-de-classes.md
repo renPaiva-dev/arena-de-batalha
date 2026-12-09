@@ -15,6 +15,7 @@ classDiagram
         - _vidaMaxima: number
         - _forcaAtaque: number
         - _energia: number
+        - _energiaInicial: number
         + atacar()
         + usarHabilidade()
         + podeUsarHabilidade()
@@ -22,6 +23,7 @@ classDiagram
         + recuperarVida()
         + recuperarEnergia()
         + estaVivo()
+        + restaurar()
         + custoHabilidade()*
         + descreverHabilidade()*
         # executarHabilidade()*
@@ -33,6 +35,8 @@ classDiagram
     }
     class Guerreiro {
         - _bonusAtaque: number
+        - _bonusInicial: number
+        + restaurar()
         # calcularDano()
         # executarHabilidade()
     }
@@ -45,6 +49,7 @@ classDiagram
         - _sortear: Function
         - _ultimoFoiCritico: boolean
         + atacar()
+        + restaurar()
         # calcularDano()
         # executarHabilidade()
         - danoComCritico()
@@ -53,6 +58,7 @@ classDiagram
         - _reducaoDano: number
         - _fe: number
         + reducaoAtual()
+        + restaurar()
         # ajustarDanoRecebido()
         # executarHabilidade()
         - ganharFe()
@@ -61,11 +67,13 @@ classDiagram
         - _historicoVida: number[]
         + podeUsarHabilidade()
         + receberDano()
+        + restaurar()
         # executarHabilidade()
     }
     class Necromante {
         - _servos: Servo[]
         - _proximoServo: number
+        + restaurar()
         # calcularDano()
         # ajustarDanoRecebido()
         # executarHabilidade()
@@ -189,6 +197,7 @@ classDiagram
 - **O Paladino tem um recurso próprio, a Fé.** Um quarto do dano bloqueado pelo escudo vira fé (até 100); a fé soma até +10% à redução de dano (teto de 60%) e é consumida pela Luz Sagrada, que cura 10% da vida máxima mais 20% da fé gasta.
 - **O Cronomante guarda a vida que tinha antes dos dois últimos golpes**, sobrescrevendo `receberDano` com `super`. A habilidade Rebobinar volta a vida para como estava dois golpes atrás e causa no alvo dano igual a 75% da vida recuperada; `podeUsarHabilidade` é sobrescrito para ele só rebobinar quando já perdeu vida.
 - **O Necromante invoca servos** (até 2 vivos, 30 de vida cada). A habilidade Erga-se invoca um servo e ataca no mesmo turno; com 2 servos vivos, ou ferido, ela drena 15 de vida de um servo para curar o Necromante. Cada servo vivo soma 5 ao dano (`calcularDano`) e o primeiro servo absorve metade do dano recebido (`ajustarDanoRecebido`). Os servos não são `Jogador`: são só dados (`Servo`) que pertencem ao Necromante, por isso a relação é de composição.
+- **`restaurar()` devolve o personagem ao estado do cadastro** (vida máxima e energia inicial). Cada classe com estado próprio sobrescreve e chama `super.restaurar()`: o Guerreiro volta ao bônus inicial, o Paladino zera a fé, o Necromante perde os servos, o Cronomante limpa o histórico e o Arqueiro esquece o último crítico. O botão *Reiniciar combatentes* restaura só os participantes da batalha e prepara outra igual.
 - **O Arqueiro recebe a função de sorteio no construtor** (por padrão `Math.random`). Assim os testes conseguem forçar um crítico.
 
 ### Jogo

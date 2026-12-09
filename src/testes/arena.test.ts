@@ -21,7 +21,11 @@ describe("Arena de Batalha", () => {
     it("Jogo lança JogadorDuplicadoError ao incluir um id repetido", () => {
         let jogo = new Jogo();
         jogo.incluir(novoJogador(1, "Ana", 100, 10));
-        assert.throws(() => jogo.incluir(novoJogador(1, "Bia", 100, 10)), JogadorDuplicadoError);
+        assert.throws(() => jogo.incluir(novoJogador(1, "Bia", 100, 10)), {
+            name: "JogadorDuplicadoError",
+            message: "Já existe um jogador com o id 1 (Ana)."
+        });
+        assert.equal(jogo.listarJogadores().length, 1);
     });
 
     it("Jogo lança JogadorNaoEncontradoError ao excluir um id que não existe", () => {

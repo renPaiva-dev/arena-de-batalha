@@ -42,7 +42,7 @@ Todos os modos herdam de `ModoBatalha`, que controla os turnos, o registro e o l
 - Cadastro e remoção de combatentes na interface, com ID gerado automaticamente ou informado no campo *ID (opcional)*, e atualização automática da seleção de participantes.
 - Botão **+30 de energia** (ou mana/essência) em cada card, que usa `Jogo.recuperarEnergia`.
 - Configuração de modo e limite de turnos antes do início da partida.
-- Controle de execução com avanço turno a turno, execução automática/pausa/pular e reinício de batalha.
+- Controle de execução com avanço turno a turno, execução automática/pausa/pular e o botão **Reiniciar combatentes**, que devolve os participantes à vida e à energia do cadastro (`Jogador.restaurar()`) e prepara a mesma batalha de novo.
 - Registro de ações organizado por turno no **Grimório de Batalha** e painel de **Desfecho da Batalha**.
 - Tratamento centralizado de erros na interface com `try/catch` exibindo mensagens claras ao usuário sem expor lógica de domínio no DOM. Para ver as exceções na tela:
   - `JogadorDuplicadoError`: cadastrar um combatente com um ID que já existe.
@@ -66,7 +66,7 @@ Todos os modos herdam de `ModoBatalha`, que controla os turnos, o registro e o l
 
 | Integrante | GitHub | Responsabilidade | Principais contribuições |
 |---|---|---|---|
-| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, classe base `Jogador` com o Template Method da habilidade, personagens Guerreiro, Mago, Arqueiro, Paladino e Cronomante, base `ModoBatalha` com Duelo, Sobrevivência e A Coroa, balanceamento, modo Equipes na interface, pixel art das classes, publicação no GitHub Pages, testes de personagens, modos e exceções (de 12 para 41 casos) e getters que devolvem cópias das listas internas. |
+| Renato de Paiva | renPaiva-dev | Arquitetura e mecânicas | Diagrama de classes, classe base `Jogador` com o Template Method da habilidade, personagens Guerreiro, Mago, Arqueiro, Paladino e Cronomante, base `ModoBatalha` com Duelo, Sobrevivência e A Coroa, balanceamento, modo Equipes na interface, pixel art das classes, publicação no GitHub Pages, testes de personagens, modos e exceções (de 12 para 42 casos), `restaurar()` dos personagens e getters que devolvem cópias das listas internas. |
 | Alisson Gabriel | alissong099 | Interface web | Montagem dos painéis da UI, integração no `main.ts` com `ControleBatalha`, grimório, desfecho, tratamento de erros via `try/catch` e implementação da classe `Necromante`. |
 | Samuel Alves | SamuelFront | Qualidade e integração | exceções personalizadas (JogadorDuplicadoError, JogadorNaoEncontradoError, JogadorDerrotadoError, EnergiaInsuficienteError, BatalhaInvalidaError) e lançamento no Jogo, executor npm test com testes, integração e conferência de erros na interface, além do modo de batalha Equipes e seus testes. |
 
@@ -109,7 +109,7 @@ npm test
 
 ## Testes
 
-O `npm test` compila os testes e roda 41 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 41` e `fail 0` no resumo final.
+O `npm test` compila os testes e roda 42 casos com o executor nativo do Node (`node --test`). O resultado esperado é `pass 42` e `fail 0` no resumo final.
 
 Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sorteio que sempre dá (ou nunca dá) crítico, e o `JogadorTeste` de [src/testes/apoio.ts](src/testes/apoio.ts) começa sem energia para só usar o ataque básico.
 
@@ -117,7 +117,7 @@ Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sortei
 
 | Caso testado | Resultado esperado |
 |---|---|
-| Incluir um jogador com id repetido | Lança `JogadorDuplicadoError` |
+| Incluir um jogador com id repetido | Lança `JogadorDuplicadoError` com o nome de quem já tem o id ("Já existe um jogador com o id 1 (Ana).") e não inclui |
 | Excluir um id que não existe | Lança `JogadorNaoEncontradoError` |
 | Recuperar energia de um id que não existe | Lança `JogadorNaoEncontradoError` |
 | Recuperar energia de um jogador vivo e depois de derrotado | Recupera 30 e, derrotado, lança `JogadorDerrotadoError` |
@@ -145,6 +145,7 @@ Os testes usam valores fixos para serem repetíveis: o Arqueiro recebe um sortei
 | Necromante invoca um servo e recebe 20 de dano | Ataque causa 15; o servo absorve 10 e o Necromante perde 10 |
 | Necromante ferido usa a habilidade de novo | Drena 15 do servo e recupera 10 (até a vida máxima) |
 | Alterar a lista de servos de fora | Os servos reais não mudam (o getter devolve cópia) |
+| Restaurar um personagem de cada classe depois de lutar | Vida e energia voltam ao cadastro; bônus do Guerreiro, fé, servos e histórico voltam ao início |
 | Cronomante recebe 3 golpes (100 → 80 → 50 → 40) e usa Rebobinar | Volta para 80, causa 30 de dano e o histórico zera |
 
 **Modos de batalha** (`equipes.test.ts` e `modos.test.ts`)

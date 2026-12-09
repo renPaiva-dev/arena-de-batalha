@@ -3,6 +3,7 @@ import { ResultadoAcao } from "./ResultadoAcao.js";
 
 export class Guerreiro extends Jogador {
     private _bonusAtaque: number;
+    private _bonusInicial: number;
 
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, bonusAtaque: number) {
         super(id, nome, vida, forcaAtaque);
@@ -10,6 +11,7 @@ export class Guerreiro extends Jogador {
             throw new Error("O bônus de ataque não pode ser negativo.");
         }
         this._bonusAtaque = bonusAtaque;
+        this._bonusInicial = bonusAtaque;
     }
 
     get bonusAtaque() {
@@ -28,6 +30,11 @@ export class Guerreiro extends Jogador {
 
     descreverHabilidade(): string {
         return "Golpe Furioso: aumenta o bônus de ataque em 3 e ataca em seguida.";
+    }
+
+    restaurar(): void {
+        super.restaurar();
+        this._bonusAtaque = this._bonusInicial;
     }
 
     protected calcularDano(alvo: Jogador): number {

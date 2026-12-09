@@ -29,6 +29,11 @@ export class Arqueiro extends Jogador {
             + `O ataque básico tem ${Math.round(this._chanceCritico * 100)}% de chance de crítico.`;
     }
 
+    restaurar(): void {
+        super.restaurar();
+        this._ultimoFoiCritico = false;
+    }
+
     public atacar(adversario: Jogador): ResultadoAcao {
         let resultado = super.atacar(adversario);
         if (this._ultimoFoiCritico) {

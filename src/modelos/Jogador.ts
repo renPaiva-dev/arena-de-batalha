@@ -8,6 +8,7 @@ export abstract class Jogador {
     private _vidaMaxima: number;
     private _forcaAtaque: number;
     private _energia: number;
+    private _energiaInicial: number;
 
     constructor(id: number, nome: string, vida: number, forcaAtaque: number, energia: number = 100) {
         if (vida <= 0 || forcaAtaque <= 0) {
@@ -22,6 +23,7 @@ export abstract class Jogador {
         this._vidaMaxima = vida;
         this._forcaAtaque = forcaAtaque;
         this._energia = energia;
+        this._energiaInicial = energia;
     }
 
     get id() {
@@ -133,6 +135,13 @@ export abstract class Jogador {
         }
         this._energia += recuperado;
         return recuperado;
+    }
+
+    // Volta ao estado do cadastro: vida máxima e energia inicial.
+    // Subclasses com estado próprio sobrescrevem e chamam super.restaurar().
+    restaurar(): void {
+        this._vida = this._vidaMaxima;
+        this._energia = this._energiaInicial;
     }
 
     protected gastarEnergia(custo: number): void {

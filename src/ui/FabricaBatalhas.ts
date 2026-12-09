@@ -28,4 +28,17 @@ export class FabricaBatalhas {
                 throw new Error("Modo de batalha desconhecido.");
         }
     }
+
+    static participantes(config: ConfigBatalha): Jogador[] {
+        switch (config.modo) {
+            case "duelo":
+                return [config.jogador1, config.jogador2];
+            case "sobrevivencia":
+                return [config.heroi].concat(config.ondas);
+            case "coroa":
+                return config.participantes.slice();
+            case "equipes":
+                return config.equipeA.concat(config.equipeB);
+        }
+    }
 }

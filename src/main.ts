@@ -99,6 +99,10 @@ painelArena.aoReiniciar(() => {
         if (ultimaConfig == null) {
             throw new Error("Prepare uma batalha antes de reiniciar.");
         }
+        let participantes = FabricaBatalhas.participantes(ultimaConfig);
+        for (let i = 0; i < participantes.length; i++) {
+            participantes[i].restaurar();
+        }
         let novaBatalha = FabricaBatalhas.criar(ultimaConfig);
         novaBatalha.verificar();
         batalhaAtual = novaBatalha;

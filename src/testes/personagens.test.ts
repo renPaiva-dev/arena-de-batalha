@@ -121,6 +121,43 @@ describe("Personagens", () => {
         assert.equal(kel.servos[0].vida, 30);
     });
 
+    it("restaurar devolve vida e energia iniciais e zera o estado próprio de cada classe", () => {
+        let alvo = novoJogador(9, "Alvo", 1000, 1);
+
+        let thor = new Guerreiro(1, "Thor", 100, 20, 5);
+        thor.usarHabilidade([alvo]);
+        thor.receberDano(60);
+        thor.restaurar();
+        assert.equal(thor.vida, 100);
+        assert.equal(thor.energia, 100);
+        assert.equal(thor.bonusAtaque, 5);
+
+        let merlin = new Mago(2, "Merlin", 80, 15, 40);
+        merlin.usarHabilidade([alvo]);
+        merlin.receberDano(80);
+        assert.equal(merlin.estaVivo(), false);
+        merlin.restaurar();
+        assert.equal(merlin.estaVivo(), true);
+        assert.equal(merlin.energia, 40);
+
+        let uther = new Paladino(3, "Uther", 100, 10, 0.3);
+        uther.receberDano(100);
+        uther.restaurar();
+        assert.equal(uther.fe, 0);
+        assert.equal(uther.vida, 100);
+
+        let kel = new Necromante(4, "Kel", 100, 10);
+        kel.usarHabilidade([alvo]);
+        kel.restaurar();
+        assert.equal(kel.servos.length, 0);
+
+        let chronos = new Cronomante(5, "Chronos", 100, 10);
+        chronos.receberDano(20);
+        chronos.restaurar();
+        assert.deepEqual(chronos.historicoVida, []);
+        assert.equal(chronos.podeUsarHabilidade(), false);
+    });
+
     it("Cronomante: o Rebobinar volta a vida de 2 golpes atrás e causa 75% da cura como dano", () => {
         let chronos = new Cronomante(1, "Chronos", 100, 10);
         let alvo = novoJogador(2, "Alvo", 100, 1);
